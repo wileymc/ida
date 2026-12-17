@@ -1,0 +1,139 @@
+/* Workspace Header with Breadcrumbs */
+
+.workspace-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: var(--workspace-header-bg, transparent);
+  border-bottom: 0.5px solid var(--border-1);
+  min-height: 52px;
+}
+
+.workspace-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Breadcrumbs */
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.breadcrumb-item {
+  display: flex;
+  align-items: center;
+}
+
+.breadcrumb-separator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-tertiary);
+  margin: 0 2px;
+}
+
+.breadcrumb-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.breadcrumb-link:hover:not(:disabled) {
+  background: var(--hover-bg);
+  color: var(--text-primary);
+}
+
+.breadcrumb-link:disabled {
+  cursor: default;
+}
+
+.breadcrumb-link.current {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.breadcrumb-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-tertiary);
+}
+
+.breadcrumb-link.current .breadcrumb-icon {
+  color: var(--accent-color);
+}
+
+.breadcrumb-label {
+  white-space: nowrap;
+}
+
+/* Title Section (for detail views) */
+.workspace-title-section {
+  padding-left: 8px;
+  margin-top: 4px;
+}
+
+.workspace-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.workspace-subtitle {
+  font-size: 13px;
+  color: var(--text-tertiary);
+  margin: 2px 0 0 0;
+}
+
+/* Actions */
+.workspace-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--border-1);
+  background: var(--surface-1);
+  border-radius: 6px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.header-action-btn:hover {
+  background: var(--hover-bg);
+  border-color: var(--border-2);
+  color: var(--text-primary);
+}
+
+.header-action-btn.primary {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+  color: white;
+}
+
+.header-action-btn.primary:hover {
+  opacity: 0.9;
+}

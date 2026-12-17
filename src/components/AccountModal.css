@@ -1,0 +1,482 @@
+/* Account Modal Overlay */
+.account-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  animation: accountOverlayFadeIn 0.15s ease;
+}
+
+@keyframes accountOverlayFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Account Modal */
+.account-modal {
+  background: var(--surface-2);
+  border: 1px solid var(--border-2);
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: accountModalSlideIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes accountModalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.account-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  border-bottom: 0.5px solid var(--border-1);
+}
+
+.account-modal-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-primary);
+}
+
+.account-modal-title h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.account-modal-close {
+  background: transparent;
+  border: none;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+
+.account-modal-close:hover {
+  background: var(--hover-bg);
+  color: var(--text-primary);
+}
+
+/* Form */
+.account-modal-form {
+  padding: 20px 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.account-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.account-form-group label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.account-form-group input,
+.account-form-group select {
+  padding: 10px 12px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-1);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-family: inherit;
+  transition: all 0.15s;
+}
+
+.account-form-group input:focus,
+.account-form-group select:focus {
+  outline: none;
+  border-color: #587df9;
+  box-shadow: 0 0 0 3px rgba(88, 125, 249, 0.15);
+}
+
+.account-form-group input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.account-domain-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.account-domain-editor__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.account-form-group select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+
+.account-form-hint {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  margin-top: 2px;
+}
+
+/* Make parent account picker match other form inputs */
+.account-form-group--parent .account-dropdown__trigger {
+  border-radius: 6px;
+  height: auto;
+  padding: 10px 12px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-1);
+  font-size: 14px;
+}
+
+.account-form-group--parent .account-dropdown__trigger:hover,
+.account-form-group--parent .account-dropdown__trigger--open {
+  background: var(--surface-1);
+  border-color: var(--border-1);
+  color: var(--text-primary);
+}
+
+.account-form-group--parent .account-dropdown__trigger:focus-visible {
+  border-color: #587df9;
+  box-shadow: 0 0 0 3px rgba(88, 125, 249, 0.15);
+}
+
+.account-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* Input with prefix (e.g., $ for currency) */
+.account-form-input-with-prefix {
+  display: flex;
+  align-items: center;
+  background: var(--surface-1);
+  border: 1px solid var(--border-1);
+  border-radius: 6px;
+  transition: all 0.15s;
+}
+
+.account-form-input-with-prefix:focus-within {
+  border-color: #587df9;
+  box-shadow: 0 0 0 3px rgba(88, 125, 249, 0.15);
+}
+
+.account-form-input-prefix {
+  padding: 10px 0 10px 12px;
+  color: var(--text-tertiary);
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.account-form-input-with-prefix input {
+  flex: 1;
+  padding: 10px 12px 10px 4px;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.account-form-input-with-prefix input:focus {
+  outline: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* Actions */
+.account-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin: 8px -20px 0;
+  padding: 12px 20px 20px;
+  border-top: 1px solid var(--border-1);
+}
+
+.account-modal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  background: var(--surface-3);
+  border: 1px solid var(--border-2);
+  border-radius: 5px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+}
+
+.account-modal-btn:hover:not(:disabled) {
+  background: var(--hover-bg);
+  border-color: var(--accent-color);
+  color: var(--text-primary);
+}
+
+.account-modal-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.account-modal-btn-secondary {
+  background: transparent;
+  border-color: var(--border-1);
+  color: var(--text-tertiary);
+}
+
+.account-modal-btn-secondary:hover {
+  background: var(--hover-bg);
+  border-color: var(--border-2);
+  color: var(--text-primary);
+}
+
+.account-modal-btn-primary {
+  background: var(--surface-3);
+  border: 1px solid var(--border-2);
+  color: var(--text-secondary);
+}
+
+.account-modal-btn-primary:hover:not(:disabled) {
+  background: var(--hover-bg);
+  border-color: var(--accent-color);
+  color: var(--text-primary);
+}
+
+.account-modal-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.account-modal-fields {
+  display: contents;
+}
+
+.account-modal--merge {
+  width: min(500px, calc(100% - 24px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.account-modal--merge .account-modal-header {
+  padding: 12px 18px;
+  flex-shrink: 0;
+}
+
+.account-merge-review {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  line-height: 1.45;
+}
+
+.account-merge-body {
+  display: grid;
+  gap: 18px;
+  padding: 18px 20px;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+
+.account-merge-target {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid color-mix(in srgb, var(--accent-color) 32%, var(--border-1));
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent-color) 8%, var(--surface-2));
+}
+
+.account-merge-target-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent-color) 16%, transparent);
+  color: var(--accent-secondary);
+}
+
+.account-merge-label {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.account-merge-target .account-merge-label { color: var(--accent-secondary); }
+
+.account-merge-target h4 {
+  margin: 2px 0;
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+.account-merge-domain,
+.account-merge-hint {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.account-merge-archive-title,
+.account-merge-hint {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.account-merge-archive-title { color: var(--text-secondary); }
+
+.account-merge-sources,
+.account-merge-counts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.account-merge-sources > li { padding: 8px 0 0; }
+.account-merge-sources > li + li {
+  margin-top: 10px;
+  border-top: 1px solid var(--border-1);
+}
+
+.account-merge-source-name {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 9px;
+}
+
+.account-merge-source-name strong {
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.account-merge-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.account-merge-counts:not(:empty) { margin-top: 3px; }
+.account-merge-counts > li + li::before {
+  content: "·" / "";
+  padding: 0 6px;
+}
+
+.account-merge-excerpt {
+  margin: 9px 0 0;
+  padding-left: 10px;
+  border-left: 2px solid var(--border-2);
+  color: var(--text-secondary);
+  font-size: 13px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.account-merge-excerpt span {
+  margin-right: 7px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.account-merge-error {
+  margin: 0;
+  color: var(--error-color);
+  font-size: 13px;
+}
+
+.account-merge-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border-1);
+}
+
+.account-merge-actions .account-modal-btn { min-height: 32px; }
+.account-merge-actions .account-merge-back {
+  margin-right: auto;
+  background: transparent;
+  border-color: transparent;
+}
+
+.account-merge-actions .account-merge-confirm {
+  background: var(--text-primary);
+  color: var(--surface-2-opaque, var(--surface-2));
+  border-color: transparent;
+}
+
+.account-merge-actions .account-merge-confirm:hover:not(:disabled) {
+  background: var(--text-secondary);
+  color: var(--surface-2-opaque, var(--surface-2));
+}
+
+.account-modal--merge button:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+@media (max-width: 380px) {
+  .account-merge-body { padding: 14px; }
+  .account-merge-actions { padding: 10px; }
+  .account-merge-actions .account-modal-btn { padding: 0 7px; }
+}
+
+@media (max-width: 360px) {
+  .account-merge-actions .account-merge-confirm { flex-basis: 100%; }
+}

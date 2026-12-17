@@ -1,0 +1,124 @@
+/* Custom Theme (user-defined) */
+
+:root[data-theme="custom"] {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* User-provided values (set via JS; these are fallbacks) */
+  --custom-bg: #0d1117;
+  --custom-accent: #587df9;
+
+  background: var(--custom-bg);
+
+  /* Shared variables */
+  --accent-color: var(--custom-accent);
+  --accent-secondary: color-mix(in srgb, var(--accent-color) 62%, var(--text-primary) 38%);
+  --error-color: #ef4444;
+
+  --highlight-bg: color-mix(in srgb, var(--custom-accent) 18%, transparent);
+  --highlight-text: var(--accent-secondary);
+
+  --selection-bg: color-mix(in srgb, var(--custom-accent) 32%, transparent);
+  --selection-text: #ffffff;
+
+  /* Bottom bar base (contrast-specific values override as needed) */
+  --bb-accent: var(--custom-accent);
+  --bb-accent-secondary: var(--accent-secondary);
+}
+
+/* Dark contrast (default) */
+:root[data-theme="custom"][data-custom-contrast="dark"],
+:root[data-theme="custom"]:not([data-custom-contrast]) {
+  color-scheme: dark;
+  color: rgba(255, 255, 255, 0.9);
+
+  --text-primary: rgba(255, 255, 255, 0.9);
+  --text-secondary: rgba(255, 255, 255, 0.7);
+  --text-tertiary: rgba(255, 255, 255, 0.38);
+
+  --surface-1: color-mix(in srgb, var(--custom-bg) 90%, white 10%);
+  --surface-2: color-mix(in srgb, var(--custom-bg) 86%, black 14%);
+  --surface-3: color-mix(in srgb, var(--custom-bg) 80%, white 20%);
+
+  --border-1: color-mix(in srgb, var(--custom-bg) 64%, white 36%);
+  --border-2: color-mix(in srgb, var(--custom-bg) 52%, white 48%);
+
+  --hover-bg: color-mix(in srgb, var(--custom-accent) 10%, var(--surface-1));
+  --menu-shadow: rgba(0, 0, 0, 0.4);
+
+  --code-bg: color-mix(in srgb, var(--custom-bg) 70%, black 30%);
+  --code-header-bg: color-mix(in srgb, var(--custom-bg) 78%, black 22%);
+  --code-text: rgba(229, 231, 235, 0.95);
+  --code-inline-bg: color-mix(in srgb, var(--custom-accent) 14%, transparent);
+  --code-inline-border: color-mix(in srgb, var(--custom-accent) 24%, transparent);
+  --code-inline-text: color-mix(in srgb, var(--custom-accent) 70%, white 30%);
+
+  --bubble-you-bg: color-mix(in srgb, var(--custom-accent) 16%, transparent);
+  --bubble-you-border: color-mix(in srgb, var(--custom-accent) 30%, transparent);
+  --bubble-you-glow: color-mix(in srgb, var(--custom-accent) 22%, transparent);
+
+  --bubble-them-bg: color-mix(in srgb, var(--custom-accent) 8%, transparent);
+  --bubble-them-border: color-mix(in srgb, var(--custom-accent) 22%, transparent);
+  --bubble-them-glow: color-mix(in srgb, var(--custom-accent) 16%, transparent);
+
+  --bb-bg: color-mix(in srgb, var(--custom-bg) 84%, black 16%);
+  --bb-border: var(--border-1);
+  --bb-text: rgba(235, 235, 240, 0.82);
+  --bb-muted: rgba(200, 200, 210, 0.52);
+  --bb-surface: var(--surface-2);
+}
+
+/* Light contrast */
+:root[data-theme="custom"][data-custom-contrast="light"] {
+  color-scheme: light;
+  color: #1a1a1a;
+
+  --text-primary: #1a1a1a;
+  --text-secondary: rgba(0, 0, 0, 0.62);
+  --text-tertiary: rgba(0, 0, 0, 0.42);
+
+  --surface-1: color-mix(in srgb, var(--custom-bg) 92%, white 8%);
+  --surface-2: color-mix(in srgb, var(--custom-bg) 96%, white 4%);
+  --surface-3: color-mix(in srgb, var(--custom-bg) 84%, black 16%);
+
+  --border-1: color-mix(in srgb, var(--custom-bg) 72%, black 28%);
+  --border-2: color-mix(in srgb, var(--custom-bg) 60%, black 40%);
+
+  --hover-bg: color-mix(in srgb, var(--custom-accent) 8%, var(--surface-1));
+  --menu-shadow: rgba(0, 0, 0, 0.08);
+
+  --selection-text: #1a1a1a;
+
+  --code-bg: color-mix(in srgb, var(--custom-bg) 90%, white 10%);
+  --code-header-bg: color-mix(in srgb, var(--custom-bg) 82%, black 18%);
+  --code-text: #1f2328;
+  --code-inline-bg: color-mix(in srgb, var(--custom-accent) 10%, transparent);
+  --code-inline-border: color-mix(in srgb, var(--custom-accent) 18%, transparent);
+  --code-inline-text: color-mix(in srgb, var(--custom-accent) 72%, black 28%);
+
+  --bubble-you-bg: color-mix(in srgb, var(--custom-accent) 12%, transparent);
+  --bubble-you-border: color-mix(in srgb, var(--custom-accent) 22%, transparent);
+  --bubble-you-glow: color-mix(in srgb, var(--custom-accent) 16%, transparent);
+
+  --bubble-them-bg: color-mix(in srgb, var(--custom-accent) 6%, transparent);
+  --bubble-them-border: color-mix(in srgb, var(--custom-accent) 16%, transparent);
+  --bubble-them-glow: color-mix(in srgb, var(--custom-accent) 12%, transparent);
+
+  --bb-bg: color-mix(in srgb, var(--custom-bg) 90%, white 10%);
+  --bb-border: var(--border-1);
+  --bb-text: #333333;
+  --bb-muted: rgba(0, 0, 0, 0.48);
+  --bb-surface: var(--surface-2);
+}
+
+:root[data-theme="custom"] ::selection {
+  background: var(--selection-bg);
+  color: var(--selection-text);
+}

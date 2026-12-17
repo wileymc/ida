@@ -1,0 +1,64 @@
+.workspace-email-feature {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-1);
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+.workspace-email-feature label {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  cursor: pointer;
+}
+.workspace-email-feature label > span {
+  display: grid;
+  gap: 5px;
+  line-height: 1.5;
+  flex: 1;
+}
+.workspace-email-feature strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.workspace-email-feature input {
+  appearance: none;
+  flex-shrink: 0;
+  width: 32px;
+  height: 20px;
+  margin: 0;
+  padding: 2px;
+  border: 1px solid var(--border-2);
+  border-radius: 12px;
+  background: var(--surface-3);
+  cursor: pointer;
+}
+.workspace-email-feature input::before {
+  content: "";
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+}
+.workspace-email-feature input:checked {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+}
+.workspace-email-feature input:checked::before {
+  transform: translateX(12px);
+  background: white;
+}
+.workspace-email-feature input:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+.workspace-email-feature input:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 3px;
+}
+.workspace-email-feature p {
+  margin: 10px 0 0;
+  color: var(--text-tertiary);
+  font-size: 11px;
+}

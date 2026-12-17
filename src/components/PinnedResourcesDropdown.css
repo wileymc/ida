@@ -1,0 +1,444 @@
+.pinned-dropdown-container {
+  position: relative;
+}
+
+.pinned-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  width: 30px;
+  height: 30px;
+}
+
+.pinned-btn:hover {
+  background: var(--hover-bg);
+  border-color: var(--border-2);
+  color: var(--text-primary);
+}
+
+.pinned-btn.active {
+  color: var(--text-primary);
+}
+
+.pinned-btn.has-pins {
+  color: rgba(255, 193, 7, 0.9);
+  border-color: rgba(255, 193, 7, 0.28);
+  width: auto;
+  padding: 0 8px;
+  gap: 4px;
+}
+
+.pinned-btn.has-pins:hover {
+  border-color: rgba(255, 193, 7, 0.5);
+  background: rgba(255, 193, 7, 0.1);
+  color: rgba(255, 193, 7, 0.98);
+}
+
+.pinned-btn.has-pins:focus-visible,
+.pinned-btn.has-pins.active {
+  outline: none;
+  border-color: rgba(255, 193, 7, 0.5);
+  background: rgba(255, 193, 7, 0.08);
+  color: rgba(255, 193, 7, 0.98);
+}
+
+.pinned-btn .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.pin-count {
+  font-size: 11px;
+  font-weight: 600;
+  min-width: 14px;
+}
+
+.pinned-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 380px;
+  max-height: 480px;
+  background: var(--menu-background);
+  border: var(--menu-border);
+  border-radius: var(--menu-radius);
+  box-shadow: var(--menu-elevation);
+  z-index: 1000;
+  overflow: hidden;
+  animation: slideDown 0.15s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pinned-dropdown-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-bottom: 0.5px solid var(--border-1);
+  gap: 8px;
+}
+
+.pinned-dropdown-header h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.keyboard-hint {
+  font-size: 10px;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+.keyboard-hint kbd {
+  display: inline-block;
+  padding: 1px 4px;
+  font-size: 9px;
+  font-family: inherit;
+  background: var(--surface-1);
+  border: 1px solid var(--border-1);
+  border-radius: 3px;
+  margin: 0 1px;
+}
+
+.pinned-add-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 0.5px solid var(--border-1);
+}
+
+.pinned-add-link input {
+  flex: 1;
+  height: 32px;
+  padding: 0 10px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-1);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.pinned-add-link input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.pinned-add-link input:focus {
+  border-color: var(--border-2);
+}
+
+.pinned-add-link input:disabled {
+  opacity: 0.6;
+}
+
+.add-link-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: var(--accent-color);
+  border: none;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.add-link-btn:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.add-link-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.loading-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.pinned-dropdown-content {
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.pinned-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--text-secondary);
+  gap: 8px;
+}
+
+.pinned-empty p {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.pinned-empty .empty-hint {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  max-width: 200px;
+}
+
+.pinned-empty .empty-icon {
+  width: 24px;
+  height: 24px;
+  color: var(--text-tertiary);
+}
+
+.pinned-list {
+  list-style: none;
+  padding: var(--menu-padding);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pinned-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--menu-item-padding);
+  background: transparent;
+  border-radius: var(--menu-item-radius);
+  transition: all 0.1s ease;
+  gap: var(--menu-item-gap);
+  cursor: default;
+  min-height: var(--menu-item-min-height);
+}
+
+.pinned-item:hover,
+.pinned-item.selected {
+  background: var(--surface-1);
+}
+
+.pinned-item.selected {
+  outline: 1px solid rgba(255, 193, 7, 0.4);
+  outline-offset: -1px;
+}
+
+.pinned-item-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.pinned-title {
+  font-size: 13px;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.breadcrumb-path {
+  display: inline;
+}
+
+.breadcrumb-parent {
+  color: var(--text-tertiary);
+}
+
+.breadcrumb-sep {
+  color: var(--text-tertiary);
+  margin: 0 4px;
+  font-size: 11px;
+}
+
+.breadcrumb-current {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.pinned-url {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pinned-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.pinned-item:hover .pinned-item-actions,
+.pinned-item.selected .pinned-item-actions {
+  opacity: 1;
+}
+
+.pinned-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  background: var(--surface-2);
+  border: 1px solid var(--border-1);
+  border-radius: 5px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-decoration: none;
+}
+
+.pinned-action-btn:hover {
+  background: var(--hover-bg);
+  border-color: var(--border-2);
+  color: var(--text-primary);
+}
+
+.pinned-action-btn.copied {
+  color: #22c55e;
+}
+
+.pinned-action-btn.remove:hover {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: #ef4444;
+}
+
+.pinned-action-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Edit form styles */
+.pinned-item.editing {
+  background: var(--surface-2);
+}
+
+.pinned-edit-form {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.pinned-edit-input {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 8px;
+  border: 1px solid var(--border-2);
+  border-radius: 4px;
+  background: var(--surface-1);
+  color: var(--text-primary);
+  font-size: 13px;
+  outline: none;
+}
+
+.pinned-edit-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.2);
+}
+
+.pinned-action-btn.save {
+  color: var(--success);
+}
+
+.pinned-action-btn.save:hover {
+  background: rgba(var(--success-rgb), 0.15);
+  color: var(--success);
+}
+
+.pinned-action-btn.cancel {
+  color: var(--text-tertiary);
+}
+
+.pinned-action-btn.cancel:hover {
+  background: var(--hover-bg);
+  color: var(--text-secondary);
+}
+
+/* Light theme adjustments */
+:root[data-theme="light"] .pinned-btn.has-pins {
+  color: rgba(180, 130, 0, 0.9);
+  border-color: rgba(180, 130, 0, 0.3);
+}
+
+:root[data-theme="light"] .pinned-btn.has-pins:hover {
+  border-color: rgba(180, 130, 0, 0.5);
+  background: rgba(180, 130, 0, 0.1);
+}
+
+:root[data-theme="light"] .pinned-item.selected {
+  outline-color: rgba(180, 130, 0, 0.4);
+}
+
+/* Sunrise theme adjustments */
+:root[data-theme="sunrise"] .pinned-btn.has-pins {
+  color: rgba(180, 130, 0, 0.9);
+  border-color: rgba(180, 130, 0, 0.3);
+}
+
+:root[data-theme="sunrise"] .pinned-btn.has-pins:hover {
+  border-color: rgba(180, 130, 0, 0.5);
+  background: rgba(180, 130, 0, 0.1);
+}
+
+:root[data-theme="sunrise"] .pinned-item.selected {
+  outline-color: rgba(180, 130, 0, 0.4);
+}
+
+/* Flat UI theme adjustments */
+:root[data-theme="flatui"] .pinned-btn.has-pins {
+  color: rgba(243, 156, 18, 0.9);
+  border-color: rgba(243, 156, 18, 0.3);
+}
+
+:root[data-theme="flatui"] .pinned-btn.has-pins:hover {
+  border-color: rgba(243, 156, 18, 0.5);
+  background: rgba(243, 156, 18, 0.1);
+}
+
+:root[data-theme="flatui"] .pinned-item.selected {
+  outline-color: rgba(243, 156, 18, 0.4);
+}

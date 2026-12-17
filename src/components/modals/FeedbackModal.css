@@ -1,0 +1,160 @@
+/* FeedbackModal Styles */
+
+.modal-content.feedback-modal {
+  max-width: 600px;
+  width: 95%;
+}
+
+.feedback-description {
+  margin: 0 0 20px 0;
+  font-size: 0.875rem;
+  color: var(--text-secondary, rgba(255, 255, 255, 0.7));
+  line-height: 1.5;
+}
+
+.feedback-field {
+  margin-bottom: 16px;
+}
+
+.feedback-field label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-secondary, rgba(255, 255, 255, 0.7));
+  margin-bottom: 8px;
+}
+
+.feedback-readonly {
+  padding: 12px;
+  background: var(--surface-1, rgba(0, 0, 0, 0.2));
+  border-radius: 8px;
+  font-size: 0.875rem;
+  color: var(--text-primary, rgba(255, 255, 255, 0.9));
+  max-height: 80px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.feedback-type-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.feedback-type-pill {
+  padding: 6px 12px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  background: var(--surface-1, rgba(0, 0, 0, 0.2));
+  border: 1px solid var(--border-1, rgba(255, 255, 255, 0.1));
+  border-radius: 20px;
+  color: var(--text-secondary, rgba(255, 255, 255, 0.7));
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.feedback-type-pill:hover {
+  background: var(--hover-bg, rgba(255, 255, 255, 0.08));
+  border-color: var(--border-2, rgba(255, 255, 255, 0.15));
+  color: var(--text-primary, rgba(255, 255, 255, 0.9));
+}
+
+.feedback-type-pill.active {
+  background: var(--accent-color, #7c3aed);
+  border-color: var(--accent-color, #7c3aed);
+  color: white;
+}
+
+.feedback-textarea {
+  width: 100%;
+  padding: 12px;
+  font-size: 0.875rem;
+  font-family: inherit;
+  background: var(--surface-1, rgba(0, 0, 0, 0.2));
+  border: 1px solid var(--border-1, rgba(255, 255, 255, 0.1));
+  border-radius: 8px;
+  color: var(--text-primary, rgba(255, 255, 255, 0.9));
+  resize: vertical;
+  transition: all 0.15s ease;
+  line-height: 1.5;
+}
+
+.feedback-textarea:focus {
+  outline: none;
+  border-color: var(--accent-color, #7c3aed);
+  box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.2);
+}
+
+.feedback-textarea::placeholder {
+  color: var(--text-tertiary, rgba(255, 255, 255, 0.4));
+}
+
+.feedback-textarea-small {
+  min-height: 60px;
+}
+
+.feedback-hint {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.75rem;
+  color: var(--text-tertiary, rgba(255, 255, 255, 0.5));
+}
+
+.feedback-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+  padding: 12px 0 0 0;
+  border-top: 1px solid var(--border-1, rgba(255, 255, 255, 0.1));
+}
+
+.feedback-btn-secondary,
+.feedback-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border: 1px solid var(--border-2, rgba(255, 255, 255, 0.15));
+  background: var(--surface-3, rgba(255, 255, 255, 0.04));
+  color: var(--text-secondary, rgba(255, 255, 255, 0.7));
+  line-height: 1;
+}
+
+.feedback-btn-secondary {
+  background: transparent;
+  border-color: var(--border-1, rgba(255, 255, 255, 0.12));
+  color: var(--text-tertiary, rgba(255, 255, 255, 0.55));
+}
+
+.feedback-btn-secondary:hover:not(:disabled) {
+  background: var(--hover-bg, rgba(255, 255, 255, 0.06));
+  border-color: var(--border-2, rgba(255, 255, 255, 0.18));
+  color: var(--text-primary, rgba(255, 255, 255, 0.9));
+}
+
+.feedback-btn-primary {
+  background: var(--surface-3, rgba(255, 255, 255, 0.04));
+  border: 1px solid var(--border-2, rgba(255, 255, 255, 0.15));
+  color: var(--text-secondary, rgba(255, 255, 255, 0.7));
+}
+
+.feedback-btn-primary:hover:not(:disabled) {
+  background: var(--hover-bg, rgba(255, 255, 255, 0.08));
+  border-color: var(--accent-color, #7c3aed);
+  color: var(--text-primary, rgba(255, 255, 255, 0.9));
+}
+
+.feedback-btn-secondary:disabled,
+.feedback-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

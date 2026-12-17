@@ -1,0 +1,164 @@
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./fonts/jetbrains-mono-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root:is([data-theme="linear"], [data-theme="linear-light"]) {
+  color: var(--text-primary);
+  background: var(--surface-0);
+  font-family: var(--theme-ui-font);
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --theme-ui-font: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --leftnav-surface: var(--surface-2);
+  --placeholder-color: var(--text-tertiary);
+  --accent-secondary: color-mix(in srgb, var(--accent-color) 65%, var(--text-primary));
+  --accent-control-text: var(--accent-secondary);
+  --success-color: var(--diff-added-color);
+  --error-color: var(--diff-removed-color);
+  --danger-color: var(--error-color);
+
+  --hover-bg: var(--surface-3);
+  --input-bg: var(--surface-1);
+  --input-bg-focus: var(--surface-3);
+  --input-border: var(--border-2);
+  --input-border-focus: var(--accent-secondary);
+  --input-focus-ring: color-mix(in srgb, var(--accent-color) 30%, transparent);
+
+  --highlight-bg: color-mix(in srgb, var(--skill-color) 22%, var(--surface-0));
+  --highlight-text: var(--skill-color);
+  --selection-bg: color-mix(in srgb, var(--accent-color) 48%, var(--surface-0));
+  --selection-text: var(--text-primary);
+
+  --code-bg: var(--surface-0);
+  --code-header-bg: var(--surface-1);
+  --code-text: var(--text-primary);
+  --code-inline-bg: color-mix(in srgb, var(--accent-color) 17%, var(--surface-0));
+  --code-inline-border: color-mix(in srgb, var(--accent-color) 45%, var(--surface-0));
+  --code-inline-text: var(--accent-secondary);
+
+  --bubble-you-bg: var(--code-inline-bg);
+  --bubble-you-border: var(--code-inline-border);
+  --bubble-you-glow: color-mix(in srgb, var(--accent-color) 20%, transparent);
+  --bubble-them-bg: color-mix(in srgb, var(--diff-added-color) 9%, var(--surface-0));
+  --bubble-them-border: color-mix(in srgb, var(--diff-added-color) 28%, var(--surface-0));
+  --bubble-them-glow: color-mix(in srgb, var(--diff-added-color) 16%, transparent);
+
+  --bb-bg: var(--surface-2);
+  --bb-border: var(--border-1);
+  --bb-text: var(--text-primary);
+  --bb-muted: var(--text-tertiary);
+  --bb-accent: var(--accent-color);
+  --bb-accent-secondary: var(--diff-added-color);
+  --bb-success: var(--diff-added-color);
+  --bb-surface: var(--surface-1);
+
+  ::selection {
+    background: var(--selection-bg);
+    color: var(--selection-text);
+  }
+
+  :is(input, textarea)::placeholder {
+    color: var(--placeholder-color);
+  }
+
+  :is(.markdown-content, .notification-window, .meeting-indicator) {
+    font-family: var(--theme-ui-font);
+  }
+
+  :is(.notes-token-comment, .notes-token-prolog, .notes-token-doctype, .notes-token-cdata) {
+    color: var(--text-tertiary);
+  }
+
+  :is(.notes-token-attr-value, .notes-token-keyword, .notes-token-important,
+      .notes-token-boolean, .notes-token-number, .notes-token-constant) {
+    color: var(--skill-color);
+  }
+
+  :is(.notes-token-function, .notes-token-class-name, .notes-token-property, .notes-token-tag) {
+    color: var(--accent-secondary);
+  }
+
+  :is(.notes-token-string, .notes-token-char, .notes-token-regex, .notes-token-inserted) {
+    color: var(--diff-added-color);
+  }
+
+  .notes-token-deleted {
+    color: var(--diff-removed-color);
+  }
+}
+
+/* Linear dark, from codex-theme-v1 (contrast 50, opaque windows). */
+:root[data-theme="linear"] {
+  color-scheme: dark;
+  --surface-0: #0f0f11;
+  --surface-1: #1b1c20;
+  --surface-2: #151518;
+  --surface-3: #24252a;
+  --text-primary: #e3e4e6;
+  --text-secondary: #a6a8b2;
+  --text-tertiary: #888a96;
+  --accent-color: #606acc;
+  --diff-added-color: #69c967;
+  --diff-removed-color: #ff7e78;
+  --skill-color: #ad7bf9;
+  --border-1: #292a30;
+  --border-2: #393a43;
+  --menu-shadow: #00000080;
+}
+
+/* Linear Light, from codex-theme-v1 (contrast 40, opaque windows). */
+:root[data-theme="linear-light"] {
+  color-scheme: light;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+  --surface-0: #fcfcfd;
+  --surface-1: #f4f4f7;
+  --surface-2: #f9f9fb;
+  --surface-3: #ebebf0;
+  --text-primary: #1b1b1b;
+  --text-secondary: #545663;
+  --text-tertiary: #686b79;
+  --accent-color: #5e6ad2;
+  --diff-added-color: #52a450;
+  --diff-removed-color: #c94446;
+  --skill-color: #924ff7;
+  --success-color: color-mix(in srgb, var(--diff-added-color) 65%, var(--text-primary));
+  --border-1: #dddde5;
+  --border-2: #cccdd8;
+  --menu-shadow: #1b1b1b1a;
+  --light-toast-background: var(--surface-2);
+  --highlight-bg: color-mix(in srgb, var(--skill-color) 14%, var(--surface-0));
+  --highlight-text: color-mix(in srgb, var(--skill-color) 70%, var(--text-primary));
+  --selection-bg: color-mix(in srgb, var(--accent-color) 24%, var(--surface-0));
+  --code-bg: var(--surface-1);
+  --code-inline-bg: color-mix(in srgb, var(--accent-color) 9%, var(--surface-0));
+  --code-inline-border: color-mix(in srgb, var(--accent-color) 24%, var(--surface-0));
+  --bb-success: var(--success-color);
+
+  :is(
+    .markdown-content code,
+    .markdown-content pre code,
+    .markdown-mermaid__label,
+    .notes-text-code,
+    .notes-code,
+    .notes-code.notes-code--mermaid-editing,
+    .notes-mermaid-node__fallback,
+    .notes-mermaid-editor__input
+  ) {
+    font-family: var(--font-mono);
+  }
+
+  :is(.notes-token-attr-value, .notes-token-keyword, .notes-token-important,
+      .notes-token-boolean, .notes-token-number, .notes-token-constant) {
+    color: var(--highlight-text);
+  }
+
+  :is(.notes-token-string, .notes-token-char, .notes-token-regex) {
+    color: var(--success-color);
+  }
+}

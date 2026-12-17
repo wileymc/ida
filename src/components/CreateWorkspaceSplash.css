@@ -1,0 +1,433 @@
+.create-workspace-splash-route {
+  position: fixed;
+  inset: 0;
+  z-index: 70010;
+  overflow-y: auto;
+  padding: 32px 20px 40px;
+  background: var(--surface-2);
+}
+
+.create-workspace-splash-drag-region {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 38px;
+  -webkit-app-region: drag;
+}
+
+.create-workspace-splash-shell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 72px);
+}
+
+.create-workspace-splash-account {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  -webkit-app-region: no-drag;
+}
+
+.create-workspace-splash-account-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  text-align: right;
+}
+
+.create-workspace-splash-account-label {
+  font-size: 10px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.create-workspace-splash-account-name {
+  max-width: min(34vw, 240px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 1.2;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.create-workspace-splash-account-logout {
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.create-workspace-splash-account-logout:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.create-workspace-splash-account-logout:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(88, 125, 249, 0.42);
+}
+
+@media (max-width: 640px) {
+  .create-workspace-splash-account {
+    top: 10px;
+    right: 10px;
+    padding: 7px 8px;
+    gap: 8px;
+  }
+
+  .create-workspace-splash-account-name {
+    max-width: 46vw;
+  }
+
+  .create-workspace-splash-account-logout {
+    min-height: 28px;
+    padding: 0 8px;
+  }
+}
+
+.create-workspace-splash {
+  width: min(440px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 22px;
+  margin: 0 auto;
+}
+
+.create-workspace-splash--join-mode {
+  width: min(440px, 100%);
+}
+
+.create-workspace-splash-header {
+  display: flex;
+  flex-direction: column;
+  gap: 21px;
+}
+
+.create-workspace-splash-header h2 {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-size: 27px;
+  color: rgba(255, 255, 255, 0.96);
+}
+
+.create-workspace-splash-header p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(230, 221, 221, 0.579);
+  text-wrap-style: pretty;
+}
+
+.create-workspace-splash-status {
+  margin: 0;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.create-workspace-splash-panel {
+  width: min(100%, 420px);
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  background: var(--surface-1);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.create-workspace-splash-panel--join {
+  padding: 20px;
+}
+
+.create-workspace-splash-panel--form {
+  padding: 20px;
+}
+
+.create-workspace-splash-panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.create-workspace-splash-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.create-workspace-splash-empty-state {
+  width: min(100%, 360px);
+  margin: 0 auto 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.create-workspace-splash-empty-art {
+  width: min(208px, 54vw);
+}
+
+.create-workspace-splash-empty-art svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.create-workspace-splash-empty-state h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 650;
+  color: rgba(255, 255, 255, 0.94);
+  text-wrap: balance;
+}
+
+.create-workspace-splash-empty-state p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.62);
+  max-width: 36ch;
+  text-wrap: balance;
+}
+
+.create-workspace-splash-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+
+.create-workspace-splash-field label {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.create-workspace-splash-field input {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.96);
+  font-size: 14px;
+  padding: 0 14px;
+}
+
+.create-workspace-splash-field input::placeholder {
+  color: rgba(255, 255, 255, 0.34);
+}
+
+.create-workspace-splash-field input:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 0 0 3px rgba(88, 125, 249, 0.16);
+}
+
+.create-workspace-splash-url-shell {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  overflow: hidden;
+}
+
+.create-workspace-splash-url-shell:focus-within {
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 0 0 3px rgba(88, 125, 249, 0.16);
+}
+
+.create-workspace-splash-url-prefix {
+  flex: 0 0 auto;
+  padding: 0 0 0 14px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.291);
+  white-space: nowrap;
+}
+
+.create-workspace-splash-url-shell input {
+  min-height: 46px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding-left: 6px;
+}
+
+.create-workspace-splash-url-shell input:focus {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.create-workspace-splash-field-feedback {
+  margin: 0;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.create-workspace-splash-field-feedback.is-checking {
+  color: rgba(255, 255, 255, 0.64);
+}
+
+.create-workspace-splash-field-feedback.is-available {
+  color: #7fe0a4;
+}
+
+.create-workspace-splash-field-feedback.is-collision,
+.create-workspace-splash-field-feedback.is-error {
+  color: #ff8f8f;
+}
+
+.create-workspace-splash-join-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.create-workspace-splash-join-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.03);
+  text-align: left;
+}
+
+.create-workspace-splash-join-copy {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.create-workspace-splash-join-name {
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.create-workspace-splash-join-meta {
+  font-size: 13px;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.create-workspace-splash-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.62rem 1rem;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  cursor: pointer;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.create-workspace-splash-btn.primary {
+  background: var(--accent-color);
+  color: var(--text-primary);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+}
+
+.create-workspace-splash-join-action {
+  width: clamp(132px, 22vw, 180px);
+  min-height: 48px;
+}
+
+.create-workspace-splash-btn.primary:hover:not(:disabled) {
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+  filter: brightness(0.95);
+}
+
+.create-workspace-splash-btn--secondary,
+.create-workspace-splash-btn--cancel {
+  min-height: 36px;
+  padding: 0.42rem 0.74rem;
+  color: rgba(255, 255, 255, 0.66);
+}
+
+.create-workspace-splash-btn--secondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.035);
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.create-workspace-splash-btn--cancel:hover:not(:disabled) {
+  background: rgba(255, 111, 111, 0.045);
+  color: rgba(255, 190, 190, 0.86);
+}
+
+.create-workspace-splash-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .create-workspace-splash-route {
+    padding: 28px 16px 32px;
+  }
+
+  .create-workspace-splash-shell {
+    min-height: calc(100vh - 60px);
+  }
+
+  .create-workspace-splash-header h2 {
+    font-size: 28px;
+  }
+
+  .create-workspace-splash-panel {
+    padding: 16px;
+    border-radius: 20px;
+  }
+
+  .create-workspace-splash-join-card {
+    flex-direction: column;
+    align-items: stretch;
+    grid-template-columns: 1fr;
+  }
+
+  .create-workspace-splash-btn {
+    width: 100%;
+  }
+
+  .create-workspace-splash-panel-actions {
+    width: min(100%, 420px);
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,74 @@
+/* Atom One Dark Theme */
+:root[data-theme="atom-one-dark"] {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+
+  color-scheme: dark;
+  color: #d7dae0;
+  background: linear-gradient(135deg, #282c34 0%, #21252b 100%);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Theme variables - Atom One Dark Palette */
+  --text-primary: #d7dae0;
+  --text-secondary: #c2c8d3;
+  --text-tertiary: #8f98a8;
+
+  --surface-1: rgba(52, 58, 70, 0.4); /* atom-one-dark-gray */
+  --surface-2: #1e2228; /* atom-one-dark-black */
+  --surface-3: rgba(52, 58, 70, 0.6);
+
+  --border-1: rgba(84, 91, 107, 0.55); /* atom-one-dark-border */
+  --border-2: rgba(100, 109, 129, 0.32); /* atom-one-dark-gutter */
+
+  --hover-bg: #2c323c; /* atom-one-dark-bg-hl */
+  --menu-shadow: rgba(0, 0, 0, 0.65);
+
+  --accent-color: #528bff; /* atom-one-dark-accent */
+  --accent-secondary: color-mix(in srgb, var(--accent-color) 62%, var(--text-primary) 38%);
+  --error-color: #ef4444;
+
+  /* Highlight theming */
+  --highlight-bg: rgba(229, 192, 123, 0.28); /* atom-one-dark-orange-2 */
+  --highlight-text: #f0ca86;
+
+  /* Text selection */
+  --selection-bg: rgba(82, 139, 255, 0.35);
+  --selection-text: #ffffff;
+
+  /* Code block theming */
+  --code-bg: #21252b;
+  --code-header-bg: #2c323c;
+  --code-text: #d7dae0;
+  --code-inline-bg: rgba(62, 68, 81, 0.45);
+  --code-inline-border: rgba(82, 139, 255, 0.35);
+  --code-inline-text: #61afef; /* atom-one-dark-blue */
+
+  /* Transcript bubble theming */
+  --bubble-you-bg: rgba(82, 139, 255, 0.16);
+  --bubble-you-border: rgba(82, 139, 255, 0.32);
+  --bubble-you-glow: rgba(82, 139, 255, 0.22);
+
+  --bubble-them-bg: rgba(152, 195, 121, 0.08);
+  --bubble-them-border: rgba(152, 195, 121, 0.28);
+  --bubble-them-glow: rgba(152, 195, 121, 0.18);
+
+  /* Bottom bar theming */
+  --bb-bg: rgba(36, 40, 48, 0.8);
+  --bb-border: rgba(75, 83, 99, 0.25);
+  --bb-text: #d7dae0;
+  --bb-muted: #a4acba;
+  --bb-accent: #528bff;
+  --bb-accent-secondary: #98c379;
+  --bb-surface: rgba(30, 34, 40, 0.98);
+}
+
+:root[data-theme="atom-one-dark"] ::selection {
+  background: rgba(82, 139, 255, 0.35);
+  color: #ffffff;
+}

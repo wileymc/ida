@@ -1,0 +1,114 @@
+/* Violet Theme (T3.chat inspired - Deep Plum with Pink) */
+:root[data-theme="violet"] {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+
+  color-scheme: dark;
+  color: #f2e1f4;
+  background: linear-gradient(135deg, #0d0610 0%, #1a0c1c 100%);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Theme variables */
+  --text-primary: #f2e1f4;
+  --text-secondary: #c9a8c9;
+  --text-tertiary: #7a5a7a;
+  --placeholder-color: rgba(200, 168, 200, 0.5);
+  --surface-1: rgba(31, 26, 36, 0.85);
+  --surface-2: #15111a;
+  --surface-3: rgba(52, 44, 60, 0.85);
+  --border-1: rgba(241, 196, 230, 0.15);
+  --border-2: rgba(241, 196, 230, 0.25);
+  --hover-bg: rgba(227, 63, 134, 0.12);
+  --menu-shadow: rgba(0, 0, 0, 0.6);
+  --accent-color: #e33f86;
+  --accent-secondary: color-mix(in srgb, var(--accent-color) 62%, var(--text-primary) 38%);
+  --error-color: #ef4444;
+
+  /* Highlight theming */
+  --highlight-bg: rgba(227, 63, 134, 0.25);
+  --highlight-text: #f472b6;
+
+  /* Text selection */
+  --selection-bg: rgba(227, 63, 134, 0.4);
+  --selection-text: #ffffff;
+
+  /* Code block theming */
+  --code-bg: rgba(13, 6, 16, 0.9);
+  --code-header-bg: rgba(31, 26, 36, 0.8);
+  --code-text: #f2e1f4;
+  --code-inline-bg: rgba(227, 63, 134, 0.15);
+  --code-inline-border: rgba(227, 63, 134, 0.3);
+  --code-inline-text: #f472b6;
+
+  /* Transcript bubble theming */
+  --bubble-you-bg: rgba(227, 63, 134, 0.15);
+  --bubble-you-border: rgba(227, 63, 134, 0.3);
+  --bubble-you-glow: rgba(227, 63, 134, 0.2);
+  --bubble-them-bg: rgba(192, 132, 252, 0.08);
+  --bubble-them-border: rgba(192, 132, 252, 0.3);
+  --bubble-them-glow: rgba(192, 132, 252, 0.2);
+
+  /* Bottom bar theming */
+  --bb-bg: rgba(13, 6, 16, 0.65);
+  --bb-border: rgba(241, 196, 230, 0.15);
+  --bb-text: #f2e1f4;
+  --bb-muted: #eaa7cb75;
+  --bb-accent: #e33f86;
+  --bb-surface: rgba(21, 17, 26, 0.98);
+}
+
+:root[data-theme="violet"] ::selection {
+  background: rgba(227, 63, 134, 0.4);
+  color: #ffffff;
+}
+
+:root[data-theme="violet"] input::placeholder,
+:root[data-theme="violet"] textarea::placeholder {
+  color: var(--placeholder-color) !important;
+}
+
+:root[data-theme="violet"] .placeholder,
+:root[data-theme="violet"] .notes-placeholder {
+  color: var(--placeholder-color) !important;
+}
+
+:root[data-theme="violet"] input:where(:not(.ui-inline-edit-field)),
+:root[data-theme="violet"] textarea {
+  border-color: rgba(227, 63, 134, 0.3) !important;
+}
+
+:root[data-theme="violet"] input:where(:not(.ui-inline-edit-field)):focus,
+:root[data-theme="violet"] textarea:focus {
+  border-color: #e33f86 !important;
+}
+
+/* Chat input overrides to prevent double background */
+:root[data-theme="violet"] .doc-chat-input {
+  background: transparent !important;
+  border-top: 1px solid rgba(241, 196, 230, 0.1) !important;
+}
+
+:root[data-theme="violet"] .doc-chat-input-wrapper {
+  background: rgba(21, 17, 26, 0.95) !important;
+  border-color: rgba(241, 196, 230, 0.2) !important;
+}
+
+:root[data-theme="violet"] .doc-chat-input-wrapper:focus-within {
+  background: rgba(21, 17, 26, 1) !important;
+  border-color: #e33f86 !important;
+}
+
+:root[data-theme="violet"] .doc-chat-input-row textarea {
+  background: transparent !important;
+}
+
+:root[data-theme="violet"] .doc-chat-input-row textarea:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}

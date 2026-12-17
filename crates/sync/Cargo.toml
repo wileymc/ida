@@ -1,0 +1,34 @@
+[package]
+name = "sync"
+version = "0.1.0"
+edition = "2021"
+
+[features]
+default = []
+server = ["dep:anyhow", "dep:axum", "dep:chrono", "dep:sqlx", "dep:tracing"]
+browser = ["dep:wasm-bindgen", "dep:wasm-bindgen-futures", "dep:js-sys", "dep:futures-channel", "dep:gloo-timers", "dep:web-sys"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+wasm-bindgen = { version = "=0.2.106", optional = true }
+wasm-bindgen-futures = { version = "0.4.56", optional = true }
+js-sys = { version = "0.3.83", optional = true }
+futures-channel = { version = "0.3", optional = true }
+gloo-timers = { version = "0.3", features = ["futures"], optional = true }
+web-sys = { version = "0.3.83", optional = true, features = ["Window", "Navigator", "Storage", "Crypto", "Request", "RequestInit", "RequestCredentials", "Response", "Headers", "AbortController", "AbortSignal", "IdbFactory", "IdbDatabase", "IdbOpenDbRequest", "IdbRequest", "IdbTransaction", "IdbTransactionMode", "IdbObjectStore", "DomException", "DomStringList", "Event", "EventTarget"] }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+anyhow = { version = "1", optional = true }
+axum = { version = "0.8", features = ["ws"], optional = true }
+chrono = { version = "0.4", optional = true }
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "postgres", "json"], optional = true }
+tracing = { version = "0.1", optional = true }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }
+
+[[test]]
+name = "application"
+required-features = ["server"]

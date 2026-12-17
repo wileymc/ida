@@ -1,0 +1,117 @@
+.workspace-tab-editor {
+  container-type: inline-size;
+}
+
+.workspace-tab-editor-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 10px 8px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.workspace-tab-editor-heading strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.workspace-tab-editor-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.workspace-tab-editor-row {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 32px;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding-block: 4px;
+  border-top: 1px solid var(--border-1);
+}
+
+.workspace-tab-editor-row[data-visible="true"] + [data-visible="false"] {
+  margin-top: 8px;
+  border-color: var(--border-2);
+}
+
+.workspace-tab-editor-row[draggable="true"],
+.workspace-tab-editor-handle:enabled {
+  cursor: grab;
+}
+
+.workspace-tab-editor-row[data-dragging] {
+  opacity: 0.5;
+}
+
+.workspace-tab-editor-row[data-drop-target] {
+  background: var(--hover-bg);
+  box-shadow: inset 2px 0 var(--accent-color);
+}
+
+.workspace-tab-editor-handle {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-tertiary);
+}
+
+.workspace-tab-editor-handle:hover:enabled,
+.workspace-tab-editor-handle:focus-visible {
+  color: var(--text-primary);
+  background: var(--hover-bg);
+}
+
+.workspace-tab-editor-copy {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.workspace-tab-editor-copy strong {
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.workspace-tab-editor-visibility {
+  display: grid;
+  place-items: center;
+  min-height: 28px;
+}
+
+.workspace-tab-editor-visibility input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--accent-color);
+}
+
+.workspace-tab-editor-visibility:has(input:enabled),
+.workspace-tab-editor-visibility input:enabled {
+  cursor: pointer;
+}
+
+@container (max-width: 520px) {
+  .workspace-tab-editor-copy {
+    grid-template-columns: 1fr;
+    gap: 1px;
+  }
+
+  .workspace-tab-editor-row {
+    padding-block: 6px;
+  }
+}

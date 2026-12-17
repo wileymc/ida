@@ -1,0 +1,311 @@
+.animated-splash-logo.error-state-graphic {
+  display: inline-grid;
+  margin: 0;
+  flex: 0 0 auto;
+  place-items: center;
+}
+
+.animated-splash-logo .site-header-logo-mark {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.animated-splash-logo.site-header-logo-graphic .site-header-logo-mark path {
+  opacity: 1;
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: opacity, transform;
+  animation-name: animated-splash-logo-swarm !important;
+  animation-duration: calc(
+    var(--animated-splash-logo-duration, 1800ms) +
+      var(--swarm-duration-offset, 0ms)
+  ) !important;
+  animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95) !important;
+  animation-delay: var(--swarm-delay, 0ms) !important;
+  animation-iteration-count: infinite !important;
+  animation-direction: normal !important;
+  animation-fill-mode: both !important;
+  transition: transform
+    var(--animated-splash-logo-compose-transition, 340ms)
+    cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animated-splash-logo.site-header-logo-graphic .s-c0 { --mini-x: 0; --mini-y: 0; --mini-rot: 0deg; animation-delay: 0ms !important; }
+.animated-splash-logo.site-header-logo-graphic .s-c1 { --mini-x: 0; --mini-y: -7px; --mini-rot: -8deg; animation-delay: 35ms !important; }
+.animated-splash-logo.site-header-logo-graphic .s-c2 { --mini-x: -7px; --mini-y: 0; --mini-rot: 8deg; animation-delay: 65ms !important; }
+.animated-splash-logo.site-header-logo-graphic .s-c3 { --mini-x: 7px; --mini-y: 0; --mini-rot: -8deg; animation-delay: 95ms !important; }
+.animated-splash-logo.site-header-logo-graphic .s-c4 { --mini-x: 0; --mini-y: 7px; --mini-rot: 8deg; animation-delay: 125ms !important; }
+.animated-splash-logo.site-header-logo-graphic .s-k0 { --mini-x: -10px; --mini-y: -10px; --mini-rot: -15deg; animation-delay: 165ms !important; }
+.animated-splash-logo.site-header-logo-graphic .s-k1 { --mini-x: 10px; --mini-y: -10px; --mini-rot: 15deg; animation-delay: 200ms !important; }
+.animated-splash-logo.site-header-logo-graphic .s-k2 { --mini-x: -10px; --mini-y: 10px; --mini-rot: 15deg; animation-delay: 235ms !important; }
+.animated-splash-logo.site-header-logo-graphic .s-k3 { --mini-x: 10px; --mini-y: 10px; --mini-rot: -15deg; animation-delay: 270ms !important; }
+.animated-splash-logo.site-header-logo-graphic .s-d0 { --mini-x: -14px; --mini-y: -14px; --mini-rot: 20deg; animation-delay: 305ms !important; }
+.animated-splash-logo.site-header-logo-graphic .s-d1 { --mini-x: -7px; --mini-y: -14px; --mini-rot: -12deg; animation-delay: 330ms !important; }
+.animated-splash-logo.site-header-logo-graphic .s-d2 { --mini-x: 0; --mini-y: -14px; --mini-rot: 15deg; animation-delay: 355ms !important; }
+.animated-splash-logo.site-header-logo-graphic .s-d3 { --mini-x: 7px; --mini-y: -14px; --mini-rot: -18deg; animation-delay: 380ms !important; }
+.animated-splash-logo.site-header-logo-graphic .s-d4 { --mini-x: 14px; --mini-y: -14px; --mini-rot: 12deg; animation-delay: 405ms !important; }
+.animated-splash-logo.site-header-logo-graphic .s-d5 { --mini-x: -14px; --mini-y: -7px; --mini-rot: -20deg; animation-delay: 340ms !important; }
+.animated-splash-logo.site-header-logo-graphic .s-d6 { --mini-x: -14px; --mini-y: 0; --mini-rot: 15deg; animation-delay: 375ms !important; }
+.animated-splash-logo.site-header-logo-graphic .s-d7 { --mini-x: 14px; --mini-y: -7px; --mini-rot: 18deg; animation-delay: 365ms !important; }
+.animated-splash-logo.site-header-logo-graphic .s-d8 { --mini-x: 14px; --mini-y: 0; --mini-rot: -15deg; animation-delay: 395ms !important; }
+.animated-splash-logo.site-header-logo-graphic .s-d9 { --mini-x: -14px; --mini-y: 7px; --mini-rot: 12deg; animation-delay: 425ms !important; }
+.animated-splash-logo.site-header-logo-graphic .s-d10 { --mini-x: 14px; --mini-y: 7px; --mini-rot: -20deg; animation-delay: 450ms !important; }
+.animated-splash-logo.site-header-logo-graphic .s-d11 { --mini-x: -14px; --mini-y: 14px; --mini-rot: -15deg; animation-delay: 475ms !important; }
+.animated-splash-logo.site-header-logo-graphic .s-d12 { --mini-x: -7px; --mini-y: 14px; --mini-rot: 18deg; animation-delay: 500ms !important; }
+.animated-splash-logo.site-header-logo-graphic .s-d13 { --mini-x: 0; --mini-y: 14px; --mini-rot: -12deg; animation-delay: 525ms !important; }
+.animated-splash-logo.site-header-logo-graphic .s-d14 { --mini-x: 7px; --mini-y: 14px; --mini-rot: 20deg; animation-delay: 550ms !important; }
+.animated-splash-logo.site-header-logo-graphic .s-d15 { --mini-x: 14px; --mini-y: 14px; --mini-rot: -18deg; animation-delay: 575ms !important; }
+
+.animated-splash-logo.site-header-logo-graphic .s-c0 { --swarm-duration-offset: 0ms; --swarm-delay: -200ms; animation-delay: var(--swarm-delay) !important; }
+.animated-splash-logo.site-header-logo-graphic .s-c1 { --swarm-duration-offset: 400ms; --swarm-delay: -1150ms; animation-delay: var(--swarm-delay) !important; }
+.animated-splash-logo.site-header-logo-graphic .s-c2 { --swarm-duration-offset: 750ms; --swarm-delay: -2200ms; animation-delay: var(--swarm-delay) !important; }
+.animated-splash-logo.site-header-logo-graphic .s-c3 { --swarm-duration-offset: 150ms; --swarm-delay: -800ms; animation-delay: var(--swarm-delay) !important; }
+.animated-splash-logo.site-header-logo-graphic .s-c4 { --swarm-duration-offset: 900ms; --swarm-delay: -2700ms; animation-delay: var(--swarm-delay) !important; }
+.animated-splash-logo.site-header-logo-graphic .s-k0 { --swarm-duration-offset: 600ms; --swarm-delay: -1750ms; animation-delay: var(--swarm-delay) !important; }
+.animated-splash-logo.site-header-logo-graphic .s-k1 { --swarm-duration-offset: 250ms; --swarm-delay: -400ms; animation-delay: var(--swarm-delay) !important; }
+.animated-splash-logo.site-header-logo-graphic .s-k2 { --swarm-duration-offset: 1100ms; --swarm-delay: -3100ms; animation-delay: var(--swarm-delay) !important; }
+.animated-splash-logo.site-header-logo-graphic .s-k3 { --swarm-duration-offset: 450ms; --swarm-delay: -1250ms; animation-delay: var(--swarm-delay) !important; }
+.animated-splash-logo.site-header-logo-graphic .s-d0 { --swarm-duration-offset: 300ms; --swarm-delay: -600ms; animation-delay: var(--swarm-delay) !important; }
+.animated-splash-logo.site-header-logo-graphic .s-d1 { --swarm-duration-offset: 850ms; --swarm-delay: -2400ms; animation-delay: var(--swarm-delay) !important; }
+.animated-splash-logo.site-header-logo-graphic .s-d2 { --swarm-duration-offset: 100ms; --swarm-delay: -1000ms; animation-delay: var(--swarm-delay) !important; }
+.animated-splash-logo.site-header-logo-graphic .s-d3 { --swarm-duration-offset: 1250ms; --swarm-delay: -3300ms; animation-delay: var(--swarm-delay) !important; }
+.animated-splash-logo.site-header-logo-graphic .s-d4 { --swarm-duration-offset: 550ms; --swarm-delay: -1900ms; animation-delay: var(--swarm-delay) !important; }
+.animated-splash-logo.site-header-logo-graphic .s-d5 { --swarm-duration-offset: 1000ms; --swarm-delay: -2900ms; animation-delay: var(--swarm-delay) !important; }
+.animated-splash-logo.site-header-logo-graphic .s-d6 { --swarm-duration-offset: 200ms; --swarm-delay: -1450ms; animation-delay: var(--swarm-delay) !important; }
+.animated-splash-logo.site-header-logo-graphic .s-d7 { --swarm-duration-offset: 700ms; --swarm-delay: -2100ms; animation-delay: var(--swarm-delay) !important; }
+.animated-splash-logo.site-header-logo-graphic .s-d8 { --swarm-duration-offset: 50ms; --swarm-delay: -350ms; animation-delay: var(--swarm-delay) !important; }
+.animated-splash-logo.site-header-logo-graphic .s-d9 { --swarm-duration-offset: 1150ms; --swarm-delay: -3200ms; animation-delay: var(--swarm-delay) !important; }
+.animated-splash-logo.site-header-logo-graphic .s-d10 { --swarm-duration-offset: 500ms; --swarm-delay: -1550ms; animation-delay: var(--swarm-delay) !important; }
+.animated-splash-logo.site-header-logo-graphic .s-d11 { --swarm-duration-offset: 800ms; --swarm-delay: -2600ms; animation-delay: var(--swarm-delay) !important; }
+.animated-splash-logo.site-header-logo-graphic .s-d12 { --swarm-duration-offset: 0ms; --swarm-delay: -750ms; animation-delay: var(--swarm-delay) !important; }
+.animated-splash-logo.site-header-logo-graphic .s-d13 { --swarm-duration-offset: 1350ms; --swarm-delay: -3700ms; animation-delay: var(--swarm-delay) !important; }
+.animated-splash-logo.site-header-logo-graphic .s-d14 { --swarm-duration-offset: 350ms; --swarm-delay: -1200ms; animation-delay: var(--swarm-delay) !important; }
+.animated-splash-logo.site-header-logo-graphic .s-d15 { --swarm-duration-offset: 950ms; --swarm-delay: -2850ms; animation-delay: var(--swarm-delay) !important; }
+
+.animated-splash-logo.site-header-logo-graphic .s-c0,
+.animated-splash-logo.site-header-logo-graphic .s-c3,
+.animated-splash-logo.site-header-logo-graphic .s-k0,
+.animated-splash-logo.site-header-logo-graphic .s-k3,
+.animated-splash-logo.site-header-logo-graphic .s-d0,
+.animated-splash-logo.site-header-logo-graphic .s-d3,
+.animated-splash-logo.site-header-logo-graphic .s-d6,
+.animated-splash-logo.site-header-logo-graphic .s-d10,
+.animated-splash-logo.site-header-logo-graphic .s-d12 {
+  --swarm-animation: animated-splash-logo-swarm-a;
+}
+
+.animated-splash-logo.site-header-logo-graphic .s-c1,
+.animated-splash-logo.site-header-logo-graphic .s-c4,
+.animated-splash-logo.site-header-logo-graphic .s-k1,
+.animated-splash-logo.site-header-logo-graphic .s-d1,
+.animated-splash-logo.site-header-logo-graphic .s-d4,
+.animated-splash-logo.site-header-logo-graphic .s-d7,
+.animated-splash-logo.site-header-logo-graphic .s-d9,
+.animated-splash-logo.site-header-logo-graphic .s-d13,
+.animated-splash-logo.site-header-logo-graphic .s-d15 {
+  --swarm-animation: animated-splash-logo-swarm-b;
+}
+
+.animated-splash-logo.site-header-logo-graphic .s-c2,
+.animated-splash-logo.site-header-logo-graphic .s-k2,
+.animated-splash-logo.site-header-logo-graphic .s-d2,
+.animated-splash-logo.site-header-logo-graphic .s-d5,
+.animated-splash-logo.site-header-logo-graphic .s-d8,
+.animated-splash-logo.site-header-logo-graphic .s-d11,
+.animated-splash-logo.site-header-logo-graphic .s-d14 {
+  --swarm-animation: animated-splash-logo-swarm-c;
+}
+
+.animated-splash-logo.site-header-logo-graphic .site-header-logo-mark path {
+  animation-delay: var(--swarm-delay, 0ms) !important;
+}
+
+.animated-splash-logo.is-composed.site-header-logo-graphic
+  .site-header-logo-mark
+  path {
+  transform: translate(0, 0) scale(1) rotate(0deg) !important;
+}
+
+@keyframes animated-splash-logo-swarm {
+  0% {
+    opacity: 1;
+    transform: translate(var(--mini-x, 0), var(--mini-y, 0)) scale(0.5)
+      rotate(var(--mini-rot, 0deg));
+  }
+
+  18% {
+    opacity: 1;
+    transform: translate(var(--mini-y, 0), var(--mini-x, 0)) scale(0.78)
+      rotate(-6deg);
+  }
+
+  38% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1.04) rotate(0deg);
+  }
+
+  55% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.88) rotate(4deg);
+  }
+
+  72% {
+    opacity: 1;
+    transform: translate(var(--mini-y, 0), var(--mini-x, 0)) scale(0.72)
+      rotate(-5deg);
+  }
+
+  86% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1.06) rotate(0deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(var(--mini-x, 0), var(--mini-y, 0)) scale(0.5)
+      rotate(var(--mini-rot, 0deg));
+  }
+}
+
+@keyframes animated-splash-logo-swarm-a {
+  0% {
+    opacity: 1;
+    transform: translate(var(--mini-x, 0), var(--mini-y, 0)) scale(0.5)
+      rotate(var(--mini-rot, 0deg));
+  }
+
+  18% {
+    opacity: 1;
+    transform: translate(var(--mini-y, 0), var(--mini-x, 0)) scale(0.78)
+      rotate(-6deg);
+  }
+
+  38% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1.04) rotate(0deg);
+  }
+
+  55% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.88) rotate(4deg);
+  }
+
+  58% {
+    opacity: 1;
+    transform: translate(var(--mini-y, 0), var(--mini-x, 0)) scale(0.72)
+      rotate(-5deg);
+  }
+
+  72%,
+  84% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+
+  92% {
+    opacity: 1;
+    transform: translate(var(--mini-y, 0), var(--mini-x, 0)) scale(0.74)
+      rotate(5deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(var(--mini-x, 0), var(--mini-y, 0)) scale(0.5)
+      rotate(var(--mini-rot, 0deg));
+  }
+}
+
+@keyframes animated-splash-logo-swarm-b {
+  0% {
+    opacity: 1;
+    transform: translate(var(--mini-y, 0), var(--mini-x, 0)) scale(0.7)
+      rotate(-5deg);
+  }
+
+  24% {
+    opacity: 1;
+    transform: translate(var(--mini-x, 0), var(--mini-y, 0)) scale(0.48)
+      rotate(var(--mini-rot, 0deg));
+  }
+
+  47% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.9) rotate(4deg);
+  }
+
+  62% {
+    opacity: 1;
+    transform: translate(var(--mini-y, 0), var(--mini-x, 0)) scale(0.68)
+      rotate(-7deg);
+  }
+
+  72%,
+  84% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+
+  94% {
+    opacity: 1;
+    transform: translate(var(--mini-x, 0), var(--mini-y, 0)) scale(0.62)
+      rotate(var(--mini-rot, 0deg));
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(var(--mini-y, 0), var(--mini-x, 0)) scale(0.7)
+      rotate(-5deg);
+  }
+}
+
+@keyframes animated-splash-logo-swarm-c {
+  0% {
+    opacity: 1;
+    transform: translate(var(--mini-x, 0), var(--mini-y, 0)) scale(0.58)
+      rotate(var(--mini-rot, 0deg));
+  }
+
+  20% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.82) rotate(-3deg);
+  }
+
+  42% {
+    opacity: 1;
+    transform: translate(var(--mini-y, 0), var(--mini-x, 0)) scale(0.5)
+      rotate(7deg);
+  }
+
+  60% {
+    opacity: 1;
+    transform: translate(var(--mini-x, 0), var(--mini-y, 0)) scale(0.72)
+      rotate(var(--mini-rot, 0deg));
+  }
+
+  72%,
+  84% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+
+  91% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.86) rotate(3deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(var(--mini-x, 0), var(--mini-y, 0)) scale(0.58)
+      rotate(var(--mini-rot, 0deg));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-splash-logo.site-header-logo-graphic .site-header-logo-mark path {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

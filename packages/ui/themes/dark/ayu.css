@@ -1,0 +1,176 @@
+/* Ayu dark theme — codex-theme-v1 */
+:root[data-theme="ayu"] {
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+
+  color-scheme: dark;
+  color: #bfbdb6;
+  background: #10141c;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Core palette (contrast: 60, opaque windows) */
+  --text-primary: #bfbdb6;
+  --text-secondary: #9da3ad;
+  --text-tertiary: #737a86;
+  --placeholder-color: #737a86;
+  --surface-1: #161b24;
+  --surface-2: #0c1017;
+  --surface-3: #1b212c;
+  --input-bg: #161b24;
+  --input-bg-focus: #1b212c;
+  --input-border: #303846;
+  --input-border-focus: #a9823d;
+  --input-focus-ring: #e6b4502e;
+  --leftnav-surface: #0c1017;
+  --border-1: #2a313d;
+  --border-2: #3a4352;
+  --hover-bg: #1b212c;
+  --menu-shadow: #05070b;
+
+  --accent-color: #e6b450;
+  --accent-secondary: #f3d27c;
+  --error-color: #f26d78;
+  --success-color: #70bf56;
+  --danger-color: #f26d78;
+  --diff-added-color: #70bf56;
+  --diff-removed-color: #f26d78;
+  --skill-color: #d0a1ff;
+
+  /* Highlight and selection */
+  --highlight-bg: #3a3020;
+  --highlight-text: #f3d27c;
+  --selection-bg: #594a2b;
+  --selection-text: #fff4d0;
+
+  /* Ayu code palette */
+  --code-bg: #0b0f15;
+  --code-header-bg: #121720;
+  --code-text: #bfbdb6;
+  --code-inline-bg: #2a251b;
+  --code-inline-border: #594a2b;
+  --code-inline-text: #e6b450;
+
+  /* Transcript bubbles */
+  --bubble-you-bg: #2a251b;
+  --bubble-you-border: #594a2b;
+  --bubble-you-glow: #372f20;
+  --bubble-them-bg: #18251d;
+  --bubble-them-border: #31513a;
+  --bubble-them-glow: #223528;
+
+  /* Bottom bar */
+  --bb-bg: #0c1017;
+  --bb-border: #2a313d;
+  --bb-text: #bfbdb6;
+  --bb-muted: #737a86;
+  --bb-accent: #e6b450;
+  --bb-accent-secondary: #70bf56;
+  --bb-success: #70bf56;
+  --bb-surface: #161b24;
+}
+
+:root[data-theme="ayu"] ::selection {
+  background: #594a2b;
+  color: #fff4d0;
+}
+
+:root[data-theme="ayu"] input::placeholder,
+:root[data-theme="ayu"] textarea::placeholder {
+  color: var(--placeholder-color) !important;
+}
+
+/* A few shared components declare their own system stacks. Keep the exported
+   UI font authoritative without affecting monospace code. */
+:root[data-theme="ayu"] :is(
+  .markdown-content,
+  [data-sonner-toaster],
+  .notification-window,
+  .meeting-indicator,
+  .ds-catalog,
+  .shortcut-key,
+  .shortcut-input,
+  .tooltip__kbd
+) {
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+}
+
+/* Ayu syntax colors for Lexical code blocks. */
+:root[data-theme="ayu"] :is(
+  .notes-token-comment,
+  .notes-token-prolog,
+  .notes-token-doctype,
+  .notes-token-cdata
+) {
+  color: #626a73;
+}
+
+:root[data-theme="ayu"] .notes-token-punctuation {
+  color: #bfbdb6;
+}
+
+:root[data-theme="ayu"] :is(
+  .notes-token-property,
+  .notes-token-tag,
+  .notes-token-boolean,
+  .notes-token-number,
+  .notes-token-constant,
+  .notes-token-symbol
+) {
+  color: #d0a1ff;
+}
+
+:root[data-theme="ayu"] .notes-token-deleted {
+  color: #f26d78;
+}
+
+:root[data-theme="ayu"] :is(
+  .notes-token-selector,
+  .notes-token-attr,
+  .notes-token-string,
+  .notes-token-char,
+  .notes-token-builtin
+) {
+  color: #aad94c;
+}
+
+:root[data-theme="ayu"] .notes-token-inserted {
+  color: #70bf56;
+}
+
+:root[data-theme="ayu"] :is(
+  .notes-token-operator,
+  .notes-token-entity,
+  .notes-token-url,
+  .notes-token-variable
+) {
+  color: #59c2ff;
+}
+
+:root[data-theme="ayu"] :is(
+  .notes-token-atrule,
+  .notes-token-attr-value,
+  .notes-token-keyword
+) {
+  color: #ff8f40;
+}
+
+:root[data-theme="ayu"] :is(
+  .notes-token-function,
+  .notes-token-class-name
+) {
+  color: #ffb454;
+}
+
+:root[data-theme="ayu"] :is(
+  .notes-token-regex,
+  .notes-token-important
+) {
+  color: #f29668;
+}

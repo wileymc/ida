@@ -1,0 +1,266 @@
+.acronym-settings {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: var(--text-primary);
+}
+
+.acronym-settings.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.acronym-description {
+  margin: 0 0 16px 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* Sync Notice */
+.acronym-sync-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: color-mix(in srgb, var(--accent-color) 10%, var(--surface-1));
+  border: 1px solid color-mix(in srgb, var(--accent-color) 20%, var(--border-1));
+  border-radius: 6px;
+  margin-bottom: 16px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.acronym-sync-notice svg {
+  color: var(--accent-color);
+  flex-shrink: 0;
+}
+
+.acronym-sync-notice strong {
+  color: var(--text-primary);
+}
+
+.acronym-input-section {
+  padding-bottom: 16px;
+  border-bottom: 0.5px solid var(--border-1);
+  margin-bottom: 16px;
+}
+
+.acronym-input-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.acronym-input,
+.expansion-input {
+  height: 32px;
+  padding: 0 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-1);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-size: 13px;
+  transition: all 0.15s ease;
+}
+
+.acronym-input {
+  width: 120px;
+  flex-shrink: 0;
+  text-transform: uppercase;
+}
+
+.expansion-input {
+  flex: 1;
+}
+
+.acronym-input:focus,
+.expansion-input:focus {
+  outline: none;
+  border-color: var(--accent-color);
+}
+
+.acronym-input::placeholder,
+.expansion-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.add-acronym-btn {
+  height: 32px;
+  padding: 0 14px;
+  background: var(--accent-color);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.add-acronym-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent-color) 85%, black);
+}
+
+.add-acronym-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.add-acronym-btn:disabled {
+  background: var(--surface-3);
+  color: var(--text-tertiary);
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.acronyms-list {
+  flex: 1;
+  min-height: 100px;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.acronyms-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.acronyms-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.acronyms-list::-webkit-scrollbar-thumb {
+  background: var(--border-2);
+  border-radius: 3px;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80px;
+  text-align: center;
+  padding: 16px;
+  color: var(--text-secondary);
+}
+
+.empty-state p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.empty-hint {
+  font-size: 12px !important;
+  color: var(--text-tertiary) !important;
+  margin-top: 8px !important;
+}
+
+.acronym-items {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.acronym-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-1);
+  border-radius: 6px;
+  transition: all 0.15s ease;
+}
+
+.acronym-item:hover {
+  border-color: var(--border-2);
+}
+
+.acronym-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.acronym-label {
+  font-family: monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-color);
+  white-space: nowrap;
+}
+
+.acronym-arrow {
+  color: var(--text-tertiary);
+  font-size: 13px;
+}
+
+.acronym-expansion {
+  flex: 1;
+  color: var(--text-primary);
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.remove-acronym-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+.remove-acronym-btn:hover {
+  background: rgba(244, 67, 54, 0.1);
+  color: #f44336;
+}
+
+.acronym-footer {
+  padding-top: 12px;
+  border-top: 1px solid var(--border-1);
+  margin-top: 12px;
+}
+
+.usage-info {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.usage-info strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .acronym-input-row {
+    grid-template-columns: 1fr;
+  }
+
+  .acronym-input,
+  .expansion-input {
+    width: 100%;
+  }
+
+  .add-acronym-btn {
+    width: 100%;
+    padding: 0.875rem;
+  }
+}

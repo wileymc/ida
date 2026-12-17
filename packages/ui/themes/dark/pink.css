@@ -1,0 +1,96 @@
+/* Pink Dark Theme (Rose Night) */
+:root[data-theme="pink-dark"] {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+
+  color-scheme: dark;
+  color: #fce7f3;
+  background: linear-gradient(135deg, #1a0a14 0%, #2d1524 100%);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Theme variables - Pink Dark Palette */
+  --text-primary: #fce7f3;
+  --text-secondary: #f9a8d4;
+  --text-tertiary: #9d4d76;
+  --placeholder-color: rgba(249, 168, 212, 0.5);
+  --surface-1: rgba(236, 72, 153, 0.08);
+  --surface-2: #1f0d16;
+  --surface-3: rgba(236, 72, 153, 0.15);
+  --border-1: rgba(244, 114, 182, 0.2);
+  --border-2: rgba(244, 114, 182, 0.35);
+  --hover-bg: rgba(236, 72, 153, 0.12);
+  --menu-shadow: rgba(0, 0, 0, 0.6);
+  --accent-color: #ec4899;
+  --accent-secondary: color-mix(in srgb, var(--accent-color) 62%, var(--text-primary) 38%);
+  --error-color: #ef4444;
+
+  /* Highlight theming */
+  --highlight-bg: rgba(244, 114, 182, 0.25);
+  --highlight-text: #f9a8d4;
+
+  /* Text selection */
+  --selection-bg: rgba(236, 72, 153, 0.45);
+  --selection-text: #fce7f3;
+
+  /* Code block theming */
+  --code-bg: rgba(26, 10, 20, 0.95);
+  --code-header-bg: rgba(45, 21, 36, 0.9);
+  --code-text: #fce7f3;
+  --code-inline-bg: rgba(236, 72, 153, 0.15);
+  --code-inline-border: rgba(236, 72, 153, 0.3);
+  --code-inline-text: #f472b6;
+
+  /* Transcript bubble theming */
+  --bubble-you-bg: rgba(236, 72, 153, 0.15);
+  --bubble-you-border: rgba(236, 72, 153, 0.3);
+  --bubble-you-glow: rgba(236, 72, 153, 0.2);
+  --bubble-them-bg: rgba(244, 114, 182, 0.06);
+  --bubble-them-border: rgba(244, 114, 182, 0.25);
+  --bubble-them-glow: rgba(244, 114, 182, 0.15);
+}
+
+:root[data-theme="pink-dark"] input::placeholder,
+:root[data-theme="pink-dark"] textarea::placeholder {
+  color: var(--placeholder-color) !important;
+}
+
+:root[data-theme="pink-dark"] .placeholder,
+:root[data-theme="pink-dark"] .notes-placeholder {
+  color: var(--placeholder-color) !important;
+}
+
+:root[data-theme="pink-dark"] input:where(:not(.ui-inline-edit-field)),
+:root[data-theme="pink-dark"] textarea {
+  background: rgba(0, 0, 0, 0.25) !important;
+  border-color: rgba(236, 72, 153, 0.3) !important;
+}
+
+:root[data-theme="pink-dark"] input:where(:not(.ui-inline-edit-field)):focus,
+:root[data-theme="pink-dark"] textarea:focus {
+  border-color: #ec4899 !important;
+  box-shadow: 0 0 0 2px rgba(236, 72, 153, 0.2) !important;
+}
+
+/* Chat input overrides to prevent double background */
+:root[data-theme="pink-dark"] .doc-chat-input {
+  background: #1a0a14 !important;
+}
+
+:root[data-theme="pink-dark"] .doc-chat-input-wrapper {
+  background: rgba(0, 0, 0, 0.3) !important;
+}
+
+:root[data-theme="pink-dark"] .doc-chat-input-wrapper:focus-within {
+  background: rgba(0, 0, 0, 0.4) !important;
+}
+
+:root[data-theme="pink-dark"] .doc-chat-input-row textarea:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}

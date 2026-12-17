@@ -1,0 +1,204 @@
+.task-date-picker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+}
+
+.task-date-picker__trigger {
+  border: none;
+  background: transparent;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  padding: 0;
+  cursor: pointer;
+}
+
+.task-date-picker__trigger svg {
+  color: var(--text-tertiary);
+}
+
+.task-date-picker__trigger > span {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.task-date-picker__trigger--open {
+  color: var(--text-primary);
+}
+
+.task-date-picker__popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: min(340px, calc(100vw - 40px));
+  border-radius: var(--menu-radius);
+  border: var(--menu-border);
+  background: var(--menu-background);
+  box-shadow: var(--menu-elevation);
+  padding: 10px;
+  z-index: 30;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.task-date-picker__popover--above {
+  top: auto;
+  bottom: calc(100% + 8px);
+}
+
+.task-date-picker__top {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.task-date-picker__label {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  font-weight: 600;
+}
+
+.task-date-picker__value-row {
+  min-height: 34px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--border-2) 85%, transparent);
+  background: color-mix(in srgb, var(--surface-3) 65%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  gap: 8px;
+}
+
+.task-date-picker__value {
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.task-date-picker__clear {
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--surface-1) 88%, transparent);
+  color: var(--text-tertiary);
+  cursor: pointer;
+}
+
+.task-date-picker__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-bottom: 9px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border-1) 72%, transparent);
+}
+
+.task-date-picker__presets button {
+  border: 1px solid color-mix(in srgb, var(--border-1) 85%, transparent);
+  background: color-mix(in srgb, var(--surface-3) 78%, transparent);
+  color: var(--text-secondary);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.task-date-picker__presets button:hover {
+  border-color: var(--border-2);
+  color: var(--text-primary);
+}
+
+.task-date-picker__month-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.task-date-picker__month-row span {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.task-date-picker__month-nav {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.task-date-picker__month-nav button {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  color: var(--text-tertiary);
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.task-date-picker__month-nav button:hover {
+  background: color-mix(in srgb, var(--surface-3) 85%, transparent);
+  color: var(--text-primary);
+}
+
+.task-date-picker__weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin-bottom: 4px;
+}
+
+.task-date-picker__weekdays span {
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-tertiary);
+  font-weight: 600;
+}
+
+.task-date-picker__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.task-date-picker__day {
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-primary);
+  min-height: 32px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.task-date-picker__day:hover {
+  background: color-mix(in srgb, var(--surface-3) 88%, transparent);
+}
+
+.task-date-picker__day--outside {
+  color: color-mix(in srgb, var(--text-tertiary) 55%, transparent);
+}
+
+.task-date-picker__day--selected {
+  background: var(--accent-color);
+  color: white;
+}
+
+.task-date-picker__day--selected:hover {
+  background: color-mix(in srgb, var(--accent-color) 88%, black);
+}

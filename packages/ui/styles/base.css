@@ -1,0 +1,122 @@
+/* Disable pinch zoom and elastic/rubber-band scrolling */
+html, body {
+  touch-action: pan-x pan-y;
+  overscroll-behavior: none;
+  overflow: hidden;
+}
+
+/* Global scrollbar styling - hidden by default, visible on hover/scroll */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+*:hover {
+  scrollbar-color: var(--border-2) transparent;
+}
+
+/* Webkit scrollbar styling (Chrome, Safari, Edge) */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 3px;
+  transition: background 0.2s ease;
+}
+
+/* Show scrollbar thumb on container hover */
+*:hover::-webkit-scrollbar-thumb {
+  background: var(--border-2);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
+
+/* Force default cursor everywhere (when setting is enabled) */
+:root[data-default-cursor="true"] *,
+:root[data-default-cursor="true"] *::before,
+:root[data-default-cursor="true"] *::after {
+  cursor: default !important;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+
+.workspace-content .session-workspace.error-state-view,
+.error-state-view {
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.error-state-view--fullscreen {
+  min-height: 100vh;
+  background: var(--surface-2);
+  color: var(--text-primary);
+}
+
+.error-state-view--with-back {
+  position: relative;
+}
+
+.error-state-card {
+  width: min(420px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.error-state-view--fullscreen .error-state-card {
+  border-radius: 12px;
+  padding: 20px 22px;
+}
+
+.error-state-graphic {
+  display: inline-grid;
+  place-items: center;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.error-state-title {
+  font-size: 20px;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.error-state-message {
+  color: var(--text-tertiary);
+  font-size: 13px;
+  line-height: 1.35;
+  max-width: 32ch;
+}
+
+
+button,input,select,textarea { font-family:inherit; }
+button { cursor:pointer; }
+button:disabled { cursor:default; }

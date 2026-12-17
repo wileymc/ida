@@ -1,0 +1,48 @@
+/* TaskDetailView editor — inherits .notes-code etc. from NotesEditor.css */
+
+.todo-task-detail__editor-wrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+
+.todo-task-detail__editor-inner {
+  flex: 1;
+  position: relative;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  min-height: 0;
+}
+
+.todo-task-detail__section .notes-content-editable {
+  flex: 1;
+  min-height: 100%;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.58;
+  /* 4px horizontal padding leaves room for the selected-image outline
+     (outline-offset 2px + outline-width 2px) which would otherwise be clipped
+     by overflow-x: hidden. */
+  padding: 0 4px;
+  outline: none;
+  caret-color: #587df9;
+  overflow-y: visible;
+  overflow-x: hidden;
+}
+
+.todo-task-detail__section .notes-placeholder {
+  position: absolute;
+  top: 0;
+  left: 4px;
+  color: var(--text-tertiary);
+  pointer-events: none;
+  font-size: 14px;
+  line-height: 1.58;
+}

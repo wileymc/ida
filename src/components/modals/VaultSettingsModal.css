@@ -1,0 +1,236 @@
+/* VaultSettingsModal - Clean layout */
+
+/* Modal container */
+.vault-settings-modal {
+  max-width: 480px;
+  width: 90%;
+}
+
+/* Modal body with proper padding */
+.vault-settings-body {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Section styling */
+.vault-settings-section {
+  /* Sections are laid out by body gap */
+}
+
+.vault-settings-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.vault-settings-section h3 svg {
+  width: 12px;
+  height: 12px;
+  color: var(--accent-color);
+}
+
+/* Stats - clean display row */
+.vault-settings-section--stats {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  background: var(--surface-1);
+  border-radius: 10px;
+  border: 1px solid var(--border-1);
+}
+
+.vault-settings-section--stats h3 {
+  display: none;
+}
+
+.vault-settings-stats {
+  display: flex;
+  gap: 24px;
+  flex: 1;
+}
+
+.vault-settings-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.vault-settings-stat__value {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.vault-settings-stat__label {
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+/* Danger section */
+.vault-settings-section--danger {
+  border-top: 1px solid var(--border-1);
+  padding-top: 16px;
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.vault-settings-section--danger h3 {
+  display: none;
+}
+
+.vault-settings-section--danger .vault-settings-field__hint {
+  margin: 0;
+  flex: 1;
+}
+
+/* Form fields */
+.vault-settings-field {
+  margin-bottom: 12px;
+}
+
+.vault-settings-field:last-child {
+  margin-bottom: 0;
+}
+
+.vault-settings-field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.vault-settings-field input[type="text"],
+.vault-settings-field textarea,
+.vault-settings-field select {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border-1);
+  background: var(--surface-1);
+  color: var(--text-primary);
+  transition: all 0.15s ease;
+  box-sizing: border-box;
+}
+
+.vault-settings-field input[type="text"]:focus,
+.vault-settings-field textarea:focus,
+.vault-settings-field select:focus {
+  outline: none;
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(88, 125, 249, 0.15);
+}
+
+/* Select dropdown styling */
+.vault-settings-field select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 32px;
+  cursor: pointer;
+}
+
+.vault-settings-field select:hover {
+  border-color: var(--border-2);
+}
+
+.vault-settings-field textarea {
+  resize: vertical;
+  min-height: 80px;
+  max-height: 160px;
+  font-family: inherit;
+  line-height: 1.5;
+}
+
+/* Inline checkboxes */
+.vault-settings-checkboxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.vault-settings-field--checkbox {
+  margin-bottom: 4px;
+}
+
+.vault-settings-field--checkbox label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: var(--text-primary);
+  font-weight: 400;
+  font-size: 14px;
+  margin-bottom: 0;
+}
+
+.vault-settings-field--checkbox input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--accent-color);
+  flex-shrink: 0;
+}
+
+/* Inline number input */
+.vault-settings-field__inline-input {
+  width: 56px !important;
+  padding: 4px 8px !important;
+  margin: 0 6px;
+  text-align: center;
+  font-size: 13px !important;
+  border-radius: 6px;
+}
+
+/* Hint text */
+.vault-settings-field__hint {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-top: 6px;
+  line-height: 1.4;
+}
+
+/* Delete button */
+.vault-settings-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 6px;
+  border: 1px solid #ef4444;
+  background: transparent;
+  color: #ef4444;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.vault-settings-delete-btn:hover:not(:disabled) {
+  background: #ef4444;
+  color: white;
+}
+
+.vault-settings-delete-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.vault-settings-delete-btn svg {
+  width: 12px;
+  height: 12px;
+}

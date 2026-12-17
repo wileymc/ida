@@ -1,0 +1,6 @@
+.header-action-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: var(--header-action-row-gap, 8px);
+}

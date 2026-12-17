@@ -1,0 +1,167 @@
+.header-action-button {
+  position: relative;
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  gap: var(--header-action-button-gap, 6px);
+  height: var(--header-action-button-height, 28px);
+  padding: 0 var(--header-action-button-padding-x, 9px);
+  flex: 0 0 auto;
+  border: 0.5px solid transparent;
+  border-radius: var(--header-action-button-radius, 8px);
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.1s ease;
+}
+
+.header-action-button--icon-only {
+  width: var(--header-action-button-height, 28px);
+  padding: 0;
+}
+
+.header-action-button--ghost {
+  background: transparent;
+}
+
+.header-action-button--compact {
+  height: 24px;
+  gap: 5px;
+  padding-inline: 7px;
+  border-radius: 6px;
+}
+
+.header-action-button--compact.header-action-button--icon-only {
+  width: 24px;
+  padding: 0;
+}
+
+.header-action-button--compact .header-action-button__icon {
+  width: 14px;
+  height: 14px;
+  flex-basis: 14px;
+}
+
+.header-action-button--compact .header-action-button__icon > svg {
+  width: 14px;
+  height: 14px;
+}
+
+.header-action-button:hover:not(:disabled) {
+  background: var(--button-hover-bg, color-mix(in srgb, var(--surface-3) 72%, transparent));
+  color: var(--text-primary);
+}
+
+.header-action-button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px
+    color-mix(in srgb, var(--accent-color) 42%, transparent);
+}
+
+.header-action-button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.header-action-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.header-action-button__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+  line-height: 0;
+}
+
+.header-action-button__icon > svg {
+  display: block;
+  width: 15px;
+  height: 15px;
+  flex: none;
+  overflow: visible;
+}
+
+.header-action-button--accent,
+.header-action-button.is-selected {
+  background: color-mix(in srgb, var(--accent-color) 13%, var(--surface-2));
+  color: var(--accent-control-text, var(--accent-color));
+}
+
+.header-action-button--accent:hover:not(:disabled),
+.header-action-button.is-selected:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent-color) 19%, var(--surface-2));
+  color: var(--accent-control-text, var(--accent-color));
+}
+
+.header-action-button--primary {
+  height: var(--header-action-primary-height, 26px);
+  padding-inline: 8px 9px;
+  border-radius: var(--header-action-primary-radius, 7px);
+  background: color-mix(in srgb, var(--accent-color) 16%, var(--surface-2));
+  border-color: var(--accent-control-border, color-mix(in srgb, var(--accent-color) 28%, transparent));
+  color: var(--accent-control-text, var(--accent-color));
+}
+
+.header-action-button--primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent-color) 22%, var(--surface-2));
+  color: var(--accent-control-text, var(--accent-color));
+}
+
+.header-action-button--danger {
+  background: color-mix(in srgb, var(--danger-color, #ef4444) 16%, var(--surface-2));
+  border-color: color-mix(in srgb, var(--danger-color, #ef4444) 30%, transparent);
+  color: var(--danger-color, #ef4444);
+}
+
+.header-action-button--danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--danger-color, #ef4444) 23%, var(--surface-2));
+  color: var(--danger-color, #ef4444);
+}
+
+.header-action-button--success {
+  background: transparent;
+  color: var(--success-color, #22c55e);
+}
+
+.header-action-button--success:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--success-color, #22c55e) 12%, transparent);
+  color: var(--success-color, #22c55e);
+}
+
+.header-action-button__badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  display: grid;
+  place-items: center;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 4px;
+  border: 2px solid var(--surface-1);
+  border-radius: 999px;
+  background: var(--accent-color);
+  color: var(--button-text-on-accent, white);
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-action-button {
+    transition: none;
+  }
+}

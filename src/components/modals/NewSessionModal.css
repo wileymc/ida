@@ -1,0 +1,113 @@
+/* New Session Modal - wide but compact */
+
+/* Overlay - positioned in top third of screen for command-palette feel */
+.modal-overlay.new-session-overlay {
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 15vh;
+}
+
+.new-session-modal {
+  max-width: 520px;
+  width: 90%;
+  overflow: visible;
+  animation: newSessionSlideDown 0.15s ease-out;
+}
+
+@keyframes newSessionSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.new-session-form {
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+}
+
+.new-session-fields {
+  display: flex;
+  gap: 16px;
+  padding: 16px 20px;
+  overflow: visible;
+}
+
+.new-session-fields .form-group {
+  flex: 1;
+  margin-bottom: 0;
+  overflow: visible;
+}
+
+.new-session-fields .form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.new-session-input {
+  width: 100%;
+  padding: 8px 12px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-1);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 14px;
+  transition: all 0.15s ease;
+  box-sizing: border-box;
+}
+
+.new-session-input:focus {
+  outline: none;
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(88, 125, 249, 0.15);
+}
+
+.new-session-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.new-session-modal .account-dropdown__trigger {
+  min-height: 34px;
+  height: auto;
+  padding: 8px 12px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-1);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.new-session-modal .account-dropdown__trigger:hover,
+.new-session-modal .account-dropdown__trigger--open {
+  background: var(--surface-1);
+  border-color: var(--border-1);
+  color: var(--text-primary);
+}
+
+.new-session-modal .account-dropdown__trigger:focus-visible {
+  outline: none;
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(88, 125, 249, 0.15);
+}
+
+.new-session-modal .account-dropdown__placeholder {
+  color: var(--text-tertiary);
+  font-weight: 400;
+}
+
+.new-session-modal .account-dropdown__generic-icon {
+  color: var(--text-tertiary);
+}
+
+.new-session-modal .modal-footer {
+  padding: 12px 20px;
+}

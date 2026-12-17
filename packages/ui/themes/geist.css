@@ -1,0 +1,198 @@
+@font-face {
+  font-family: "Geist";
+  src: url("./fonts/geist-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("./fonts/geist-mono-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Tokyo Night preset with brighter text on its dark surfaces. */
+:root[data-theme="tokyo-night"] {
+  color-scheme: dark;
+  --surface-0: #1a1b26;
+  --surface-1: #242536;
+  --surface-2: #1f2030;
+  --surface-3: #2b2d42;
+  --text-primary: #e0e6ff;
+  --text-secondary: #bec8e8;
+  --text-tertiary: #9da9ce;
+  --accent-color: #3d59a1;
+  --accent-secondary: #7aa2f7;
+  --error-color: #f7768e;
+  --diff-added-color: #449dab;
+  --diff-removed-color: #e58b97;
+  --code-bg: #16161e;
+
+  /* Tokyo Night syntax colors for Lexical. */
+  --syntax-comment: #949fc5;
+  --syntax-constant: #ff9e64;
+  --syntax-string: #9ece6a;
+  --syntax-operator: #89ddff;
+  --syntax-keyword: #bb9af7;
+  --syntax-function: #7aa2f7;
+}
+
+:root:is([data-theme="tokyo-night"], [data-theme="vercel-light"]) {
+  --theme-ui-font: Geist, Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", monospace;
+  font-family: var(--theme-ui-font);
+  line-height: 1.6;
+  font-weight: 400;
+  color: var(--text-primary);
+  background: var(--surface-0);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --surface-2-opaque: var(--surface-2);
+  --leftnav-surface: var(--surface-2);
+  --placeholder-color: var(--text-tertiary);
+  --border-1: color-mix(in srgb, var(--text-primary) 14%, transparent);
+  --border-2: color-mix(in srgb, var(--text-primary) 24%, transparent);
+  --hover-bg: var(--surface-3);
+  --menu-shadow: #00000080;
+  --input-bg: var(--surface-1);
+  --input-bg-focus: var(--surface-3);
+  --input-border: var(--border-2);
+  --input-border-focus: var(--accent-secondary);
+  --input-focus-ring: color-mix(in srgb, var(--accent-color) 30%, transparent);
+  --accent-control-text: var(--accent-secondary);
+  --success-color: var(--diff-added-color);
+  --danger-color: var(--error-color);
+  --skill-color: #ad7bf9;
+
+  --highlight-bg: color-mix(in srgb, var(--skill-color) 22%, var(--surface-0));
+  --highlight-text: var(--skill-color);
+  --selection-bg: color-mix(in srgb, var(--accent-color) 48%, var(--surface-0));
+  --selection-text: var(--text-primary);
+
+  --code-header-bg: var(--surface-1);
+  --code-text: var(--text-primary);
+  --code-inline-bg: color-mix(in srgb, var(--accent-color) 17%, var(--surface-0));
+  --code-inline-border: color-mix(in srgb, var(--accent-color) 45%, var(--surface-0));
+  --code-inline-text: var(--accent-secondary);
+
+  --bubble-you-bg: var(--code-inline-bg);
+  --bubble-you-border: var(--code-inline-border);
+  --bubble-you-glow: color-mix(in srgb, var(--accent-color) 20%, transparent);
+  --bubble-them-bg: color-mix(in srgb, var(--diff-added-color) 9%, var(--surface-0));
+  --bubble-them-border: color-mix(in srgb, var(--diff-added-color) 28%, var(--surface-0));
+  --bubble-them-glow: color-mix(in srgb, var(--diff-added-color) 16%, transparent);
+
+  --bb-bg: var(--surface-2);
+  --bb-border: var(--border-1);
+  --bb-text: var(--text-primary);
+  --bb-muted: var(--text-tertiary);
+  --bb-accent: var(--accent-color);
+  --bb-accent-secondary: var(--diff-added-color);
+  --bb-success: var(--diff-added-color);
+  --bb-surface: var(--surface-1);
+
+  ::selection {
+    background: var(--selection-bg);
+    color: var(--selection-text);
+  }
+
+  :is(input, textarea)::placeholder {
+    color: var(--placeholder-color);
+  }
+
+  :is(.markdown-content, .notification-window, .meeting-indicator) {
+    font-family: var(--theme-ui-font);
+  }
+
+  :is(
+    .markdown-content code,
+    .markdown-content pre code,
+    .markdown-mermaid__label,
+    .notes-text-code,
+    .notes-code,
+    .notes-code.notes-code--mermaid-editing,
+    .notes-mermaid-node__fallback,
+    .notes-mermaid-editor__input
+  ) {
+    font-family: var(--font-mono);
+  }
+
+  :is(.notes-token-comment, .notes-token-prolog, .notes-token-doctype, .notes-token-cdata) {
+    color: var(--syntax-comment);
+  }
+
+  .notes-token-punctuation {
+    color: var(--code-text);
+  }
+
+  :is(.notes-token-property, .notes-token-tag, .notes-token-boolean,
+      .notes-token-number, .notes-token-constant, .notes-token-symbol) {
+    color: var(--syntax-constant);
+  }
+
+  :is(.notes-token-selector, .notes-token-attr, .notes-token-string,
+      .notes-token-char, .notes-token-builtin) {
+    color: var(--syntax-string);
+  }
+
+  :is(.notes-token-operator, .notes-token-entity, .notes-token-url, .notes-token-variable) {
+    color: var(--syntax-operator);
+  }
+
+  :is(.notes-token-atrule, .notes-token-attr-value, .notes-token-keyword, .notes-token-important) {
+    color: var(--syntax-keyword);
+  }
+
+  :is(.notes-token-function, .notes-token-class-name) {
+    color: var(--syntax-function);
+  }
+
+  .notes-token-regex {
+    color: var(--syntax-string);
+  }
+
+  .notes-token-inserted {
+    color: var(--diff-added-color);
+  }
+
+  .notes-token-deleted {
+    color: var(--diff-removed-color);
+  }
+}
+
+/* Vercel Light preset from codex-theme-v1 (contrast 40, opaque windows). */
+:root[data-theme="vercel-light"] {
+  color-scheme: light;
+  --surface-0: #ffffff;
+  --surface-1: #f7f7f7;
+  --surface-2: #fcfcfc;
+  --surface-3: #efefef;
+  --text-primary: #171717;
+  --text-secondary: #525252;
+  --text-tertiary: #666666;
+  --accent-color: #006aff;
+  --accent-secondary: #0055c7;
+  --error-color: #eb001d;
+  --success-color: #147d36;
+  --diff-added-color: #28a948;
+  --diff-removed-color: #eb001d;
+  --skill-color: #924ff7;
+  --menu-shadow: #0000001a;
+  --highlight-text: #6929c4;
+  --selection-bg: color-mix(in srgb, var(--accent-color) 24%, var(--surface-0));
+  --code-bg: var(--surface-1);
+  --code-inline-bg: color-mix(in srgb, var(--accent-color) 9%, var(--surface-0));
+  --code-inline-border: color-mix(in srgb, var(--accent-color) 24%, var(--surface-0));
+  --bb-success: var(--success-color);
+
+  --syntax-comment: #666666;
+  --syntax-constant: #7638b8;
+  --syntax-string: #176630;
+  --syntax-operator: #171717;
+  --syntax-keyword: #a82761;
+  --syntax-function: #0055c7;
+}

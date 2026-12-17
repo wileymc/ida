@@ -1,0 +1,69 @@
+/* Sunrise Theme (Sky & Citrus) */
+:root[data-theme="sunrise"] {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+
+  color-scheme: light;
+  color: #1e293b;
+  background: linear-gradient(135deg, #f0f9ff 0%, #fff7ed 100%);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Theme variables */
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-tertiary: #7d8896;
+  --surface-1: rgba(14, 165, 233, 0.05);
+  --surface-2: #f7fbfd;
+  --surface-3: rgba(14, 165, 233, 0.12);
+  --border-1: rgba(14, 165, 233, 0.15);
+  --border-2: rgba(251, 146, 60, 0.3);
+  --hover-bg: rgba(14, 165, 233, 0.08);
+  --menu-shadow: rgba(30, 41, 59, 0.08);
+  --accent-color: #0ea5e9;
+  --accent-secondary: color-mix(in srgb, var(--accent-color) 62%, var(--text-primary) 38%);
+  --error-color: #dc2626;
+
+  /* Highlight theming */
+  --highlight-bg: rgba(251, 146, 60, 0.25);
+  --highlight-text: #c2410c;
+
+  /* Text selection */
+  --selection-bg: rgba(14, 165, 233, 0.3);
+  --selection-text: #1e293b;
+
+  /* Code block theming */
+  --code-bg: #f8fafc;
+  --code-header-bg: #e2e8f0;
+  --code-text: #1e293b;
+  --code-inline-bg: rgba(14, 165, 233, 0.1);
+  --code-inline-border: rgba(14, 165, 233, 0.25);
+  --code-inline-text: #0369a1;
+
+  /* Transcript bubble theming */
+  --bubble-you-bg: rgba(14, 165, 233, 0.12);
+  --bubble-you-border: rgba(14, 165, 233, 0.25);
+  --bubble-you-glow: rgba(14, 165, 233, 0.15);
+  --bubble-them-bg: rgba(249, 115, 22, 0.08);
+  --bubble-them-border: rgba(249, 115, 22, 0.25);
+  --bubble-them-glow: rgba(249, 115, 22, 0.15);
+
+  /* Bottom bar theming */
+  --bb-bg: rgba(255, 255, 255, 0.85);
+  --bb-border: rgba(14, 165, 233, 0.2);
+  --bb-text: #1e293b;
+  --bb-muted: #64748b;
+  --bb-accent: #0ea5e9;
+  --bb-accent-secondary: #fb923c;
+  --bb-surface: rgba(255, 255, 255, 0.98);
+}
+
+:root[data-theme="sunrise"] ::selection {
+  background: rgba(14, 165, 233, 0.3);
+  color: #1e293b;
+}

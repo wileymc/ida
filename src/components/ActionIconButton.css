@@ -1,0 +1,129 @@
+.action-icon-button {
+  --action-icon-size: 14px;
+  display: inline-flex;
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  flex: 0 0 24px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  line-height: 0;
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.action-icon-button:hover:not(:disabled),
+.action-icon-button:focus-visible {
+  background: var(--surface-3);
+  color: var(--text-primary);
+}
+
+.action-icon-button:focus-visible {
+  outline: none;
+}
+
+.action-icon-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.action-icon-button:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.action-icon-button svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+  flex: none;
+  overflow: visible;
+}
+
+.action-icon-button--compact {
+  --action-icon-size: 12px;
+  width: 20px;
+  height: 20px;
+  flex-basis: 20px;
+  border-radius: 6px;
+}
+
+.action-icon-button--compact svg {
+  width: 12px;
+  height: 12px;
+}
+
+.action-icon-button--compact:active:not(:disabled) {
+  transform: none;
+}
+
+.action-icon-button--outline {
+  border: 0.5px solid color-mix(in srgb, var(--border-1) 70%, transparent);
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.action-icon-button--outline:hover:not(:disabled),
+.action-icon-button--outline:focus-visible {
+  border-color: var(--border-1);
+  background: var(--surface-3);
+  color: var(--text-primary);
+}
+
+.action-icon-button--surface {
+  background: var(--surface-3);
+  color: var(--text-secondary);
+}
+
+.action-icon-button--surface:hover:not(:disabled),
+.action-icon-button--surface:focus-visible {
+  background: var(--button-hover-bg, color-mix(in srgb, var(--surface-3) 94%, white));
+  color: var(--text-primary);
+}
+
+.action-icon-button--surface-outline {
+  border: 0.5px solid color-mix(in srgb, var(--border-1) 70%, transparent);
+  background: var(--surface-3);
+  color: var(--text-secondary);
+}
+
+.action-icon-button--surface-outline:hover:not(:disabled),
+.action-icon-button--surface-outline:focus-visible {
+  border-color: var(--border-1);
+  background: var(--button-hover-bg, color-mix(in srgb, var(--surface-3) 94%, white));
+  color: var(--text-primary);
+}
+
+.action-icon-button--surface-outline:disabled {
+  border-color: color-mix(in srgb, var(--border-1) 38%, transparent);
+  background: color-mix(in srgb, var(--surface-3) 68%, transparent);
+  color: var(--text-tertiary);
+  opacity: 0.48;
+}
+
+.action-icon-button--compact.action-icon-button--outline,
+.action-icon-button--compact.action-icon-button--surface-outline {
+  border-width: 1px;
+}
+
+.action-icon-button--danger:hover:not(:disabled),
+.action-icon-button--danger:focus-visible {
+  background: color-mix(in srgb, #ef4444 12%, transparent);
+  color: #ef4444;
+}
+
+.action-icon-button--accent:hover:not(:disabled),
+.action-icon-button--accent:focus-visible {
+  background: color-mix(in srgb, var(--analytics-accent, var(--accent-color)) 12%, transparent);
+  color: var(--analytics-accent, var(--accent-color));
+}
+
+.action-icon-button.copied {
+  background: color-mix(in srgb, #22c55e 12%, transparent);
+  color: #22c55e;
+}

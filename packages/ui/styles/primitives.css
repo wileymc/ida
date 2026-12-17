@@ -1,0 +1,145 @@
+/* Shared UI primitives for repeatable layout and controls. */
+
+:root {
+  --menu-background: var(--dropdown-menu-surface, var(--surface-2));
+  --menu-border: 1px solid var(--border-1);
+  --menu-radius: 8px;
+  --menu-elevation: 0 4px 16px var(--menu-shadow);
+  --menu-padding: 4px;
+  --menu-item-min-height: 28px;
+  --menu-item-padding-x: 8px;
+  --menu-item-padding: var(--menu-padding) var(--menu-item-padding-x);
+  --menu-item-gap: 8px;
+  --menu-item-radius: 4px;
+  --menu-item-font-size: 12px;
+  --menu-item-line-height: 16px;
+  --menu-search-padding: 6px calc(var(--menu-padding) + var(--menu-item-padding-x));
+  --menu-search-gap: 6px;
+  --menu-label-padding: 6px var(--menu-item-padding-x) 4px;
+  --menu-label-font-size: 10px;
+}
+
+.ui-fill {
+  flex: 1;
+  min-height: 0;
+}
+
+.ui-fill-col {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.ui-btn-compact,
+.btn-action {
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 10px;
+  height: 26px;
+  background: var(--surface-3);
+  border: 0.5px solid color-mix(in srgb, var(--border-1) 70%, transparent);
+  border-radius: 5px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.ui-btn-compact:hover:where(:not(:disabled)),
+.btn-action:hover:where(:not(:disabled)) {
+  background: var(--button-hover-bg, color-mix(in srgb, var(--surface-3) 98%, white));
+  border-color: var(--border-1);
+  color: var(--text-secondary);
+}
+
+.ui-btn-compact:disabled,
+.btn-action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ui-btn-icon,
+.btn-action--icon {
+  width: 24px;
+  padding: 0;
+}
+
+.ui-btn-sm,
+.btn-action--sm {
+  height: 22px;
+  padding: 0 8px;
+  font-size: 11px;
+  gap: 4px;
+}
+
+.ui-btn-sm.ui-btn-icon,
+.btn-action--sm.btn-action--icon {
+  width: 22px;
+  padding: 0;
+}
+
+/* Use on both the display button and the input so the field keeps its height. */
+.ui-inline-edit-field {
+  display: inline-block;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  height: var(--inline-edit-field-height, 1.25rem);
+  margin: 0;
+  padding: 0 0.1875rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  font-family: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+button.ui-inline-edit-field:enabled {
+  cursor: pointer;
+}
+
+button.ui-inline-edit-field:enabled:is(:hover, :focus-visible) {
+  background: var(--surface-3);
+  color: var(--text-primary);
+}
+
+input.ui-inline-edit-field {
+  appearance: none;
+  width: 100%;
+  cursor: text;
+}
+
+button.ui-inline-edit-field:focus-visible,
+input.ui-inline-edit-field:focus {
+  border-color: var(--accent-color);
+  outline: none;
+}
+
+/* ── Breadcrumb pill ─────────────────────────────────────── */
+.breadcrumb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 21px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  background: var(--surface-2);
+  border: 1px solid var(--border-1);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--text-primary);
+  white-space: nowrap;
+}

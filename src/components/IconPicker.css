@@ -1,0 +1,208 @@
+.icon-picker {
+  position: relative;
+  display: inline-flex;
+}
+
+.icon-picker__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  flex-shrink: 0;
+}
+
+.icon-picker__trigger:hover {
+  background: color-mix(in srgb, var(--accent-color) 15%, transparent);
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+  box-shadow: 0 0 0 1px var(--accent-color);
+}
+
+.icon-picker__dropdown {
+  position: fixed;
+  z-index: 10000;
+  background: var(--menu-background);
+  border: var(--menu-border);
+  border-radius: var(--menu-radius);
+  box-shadow: var(--menu-elevation);
+  max-height: 400px;
+  overflow: hidden;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  width: 332px;
+}
+
+.icon-picker__search {
+  display: flex;
+  padding: var(--menu-search-padding);
+  border-bottom: 1px solid var(--border-1, var(--border));
+  flex-shrink: 0;
+  gap: var(--menu-search-gap);
+  align-items: center;
+}
+
+.icon-picker__search-icon {
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+}
+
+.icon-picker__search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  font-size: var(--menu-item-font-size);
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-primary);
+  outline: none;
+  line-height: var(--menu-item-line-height);
+}
+
+.icon-picker__search-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.icon-picker__search-input:focus,
+.icon-picker__search-input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.icon-picker__grid-wrapper {
+  position: relative;
+  min-height: 0;
+  flex: 1;
+}
+
+.icon-picker__grid-wrapper::before,
+.icon-picker__grid-wrapper::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 16px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.icon-picker__grid-wrapper::before {
+  top: 0;
+  background: linear-gradient(to bottom, var(--surface-2, #1a1a1a), transparent);
+}
+
+.icon-picker__grid-wrapper::after {
+  bottom: 0;
+  background: linear-gradient(to top, var(--surface-2, #1a1a1a), transparent);
+  border-radius: 0 0 7px 7px;
+}
+
+.icon-picker__grid-wrapper.can-scroll-up::before {
+  opacity: 1;
+}
+
+.icon-picker__grid-wrapper.can-scroll-down::after {
+  opacity: 1;
+}
+
+.icon-picker__grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  max-height: 320px;
+  padding: var(--menu-padding);
+}
+
+.icon-picker__no-results {
+  grid-column: 1 / -1;
+  padding: 16px;
+  text-align: center;
+  color: var(--text-tertiary);
+  font-size: 12px;
+}
+
+.icon-picker__option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.icon-picker__option:hover {
+  background: var(--bg-hover, rgba(255, 255, 255, 0.08));
+  color: var(--accent-color);
+}
+
+.icon-picker__option.selected {
+  background: var(--accent-color);
+  color: white;
+}
+
+/* ---- Color-mode trigger ---- */
+.icon-picker__trigger--color {
+  border: 1px solid transparent;
+  border-radius: 7px;
+}
+
+.icon-picker__trigger--color:hover {
+  box-shadow: 0 0 0 1px currentColor;
+  background: unset;
+  border-color: unset;
+  color: unset;
+}
+
+/* ---- Color swatches ---- */
+.icon-picker__colors {
+  display: flex;
+  gap: 6px;
+  flex-wrap: nowrap;
+  padding: 10px 12px;
+  flex-shrink: 0;
+}
+
+.icon-picker__swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.icon-picker__swatch:hover {
+  transform: scale(1.15);
+}
+
+.icon-picker__swatch.selected {
+  border-color: #fff;
+  box-shadow: 0 0 0 1.5px currentColor;
+}
+
+.icon-picker__divider {
+  height: 1px;
+  background: var(--border-1, var(--border));
+  margin: 0;
+  flex-shrink: 0;
+}

@@ -1,0 +1,150 @@
+/* Codex Light Theme */
+:root[data-theme="codex-light"] {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+
+  color-scheme: light;
+  color: #1a1c1f;
+  background: #f4f5f7;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Theme variables */
+  --text-primary: #1a1c1f;
+  --text-secondary: rgba(26, 28, 31, 0.72);
+  --text-tertiary: rgba(26, 28, 31, 0.44);
+  --placeholder-color: rgba(26, 28, 31, 0.46);
+  --surface-1: #ffffff;
+  --surface-2: #ffffff;
+  --surface-3: rgba(26, 28, 31, 0.075);
+  --input-bg: #f1f3f5;
+  --input-bg-focus: #ffffff;
+  --input-border: rgba(26, 28, 31, 0.16);
+  --input-border-focus: rgba(51, 156, 255, 0.5);
+  --input-focus-ring: rgba(51, 156, 255, 0.16);
+  --border-1: rgba(26, 28, 31, 0.12);
+  --border-2: rgba(26, 28, 31, 0.18);
+  --hover-bg: rgba(51, 156, 255, 0.08);
+  --menu-shadow: rgba(26, 28, 31, 0.1);
+  --accent-color: #339cff;
+  /* Tinted controls need readable foregrounds independent of solid accent fills. */
+  --accent-control-text: #0058b0;
+  --accent-control-border: #6193c6;
+  --accent-secondary: color-mix(in srgb, var(--accent-color) 62%, var(--text-primary) 38%);
+  --error-color: #ba2623;
+
+  /* Highlight theming */
+  --highlight-bg: rgba(146, 79, 247, 0.16);
+  --highlight-text: #924ff7;
+
+  /* Text selection */
+  --selection-bg: rgba(51, 156, 255, 0.28);
+  --selection-text: #1a1c1f;
+
+  /* Code block theming */
+  --code-bg: #f4f5f7;
+  --code-header-bg: #ffffff;
+  --code-text: #1a1c1f;
+  --code-inline-bg: rgba(51, 156, 255, 0.1);
+  --code-inline-border: rgba(51, 156, 255, 0.24);
+  --code-inline-text: #006fd6;
+
+  /* Transcript bubble theming */
+  --bubble-you-bg: rgba(51, 156, 255, 0.1);
+  --bubble-you-border: rgba(51, 156, 255, 0.26);
+  --bubble-you-glow: rgba(51, 156, 255, 0.14);
+  --bubble-them-bg: rgba(0, 162, 64, 0.07);
+  --bubble-them-border: rgba(0, 162, 64, 0.24);
+  --bubble-them-glow: rgba(0, 162, 64, 0.12);
+
+  /* Bottom bar theming */
+  --bb-bg: rgba(244, 245, 247, 0.88);
+  --bb-border: rgba(26, 28, 31, 0.12);
+  --bb-text: #1a1c1f;
+  --bb-muted: rgba(26, 28, 31, 0.5);
+  --bb-accent: #339cff;
+  --bb-accent-secondary: #00a240;
+  --bb-surface: #ffffff;
+}
+
+:root[data-theme="codex-light"] ::selection {
+  background: rgba(51, 156, 255, 0.28);
+  color: #1a1c1f;
+}
+
+:root[data-theme="codex-light"] input::placeholder,
+:root[data-theme="codex-light"] textarea::placeholder {
+  color: var(--placeholder-color) !important;
+}
+
+:root[data-theme="codex-light"] .placeholder,
+:root[data-theme="codex-light"] .notes-placeholder {
+  color: var(--placeholder-color) !important;
+}
+
+:root[data-theme="codex-light"] :is(
+  input:not([type]),
+  input[type="date"],
+  input[type="datetime-local"],
+  input[type="email"],
+  input[type="month"],
+  input[type="number"],
+  input[type="password"],
+  input[type="search"],
+  input[type="tel"],
+  input[type="text"],
+  input[type="time"],
+  input[type="url"],
+  input[type="week"],
+  textarea
+):where(:not(.ui-inline-edit-field)) {
+  background: var(--input-bg) !important;
+  border-color: var(--input-border) !important;
+}
+
+:root[data-theme="codex-light"] :is(
+  input:not([type]),
+  input[type="date"],
+  input[type="datetime-local"],
+  input[type="email"],
+  input[type="month"],
+  input[type="number"],
+  input[type="password"],
+  input[type="search"],
+  input[type="tel"],
+  input[type="text"],
+  input[type="time"],
+  input[type="url"],
+  input[type="week"],
+  textarea
+):where(:not(.ui-inline-edit-field)):focus {
+  background: var(--input-bg-focus) !important;
+  border-color: var(--input-border-focus) !important;
+  box-shadow: 0 0 0 2px var(--input-focus-ring) !important;
+}
+
+:root[data-theme="codex-light"] :is(
+  .account-comments__textarea,
+  .agent-chat-panel__textarea,
+  .doc-chat-header__pill-input,
+  .doc-chat-input-row textarea,
+  .sessions-breadcrumb__pill-input,
+  .task-modal__title-input
+) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme="codex-light"] :is(
+  .agent-chat-panel__textarea,
+  .doc-chat-input-row textarea,
+  .task-modal__title-input
+):focus {
+  border-color: transparent !important;
+  box-shadow: none !important;
+}

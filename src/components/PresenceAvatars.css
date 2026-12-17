@@ -1,0 +1,47 @@
+.presence-avatars {
+  display: flex;
+  align-items: center;
+}
+
+.presence-avatars__list {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.presence-avatars__item {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: 2px solid var(--surface-2);
+  background: var(--surface-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-left: -6px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+.presence-avatars__item:first-child {
+  margin-left: 0;
+}
+
+.presence-avatars__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.presence-avatars__initials,
+.presence-avatars__more {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 0.02em;
+}
+
+.presence-avatars__item--more {
+  background: var(--surface-1);
+}

@@ -1,0 +1,34 @@
+.email-person-name-suggestion {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  margin-top: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+}
+.email-person-name-suggestion > svg {
+  flex-shrink: 0;
+}
+.email-person-name-suggestion > span {
+  overflow-wrap: anywhere;
+}
+.email-person-name-suggestion:hover:not(:disabled) {
+  color: var(--text-primary);
+}
+.email-person-name-suggestion:focus-visible {
+  outline: 2px solid var(--text-secondary);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.email-person-name-suggestion:disabled {
+  opacity: 0.55;
+  cursor: default;
+}

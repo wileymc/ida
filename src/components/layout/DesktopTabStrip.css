@@ -1,0 +1,177 @@
+.desktop-tab-strip {
+  --desktop-tab-px: var(--title-bar-point, 1px);
+  --desktop-tab-height: min(
+    calc(26 * var(--desktop-tab-px)),
+    calc(var(--title-bar-height-effective, calc(36 * var(--desktop-tab-px))) - 4 * var(--desktop-tab-px))
+  );
+  --desktop-tab-radius: calc(10 * var(--desktop-tab-px));
+  display: flex;
+  align-items: center;
+  inline-size: max-content;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  gap: calc(5 * var(--desktop-tab-px));
+  user-select: none;
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}
+
+.desktop-tab-strip__list {
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+  gap: calc(6 * var(--desktop-tab-px));
+  overflow-x: auto;
+  overflow-y: hidden;
+  overflow-anchor: none;
+  overscroll-behavior-x: none;
+  scroll-behavior: auto;
+  scrollbar-width: none;
+}
+
+.desktop-tab-strip__list::-webkit-scrollbar {
+  display: none;
+}
+
+.desktop-tab-strip > .tooltip-trigger {
+  flex: none;
+}
+
+.desktop-tab-strip__item {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  box-sizing: border-box;
+  inline-size: calc(212 * var(--desktop-tab-px));
+  min-inline-size: min(calc(100% - 2px), calc(96 * var(--desktop-tab-px)));
+  block-size: var(--desktop-tab-height);
+  border-radius: var(--desktop-tab-radius);
+  background: color-mix(in srgb, var(--text-primary) 5%, transparent);
+  color: color-mix(in srgb, var(--text-secondary) 85%, var(--app-chrome-bg));
+}
+
+.desktop-tab-strip__item:hover {
+  background: color-mix(in srgb, var(--text-primary) 8%, transparent);
+  color: var(--text-primary);
+}
+
+.desktop-tab-strip__item[data-active="true"] {
+  background: color-mix(in srgb, var(--text-primary) 9%, transparent);
+  color: var(--text-primary);
+}
+
+.desktop-tab-strip__tab,
+.desktop-tab-strip__close,
+.desktop-tab-strip__new {
+  display: flex;
+  align-items: center;
+  border: 0;
+  border-radius: inherit;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}
+
+.desktop-tab-strip__tab {
+  flex: 1;
+  min-inline-size: 0;
+  block-size: 100%;
+  gap: calc(8 * var(--desktop-tab-px));
+  padding-inline: calc(12 * var(--desktop-tab-px));
+  font-size: calc(12 * var(--desktop-tab-px));
+  font-weight: 500;
+  line-height: 1;
+}
+
+.desktop-tab-strip__icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  inline-size: calc(14 * var(--desktop-tab-px));
+  block-size: calc(14 * var(--desktop-tab-px));
+  color: var(--text-secondary);
+}
+
+.desktop-tab-strip__icon > svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.desktop-tab-strip__label {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.desktop-tab-strip__close,
+.desktop-tab-strip__new {
+  flex: 0 0 auto;
+  justify-content: center;
+  color: var(--text-secondary);
+}
+
+.desktop-tab-strip__close {
+  inline-size: calc(18 * var(--desktop-tab-px));
+  block-size: calc(18 * var(--desktop-tab-px));
+  margin-inline-end: calc(8 * var(--desktop-tab-px));
+  border-radius: 50%;
+  font-size: calc(12 * var(--desktop-tab-px));
+  visibility: hidden;
+}
+
+.desktop-tab-strip__item:is(:hover, :focus-within) .desktop-tab-strip__close {
+  visibility: visible;
+}
+
+.desktop-tab-strip__new {
+  inline-size: calc(24 * var(--desktop-tab-px));
+  block-size: var(--desktop-tab-height);
+  border-radius: var(--desktop-tab-radius);
+  font-size: calc(14 * var(--desktop-tab-px));
+}
+
+.desktop-tab-strip__close:hover,
+.desktop-tab-strip__new:hover {
+  background: color-mix(in srgb, var(--text-primary) 10%, transparent);
+  color: var(--text-primary);
+}
+
+.desktop-tab-strip button:focus-visible {
+  outline: 1px solid var(--accent-color);
+  outline-offset: -2px;
+}
+
+.web-workspace-toolbar .desktop-tab-strip {
+  --desktop-tab-height: 28px;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .web-workspace-toolbar .desktop-tab-strip {
+    --desktop-tab-height: 36px;
+  }
+
+  .web-workspace-toolbar .desktop-tab-strip__item {
+    min-inline-size: min(calc(100% - 2px), 128px);
+  }
+
+  .web-workspace-toolbar .desktop-tab-strip__tab {
+    gap: 6px;
+    padding-inline: 10px 2px;
+  }
+
+  .web-workspace-toolbar .desktop-tab-strip__close {
+    margin-inline-end: 2px;
+  }
+
+  .web-workspace-toolbar .desktop-tab-strip__close,
+  .web-workspace-toolbar .desktop-tab-strip__new {
+    visibility: visible;
+    inline-size: 32px;
+    block-size: 32px;
+  }
+}

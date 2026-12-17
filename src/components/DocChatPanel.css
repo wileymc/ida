@@ -1,0 +1,495 @@
+/* =================================================================
+   DOC CHAT PANEL - Documentation Q&A interface
+   Styled to match the session view conversation panel
+   ================================================================= */
+
+.doc-chat-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+}
+
+/* Header - matches accounts/knowledge base breadcrumb bar */
+.doc-chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 40px;
+  padding: 6px 24px;
+  border-bottom: 0.5px solid var(--border-1);
+  background: transparent;
+  flex-shrink: 0;
+}
+
+.doc-chat-header__breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.doc-chat-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.doc-chat-header__label {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 26px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.doc-chat-header__label:hover {
+  color: var(--accent-color);
+}
+
+.doc-chat-header__sep {
+  color: var(--text-tertiary);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
+  user-select: none;
+}
+
+.doc-chat-header__input-wrapper {
+  display: inline-grid;
+  grid-template-columns: auto;
+  min-width: 0;
+  max-width: 400px;
+}
+
+.doc-chat-header__input-sizer,
+.doc-chat-header__pill-input {
+  grid-area: 1 / 1;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: inherit;
+  line-height: 1;
+  padding: 4px 12px;
+  border: 1px solid transparent;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.doc-chat-header__input-sizer {
+  visibility: hidden;
+  white-space: pre;
+}
+
+.doc-chat-header__pill-input {
+  width: 100%;
+  min-width: 0;
+  background: var(--surface-2);
+  border-color: var(--border-1);
+  border-radius: 14px;
+  color: var(--text-primary);
+  outline: none;
+  cursor: text;
+  transition: border-color 0.15s ease;
+}
+
+.doc-chat-header__pill-input:hover {
+  border-color: var(--border-2);
+}
+
+.doc-chat-header__pill-input:focus {
+  border-color: var(--accent-color);
+}
+
+.doc-chat-header__pill-input::selection {
+  background: var(--accent-color);
+  color: white;
+}
+
+.doc-chat-clear-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  height: 26px;
+  background: var(--surface-3);
+  border: 1px solid var(--border-2);
+  border-radius: 5px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.doc-chat-clear-btn:hover:not(:disabled) {
+  background: var(--hover-bg);
+  border-color: var(--accent-color);
+  color: var(--text-primary);
+}
+
+.doc-chat-clear-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Conversation Area - matches session view */
+.doc-chat-conversation {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0 24px;
+}
+
+/* The VirtualizedConversation provides .conversation-messages which has
+   the mask gradient styling from App.css. No additional styling needed. */
+
+/* Empty State - cleaner, minimal */
+.doc-chat-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  padding: 24px;
+  gap: 0.75rem;
+  color: var(--text-tertiary);
+}
+
+.doc-chat-empty-icon {
+  font-size: 2rem;
+  opacity: 0.4;
+}
+
+.doc-chat-empty h2 {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.doc-chat-empty p {
+  font-size: 0.8125rem;
+  color: var(--text-tertiary);
+  margin: 0;
+  max-width: 260px;
+  line-height: 1.5;
+}
+
+/* Suggestion Buttons - subtle, elegant */
+.doc-chat-suggestions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 400px;
+  margin-top: 0.5rem;
+}
+
+.doc-chat-suggestions button {
+  padding: 0.625rem 1rem;
+  font-size: 0.8125rem;
+  background: var(--surface-1);
+  border: 1px solid var(--border-1);
+  border-radius: 8px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s ease;
+}
+
+.doc-chat-suggestions button:hover {
+  background: var(--surface-2);
+  border-color: var(--border-2);
+  color: var(--text-primary);
+}
+
+/* Only animate freshly loaded suggestions */
+.doc-chat-suggestions button.animate {
+  animation: suggestionFadeIn 0.3s ease-out forwards;
+}
+
+@keyframes suggestionFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Stagger the fade-in for each animated button */
+.doc-chat-suggestions button.animate:nth-child(1) { animation-delay: 0ms; }
+.doc-chat-suggestions button.animate:nth-child(2) { animation-delay: 50ms; }
+.doc-chat-suggestions button.animate:nth-child(3) { animation-delay: 100ms; }
+
+/* Skeleton Loading State */
+.suggestion-skeleton {
+  position: relative;
+  height: 42px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-1);
+  border-radius: 8px;
+  overflow: hidden;
+  animation: skeletonFadeIn 0.2s ease-out forwards;
+}
+
+@keyframes skeletonFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.suggestion-skeleton::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 1rem;
+  right: 3rem;
+  height: 10px;
+  background: var(--surface-3);
+  border-radius: 4px;
+  transform: translateY(-50%);
+}
+
+.suggestion-skeleton:nth-child(2)::before {
+  right: 5rem;
+}
+
+.suggestion-skeleton:nth-child(3)::before {
+  right: 4rem;
+}
+
+.skeleton-shimmer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--accent-color) 8%, transparent) 50%,
+    transparent 100%
+  );
+  animation: shimmer 1.8s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Input Area - matches session view conversation-input */
+.doc-chat-input {
+  display: flex;
+  justify-content: center;
+  padding: 0.75rem 1rem;
+  background: var(--surface-1);
+  border-top: 0.5px solid var(--border-1);
+  flex-shrink: 0;
+}
+
+.doc-chat-input-wrapper {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  max-width: 720px;
+  border: 1px solid var(--border-1);
+  border-radius: 12px;
+  transition: all 0.2s ease;
+  background: color-mix(in srgb, var(--surface-1) 97.6%, var(--accent-color) 1%);
+}
+
+.doc-chat-input-wrapper:focus-within {
+  background: var(--surface-2);
+  border-color: var(--accent-color);
+}
+
+.doc-chat-input-top-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px 0 8px;
+}
+
+.doc-chat-add-context-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 6px 3px 6px;
+  background: transparent;
+  border: 1px solid var(--border-1);
+  border-radius: 4px;
+  color: var(--text-tertiary);
+  font-size: 11px;
+  font-family: inherit;
+  font-weight: 500;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.doc-chat-add-context-btn:hover {
+  background: var(--surface-3);
+  border-color: var(--border-2);
+  color: var(--text-secondary);
+}
+
+.doc-chat-add-context-btn:active {
+  transform: scale(0.97);
+}
+
+.doc-chat-add-context-btn svg {
+  opacity: 0.7;
+}
+
+.doc-chat-input-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.doc-chat-input-row textarea {
+  flex: 1;
+  padding: 0.5rem 0 0.625rem 0.875rem;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-family: inherit;
+  line-height: 1.4;
+  outline: none;
+  resize: none;
+}
+
+.doc-chat-input-row textarea::placeholder {
+  color: var(--text-tertiary);
+}
+
+.doc-chat-send-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-right: 6px;
+  margin-bottom: 6px;
+  padding: 0;
+  background: var(--accent-color);
+  border: none;
+  border-radius: 50%;
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.doc-chat-send-btn:hover:not(:disabled) {
+  opacity: 0.85;
+  transform: scale(1.05);
+}
+
+.doc-chat-send-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.doc-chat-send-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Scrollbar styling - matches session view */
+.doc-chat-conversation .conversation-messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.doc-chat-conversation .conversation-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.doc-chat-conversation .conversation-messages::-webkit-scrollbar-thumb {
+  background: var(--border-2);
+  border-radius: 3px;
+}
+
+.doc-chat-conversation .conversation-messages::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
+
+/* Context Chip - compact inline in top row */
+.doc-chat-context-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 6px 3px 8px;
+  background: var(--surface-3);
+  border-radius: 4px;
+  max-width: fit-content;
+  animation: context-chip-slide-in 0.15s ease-out;
+}
+
+@keyframes context-chip-slide-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.context-chip-text {
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px;
+}
+
+.context-chip-remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  color: var(--text-tertiary);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+
+.context-chip-remove:hover {
+  background: var(--hover-bg);
+  color: var(--text-primary);
+}

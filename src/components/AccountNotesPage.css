@@ -1,0 +1,98 @@
+/* =================================================================
+   ACCOUNT NOTES PAGE
+   ================================================================= */
+
+.account-notes-page {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.account-notes-page .account-panel__content {
+  background: transparent;
+  padding: 0;
+}
+
+button.accounts-breadcrumb__pill {
+  cursor: pointer;
+  background: var(--surface-2);
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+button.accounts-breadcrumb__pill:hover {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}
+
+.account-notes-page__content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.account-notes-page__editor {
+  padding: 0;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.account-notes-page__pager-host {
+  display: flex;
+  align-items: center;
+}
+
+.account-notes-page__editor .account-notes-browser {
+  border: 0;
+  border-radius: 0;
+}
+
+.account-notes-page__editor .account-note-editor-wrapper {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.account-notes-page__editor .notes-editor-wrapper,
+.account-notes-page__editor .notes-editor-inner {
+  background: transparent;
+}
+
+.account-notes-page__editor .notes-editor-inner {
+  background: transparent !important;
+}
+
+.account-notes-page__editor .account-note-editor-wrapper,
+.account-notes-page__editor .notes-editor-wrapper,
+.account-notes-page__editor .notes-editor-inner {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.account-notes-page__editor .notes-content-editable {
+  padding: 24px;
+  padding-left: max(24px, calc((100% - 860px) / 2));
+  padding-right: max(24px, calc((100% - 860px) / 2));
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  align-items: stretch;
+}
+
+.account-notes-page__editor .notes-content-editable > * {
+  max-width: 860px;
+  width: 100%;
+}
+
+.account-notes-page__editor .notes-placeholder {
+  top: 24px;
+  left: max(24px, calc((100% - 860px) / 2));
+  transform: none;
+  width: 100%;
+  max-width: 860px;
+}

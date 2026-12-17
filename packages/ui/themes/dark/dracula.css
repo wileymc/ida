@@ -1,0 +1,69 @@
+/* Dracula Theme (https://draculatheme.com) */
+:root[data-theme="dracula"] {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+
+  color-scheme: dark;
+  color: #f8f8f2;
+  background: linear-gradient(135deg, #282a36 0%, #1e1f29 100%);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Theme variables - Dracula Color Palette */
+  --text-primary: #f8f8f2; /* Foreground */
+  --text-secondary: #bfbfbf; /* Lighter comment */
+  --text-tertiary: #6272a4; /* Comment */
+  --surface-1: rgba(68, 71, 90, 0.2); /* Selection with transparency */
+  --surface-2: #21222c; /* Slightly lighter than background */
+  --surface-3: rgba(98, 114, 164, 0.4); /* Darker comment */
+  --border-1: rgba(98, 114, 164, 0.3); /* Comment */
+  --border-2: rgba(98, 114, 164, 0.5); /* Comment stronger */
+  --hover-bg: rgba(68, 71, 90, 0.5); /* Selection */
+  --menu-shadow: rgba(0, 0, 0, 0.5);
+  --accent-color: #bd93f9; /* Purple */
+  --accent-secondary: color-mix(in srgb, var(--accent-color) 62%, var(--text-primary) 38%);
+  --error-color: #ef4444;
+
+  /* Highlight theming */
+  --highlight-bg: rgba(241, 250, 140, 0.2);
+  --highlight-text: #f1fa8c;
+
+  /* Text selection */
+  --selection-bg: rgba(189, 147, 249, 0.4);
+  --selection-text: #f8f8f2;
+
+  /* Code block theming */
+  --code-bg: #21222c;
+  --code-header-bg: #282a36;
+  --code-text: #f8f8f2;
+  --code-inline-bg: rgba(189, 147, 249, 0.15);
+  --code-inline-border: rgba(189, 147, 249, 0.3);
+  --code-inline-text: #bd93f9;
+
+  /* Transcript bubble theming */
+  --bubble-you-bg: rgba(189, 147, 249, 0.15);
+  --bubble-you-border: rgba(189, 147, 249, 0.3);
+  --bubble-you-glow: rgba(189, 147, 249, 0.2);
+  --bubble-them-bg: rgba(80, 250, 123, 0.08);
+  --bubble-them-border: rgba(80, 250, 123, 0.3);
+  --bubble-them-glow: rgba(80, 250, 123, 0.2);
+
+  /* Bottom bar theming */
+  --bb-bg: rgba(40, 42, 54, 0.85);
+  --bb-border: rgba(98, 114, 164, 0.3);
+  --bb-text: #f8f8f2;
+  --bb-muted: #6272a4;
+  --bb-accent: #bd93f9;
+  --bb-accent-secondary: #50fa7b;
+  --bb-surface: rgba(33, 34, 44, 0.98);
+}
+
+:root[data-theme="dracula"] ::selection {
+  background: rgba(189, 147, 249, 0.4);
+  color: #f8f8f2;
+}

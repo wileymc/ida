@@ -1,0 +1,250 @@
+/* Toast Notifications - Custom Styling */
+[data-sonner-toaster] {
+  font-family: var(--theme-ui-font, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Roboto", "Oxygen", "Ubuntu", "Cantarell", sans-serif) !important;
+  bottom: 3rem !important;
+  --width: auto !important;
+  margin: 0 !important;
+  right: 1rem !important;
+}
+
+
+
+[data-sonner-toast] {
+  position: relative !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3) !important;
+  padding: 0.6rem 2rem 0.6rem 0.9rem !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  min-width: 240px !important;
+  max-width: 320px !important;
+}
+
+[data-sonner-toast][data-styled="true"] {
+  position: relative !important;
+}
+
+[data-sonner-toast] [data-icon] {
+  color: rgba(255, 255, 255, 0.7) !important;
+  margin-right: 0.6rem !important;
+  width: 16px !important;
+  height: 16px !important;
+}
+
+[data-sonner-toast] [data-content] {
+  color: rgba(255, 255, 255, 0.85) !important;
+  font-size: 0.85rem !important;
+  font-weight: 400 !important;
+  font-variant-numeric: tabular-nums !important;
+  font-feature-settings: "tnum" !important;
+  display: inline-block !important;
+  min-width: 18ch !important;
+}
+
+[data-sonner-toast] [data-description] {
+  font-variant-numeric: tabular-nums !important;
+  font-feature-settings: "tnum" !important;
+  display: inline-block !important;
+  min-width: 12ch !important;
+}
+
+[data-sonner-toast] [data-button] {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  color: rgba(255, 255, 255, 0.8) !important;
+  border-radius: 6px !important;
+  padding: 0.3rem 0.6rem !important;
+  font-size: 0.8rem !important;
+  transition: all 0.2s ease !important;
+}
+
+[data-sonner-toast] [data-button]:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  color: rgba(255, 255, 255, 0.95) !important;
+}
+
+[data-sonner-toast] [data-close-button] {
+  position: absolute !important;
+  top: 6px !important;
+  right: 0px !important;
+  left: auto !important;
+  background: transparent !important;
+  border: none !important;
+  color: rgba(255, 255, 255, 0.5) !important;
+  border-radius: 4px !important;
+  transition: all 0.2s ease !important;
+  width: 16px !important;
+  height: 16px !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+}
+
+[data-sonner-toast] [data-close-button] svg {
+  width: 14px !important;
+  height: 14px !important;
+}
+
+[data-sonner-toast] [data-close-button]:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Light theme toast contrast overrides */
+:root:is([data-theme="light"], [data-theme="vercel-light"], [data-theme="linear-light"], [data-theme="liquid-glass-light"]) [data-sonner-toast],
+:root[data-theme="atom-one-light"] [data-sonner-toast],
+:root[data-theme="sunrise"] [data-sonner-toast],
+:root[data-theme="flatui"] [data-sonner-toast],
+:root[data-theme="feather"] [data-sonner-toast] {
+  background: var(--light-toast-background, rgba(255, 255, 255, 0.9)) !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12) !important;
+  color: var(--text-primary) !important;
+}
+
+:root:is([data-theme="light"], [data-theme="vercel-light"], [data-theme="linear-light"], [data-theme="liquid-glass-light"]) [data-sonner-toast] [data-icon],
+:root[data-theme="atom-one-light"] [data-sonner-toast] [data-icon],
+:root[data-theme="sunrise"] [data-sonner-toast] [data-icon],
+:root[data-theme="flatui"] [data-sonner-toast] [data-icon],
+:root[data-theme="feather"] [data-sonner-toast] [data-icon] {
+  color: var(--text-secondary) !important;
+}
+
+:root:is([data-theme="light"], [data-theme="vercel-light"], [data-theme="linear-light"], [data-theme="liquid-glass-light"]) [data-sonner-toast] [data-content],
+:root[data-theme="atom-one-light"] [data-sonner-toast] [data-content],
+:root[data-theme="sunrise"] [data-sonner-toast] [data-content],
+:root[data-theme="flatui"] [data-sonner-toast] [data-content],
+:root[data-theme="feather"] [data-sonner-toast] [data-content] {
+  color: var(--text-primary) !important;
+}
+
+:root:is([data-theme="light"], [data-theme="vercel-light"], [data-theme="linear-light"], [data-theme="liquid-glass-light"]) [data-sonner-toast] [data-button],
+:root[data-theme="atom-one-light"] [data-sonner-toast] [data-button],
+:root[data-theme="sunrise"] [data-sonner-toast] [data-button],
+:root[data-theme="flatui"] [data-sonner-toast] [data-button],
+:root[data-theme="feather"] [data-sonner-toast] [data-button] {
+  background: rgba(0, 0, 0, 0.04) !important;
+  border: 1px solid rgba(0, 0, 0, 0.12) !important;
+  color: var(--text-primary) !important;
+}
+
+:root:is([data-theme="light"], [data-theme="vercel-light"], [data-theme="linear-light"], [data-theme="liquid-glass-light"]) [data-sonner-toast] [data-button]:hover,
+:root[data-theme="atom-one-light"] [data-sonner-toast] [data-button]:hover,
+:root[data-theme="sunrise"] [data-sonner-toast] [data-button]:hover,
+:root[data-theme="flatui"] [data-sonner-toast] [data-button]:hover,
+:root[data-theme="feather"] [data-sonner-toast] [data-button]:hover {
+  background: rgba(0, 0, 0, 0.08) !important;
+  border-color: rgba(0, 0, 0, 0.18) !important;
+  color: var(--text-primary) !important;
+}
+
+:root:is([data-theme="light"], [data-theme="vercel-light"], [data-theme="linear-light"], [data-theme="liquid-glass-light"]) [data-sonner-toast] [data-close-button],
+:root[data-theme="atom-one-light"] [data-sonner-toast] [data-close-button],
+:root[data-theme="sunrise"] [data-sonner-toast] [data-close-button],
+:root[data-theme="flatui"] [data-sonner-toast] [data-close-button],
+:root[data-theme="feather"] [data-sonner-toast] [data-close-button] {
+  color: var(--text-tertiary) !important;
+}
+
+:root:is([data-theme="light"], [data-theme="vercel-light"], [data-theme="linear-light"], [data-theme="liquid-glass-light"]) [data-sonner-toast] [data-close-button]:hover,
+:root[data-theme="atom-one-light"] [data-sonner-toast] [data-close-button]:hover,
+:root[data-theme="sunrise"] [data-sonner-toast] [data-close-button]:hover,
+:root[data-theme="flatui"] [data-sonner-toast] [data-close-button]:hover,
+:root[data-theme="feather"] [data-sonner-toast] [data-close-button]:hover {
+  background: rgba(0, 0, 0, 0.06) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Success toast variant */
+[data-sonner-toast][data-type="success"] {
+  border-color: rgba(34, 197, 94, 0.2) !important;
+  background: rgba(34, 197, 94, 0.05) !important;
+}
+
+[data-sonner-toast][data-type="success"] [data-icon] {
+  color: rgba(34, 197, 94, 0.8) !important;
+}
+
+/* Error toast variant */
+[data-sonner-toast][data-type="error"] {
+  border-color: rgba(239, 68, 68, 0.2) !important;
+  background: rgba(239, 68, 68, 0.05) !important;
+}
+
+[data-sonner-toast][data-type="error"] [data-icon] {
+  color: rgba(239, 68, 68, 0.8) !important;
+}
+
+/* Warning toast variant */
+[data-sonner-toast][data-type="warning"] {
+  border-color: rgba(251, 191, 36, 0.2) !important;
+  background: rgba(251, 191, 36, 0.05) !important;
+}
+
+[data-sonner-toast][data-type="warning"] [data-icon] {
+  color: rgba(251, 191, 36, 0.8) !important;
+}
+
+/* Info toast variant */
+[data-sonner-toast][data-type="info"] {
+  border-color: rgba(96, 165, 250, 0.2) !important;
+  background: rgba(96, 165, 250, 0.05) !important;
+}
+
+[data-sonner-toast][data-type="info"] [data-icon] {
+  color: rgba(96, 165, 250, 0.8) !important;
+}
+
+/* Toast error content with copy button */
+.toast-error-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  word-break: break-word;
+}
+
+.toast-error-content span {
+  flex: 1;
+  min-width: 0;
+}
+
+.toast-copy-btn {
+  flex-shrink: 0;
+  padding: 2px !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-radius: 4px !important;
+  opacity: 0.7;
+  transition: opacity 0.15s;
+}
+
+.toast-copy-btn:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.2) !important;
+}
+
+:root:is([data-theme="light"], [data-theme="vercel-light"], [data-theme="linear-light"], [data-theme="liquid-glass-light"]) .toast-copy-btn,
+:root[data-theme="atom-one-light"] .toast-copy-btn,
+:root[data-theme="sunrise"] .toast-copy-btn,
+:root[data-theme="flatui"] .toast-copy-btn,
+:root[data-theme="feather"] .toast-copy-btn {
+  background: rgba(0, 0, 0, 0.08) !important;
+}
+
+:root:is([data-theme="light"], [data-theme="vercel-light"], [data-theme="linear-light"], [data-theme="liquid-glass-light"]) .toast-copy-btn:hover,
+:root[data-theme="atom-one-light"] .toast-copy-btn:hover,
+:root[data-theme="sunrise"] .toast-copy-btn:hover,
+:root[data-theme="flatui"] .toast-copy-btn:hover,
+:root[data-theme="feather"] .toast-copy-btn:hover {
+  background: rgba(0, 0, 0, 0.12) !important;
+}
+
+.toast-copy-btn svg {
+  width: 14px !important;
+  height: 14px !important;
+}

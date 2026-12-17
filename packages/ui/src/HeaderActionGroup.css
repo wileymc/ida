@@ -1,0 +1,42 @@
+.header-action-group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--header-action-group-gap, 1px);
+  height: var(--header-action-button-height, 28px);
+  margin-inline: 4px;
+  padding: 2px;
+  flex: 0 0 auto;
+  border-radius: var(--header-action-button-radius, 8px);
+  background: var(--surface-2);
+}
+
+.header-action-group .tooltip-trigger {
+  height: calc(var(--header-action-button-height, 28px) - 4px);
+}
+
+.header-action-group .header-action-button {
+  width: calc(var(--header-action-button-height, 28px) - 4px);
+  height: calc(var(--header-action-button-height, 28px) - 4px);
+  border-radius: max(2px, calc(var(--header-action-button-radius, 8px) - 2px));
+  background: transparent;
+  color: var(--text-tertiary);
+}
+
+.header-action-group .header-action-button:hover:not(:disabled) {
+  background: var(--button-hover-bg, color-mix(in srgb, var(--surface-3) 72%, transparent));
+  color: var(--text-primary);
+}
+
+.header-action-group .header-action-button.is-selected {
+  background: var(--surface-3);
+  color: var(--text-primary);
+  box-shadow:
+    0 1px 2px color-mix(in srgb, black 16%, transparent),
+    inset 0 0 0 0.5px color-mix(in srgb, var(--border-2) 35%, transparent);
+}
+
+.header-action-group .header-action-button__icon,
+.header-action-group .header-action-button__icon > svg {
+  width: 14px;
+  height: 14px;
+}

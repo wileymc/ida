@@ -1,0 +1,117 @@
+.admin-table-frame {
+  --admin-table-background: linear-gradient(var(--surface-1) 0 0),
+    linear-gradient(var(--app-chrome-bg, var(--surface-2)) 0 0), Canvas;
+  --admin-table-heading: color-mix(in srgb, var(--surface-2) 88%, var(--surface-1));
+  --admin-table-hover: color-mix(in srgb, var(--accent-color) 5%, transparent);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-1);
+  border-radius: 10px;
+  background: var(--admin-table-background);
+}
+
+.admin-table-scroll {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.admin-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-1);
+  background: linear-gradient(var(--admin-table-heading) 0 0), var(--admin-table-background);
+  color: var(--text-tertiary);
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: 0.055em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.admin-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border-1) 72%, transparent);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.admin-table tbody tr {
+  transition: background 0.12s ease;
+}
+
+.admin-table tbody tr:hover {
+  background: var(--admin-table-hover);
+}
+
+.admin-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.admin-table .numeric,
+.admin-report-table :is(th, td):not(:first-child) {
+  text-align: right;
+}
+
+.admin-report-table {
+  max-height: 280px;
+}
+
+.admin-report-table td:first-child {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.admin-table-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.admin-table-fill {
+  flex: 1;
+  min-height: 200px;
+}
+
+.admin-table-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 40px 12px;
+  color: var(--text-tertiary);
+  font-size: 11px;
+  text-align: center;
+}
+
+.admin-table-empty strong {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.admin-table-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--border-1);
+  background: var(--surface-2);
+  color: var(--text-tertiary);
+  font-size: 9px;
+}

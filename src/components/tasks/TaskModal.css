@@ -1,0 +1,382 @@
+.task-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in srgb, black 52%, transparent);
+  backdrop-filter: blur(6px);
+  z-index: 2147483647;
+  display: grid;
+  justify-items: center;
+  align-items: start;
+  padding: clamp(56px, 18vh, 180px) 20px 20px;
+}
+
+.task-modal {
+  width: min(620px, 100%);
+  min-height: 0;
+  border: 1px solid color-mix(in srgb, var(--border-1) 90%, transparent);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--surface-2) 97%, transparent);
+  color: var(--text-primary);
+  box-shadow: 0 18px 42px
+    color-mix(in srgb, var(--menu-shadow) 62%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.task-modal__chrome {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px;
+  padding: 10px 12px 4px;
+}
+
+.task-modal__meta-row--chrome {
+  min-width: 0;
+}
+
+.task-modal__close {
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+  margin-top: 2px;
+}
+
+.task-modal__close:hover {
+  background: color-mix(in srgb, var(--surface-3) 92%, transparent);
+  color: var(--text-primary);
+}
+
+.task-modal__body {
+  display: grid;
+  gap: 10px;
+  padding: 0 18px;
+}
+
+.task-modal__title-input {
+  border: none;
+  background: transparent;
+  padding: 2px 4px 0;
+  width: 100%;
+  resize: none;
+  overflow: hidden;
+  font-size: clamp(16px, 2vw, 20px);
+  line-height: 1.2;
+  font-weight: 620;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.task-modal__title-input::placeholder {
+  color: color-mix(in srgb, var(--text-tertiary) 80%, transparent);
+}
+
+.task-modal__title-input:focus {
+  outline: none;
+  caret-color: var(--accent-color);
+}
+
+.task-modal__details-editor {
+  min-height: 56px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.task-modal__details-editor .task-modal__editor-wrapper {
+  min-height: 56px;
+}
+
+.task-modal__details-editor .task-modal__editor-inner {
+  position: relative;
+}
+
+.task-modal__details-editor .notes-content-editable {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.35;
+  /* Horizontal padding leaves room for the selected-image outline
+     (outline-offset 2px + outline-width 2px). */
+  padding: 0 4px;
+  outline: none;
+  min-height: 56px;
+}
+
+.task-modal__details-editor .notes-placeholder {
+  color: color-mix(in srgb, var(--text-tertiary) 86%, transparent);
+  position: absolute;
+  top: 0;
+  left: 4px;
+  pointer-events: none;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.task-modal__meta-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.task-modal__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  box-sizing: border-box;
+  padding: 0 6px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.task-modal__chip:hover,
+.task-modal__chip:focus-within {
+  background: var(--surface-3);
+  border-color: var(--border-1);
+  color: var(--text-primary);
+}
+
+.task-modal__chip svg {
+  width: 14px;
+  height: 14px;
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+}
+
+.task-modal__account-picker-wrap {
+  min-width: 0;
+}
+
+/* In task modal chip context, hide the picker's own pill shell */
+.task-modal__account-picker-wrap .account-dropdown__trigger {
+  width: auto;
+  height: auto;
+  min-height: 0;
+  border: none;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  color: inherit;
+  justify-content: flex-start;
+}
+
+.task-modal__account-picker-wrap .account-dropdown__trigger:hover,
+.task-modal__account-picker-wrap .account-dropdown__trigger:focus-visible,
+.task-modal__account-picker-wrap .account-dropdown__trigger--open {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+}
+
+.task-modal__account-picker-wrap .account-dropdown__placeholder,
+.task-modal__account-picker-wrap .account-dropdown__name {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.task-modal__account-picker-wrap .account-dropdown-logo {
+  width: 14px;
+  height: 14px;
+}
+
+.task-modal__account-picker-wrap .account-dropdown__generic-icon {
+  color: var(--text-tertiary);
+}
+
+.task-modal__account-picker-wrap .account-dropdown__chevron {
+  width: 10px;
+  height: 10px;
+}
+
+.task-modal__chip select {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 0;
+}
+
+.task-modal__chip select {
+  appearance: none;
+  min-width: 90px;
+  padding-right: 2px;
+}
+
+.task-modal__chip select:focus {
+  outline: none;
+}
+
+.task-modal__status-trigger {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  padding: 0 6px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.task-modal__status-trigger:focus {
+  outline: none;
+}
+
+.task-modal__chip--readonly span {
+  white-space: nowrap;
+}
+
+.task-modal__chip--toggle {
+  position: relative;
+  cursor: pointer;
+}
+
+.task-modal__chip--toggle input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.task-modal__toggle-indicator {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid color-mix(in srgb, var(--border-1) 92%, transparent);
+  color: transparent;
+  background: color-mix(in srgb, var(--surface-1) 88%, transparent);
+  transition: all 0.15s ease;
+}
+
+.task-modal__chip--toggle input:checked + .task-modal__toggle-indicator {
+  color: white;
+  border-color: color-mix(in srgb, var(--accent-color) 70%, var(--border-1));
+  background: var(--accent-color);
+}
+
+.task-modal__chip--toggle input:focus-visible + .task-modal__toggle-indicator {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-color) 20%, transparent);
+}
+
+.task-modal__footer {
+  margin-top: auto;
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 10px 12px 12px;
+}
+
+.task-modal__btn {
+  border-radius: 999px;
+  border: 1px solid transparent;
+  padding: 0 11px;
+  min-width: 82px;
+  height: 30px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.task-modal__btn--ghost {
+  background: color-mix(in srgb, var(--surface-3) 88%, transparent);
+  border-color: color-mix(in srgb, var(--border-1) 88%, transparent);
+  color: var(--text-secondary);
+}
+
+.task-modal__btn--ghost:hover:where(:not(:disabled)) {
+  background: var(--button-hover-bg, color-mix(in srgb, var(--surface-3) 98%, white));
+}
+
+.task-modal__btn--primary {
+  background: var(--accent-color);
+  border-color: color-mix(in srgb, var(--accent-color) 74%, black);
+  color: white;
+}
+
+.task-modal__btn--primary:disabled {
+  background: color-mix(in srgb, var(--surface-3) 80%, var(--accent-color));
+  border-color: color-mix(in srgb, var(--border-1) 90%, transparent);
+  color: var(--text-tertiary);
+  cursor: not-allowed;
+}
+
+/* Status chip – let the trigger's own padding/border take over */
+.task-modal__chip.task-status-dropdown {
+  padding: 0 6px;
+}
+
+.task-modal__chip.task-status-dropdown .task-status-dropdown__trigger {
+  height: 22px;
+  border-radius: 6px;
+}
+
+.task-modal__chip.task-status-dropdown .task-status-dropdown__icon {
+  width: 14px;
+  height: 14px;
+}
+
+.task-modal__chip.task-status-dropdown .task-status-dropdown__icon > svg {
+  width: 14px;
+  min-width: 14px;
+  height: 14px;
+  min-height: 14px;
+}
+
+/* Assignee chip */
+.task-modal__assignees-chip {
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.task-modal__assignees-chip:hover,
+.task-modal__assignees-chip.is-open {
+  background: color-mix(in srgb, var(--surface-3) 96%, var(--accent-color));
+  border-color: color-mix(in srgb, var(--border-1) 96%, var(--accent-color));
+}
+
+@media (max-width: 760px) {
+  .task-modal {
+    border-radius: 14px;
+  }
+
+  .task-modal__title-input {
+    font-size: clamp(18px, 6vw, 24px);
+  }
+
+  .task-modal__chip {
+    min-height: 28px;
+    font-size: 11px;
+  }
+
+  .task-modal__chip select {
+    font-size: 11px;
+  }
+}

@@ -1,0 +1,33 @@
+.session-account-pill__logo {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.session-account-pill__logo-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  opacity: 0;
+}
+
+.session-account-pill__logo--loaded .session-account-pill__logo-image {
+  opacity: 1;
+}
+
+.session-account-pill__logo svg {
+  color: var(--text-tertiary);
+}
+
+.session-account-pill__logo--loaded svg {
+  opacity: 0;
+}

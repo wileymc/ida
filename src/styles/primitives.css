@@ -1,0 +1,19 @@
+@import "../../packages/ui/styles/primitives.css";
+
+/* Shared top-level panel chrome. Keep content/section headings unfilled. */
+:where(
+  .accounts-breadcrumb-bar,
+  .sessions-breadcrumb-bar,
+  .all-account-todos__breadcrumb-bar,
+  .sources-breadcrumb-bar,
+  .talk-tracks-breadcrumb-bar,
+  .talk-tracks-header-bar,
+  .analytics-breadcrumb-bar,
+  .user-analytics-breadcrumb-bar
+) {
+  position: relative;
+  z-index: 10;
+  isolation: isolate;
+  background: var(--surface-2);
+  background: var(--panel-header-bg);
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meeting Notification</title>
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background: transparent !important;
+        width: 100%;
+        height: 100%;
+        border-radius: 12px;
+      }
+      #root {
+        width: 100%;
+        height: 100%;
+        background: transparent;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      (function() {
+        if (typeof window === 'undefined' || window.__idaBtoaPatched) return;
+        var originalBtoa = window.btoa.bind(window);
+        window.btoa = function(input) {
+          try {
+            return originalBtoa(input);
+          } catch (_err) {
+            var bytes = new TextEncoder().encode(String(input));
+            var binary = '';
+            var chunkSize = 32768;
+            for (var i = 0; i < bytes.length; i += chunkSize) {
+              var chunk = bytes.subarray(i, i + chunkSize);
+              binary += String.fromCharCode.apply(null, chunk);
+            }
+            return originalBtoa(binary);
+          }
+        };
+        window.__idaBtoaPatched = true;
+      })();
+    </script>
+    <script type="module" src="/src/notification-main.tsx"></script>
+  </body>
+</html>

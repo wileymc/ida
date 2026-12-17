@@ -1,0 +1,193 @@
+.filter-menu {
+  position: relative;
+  overflow: visible;
+}
+
+.filter-menu__dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  width: 200px;
+  overflow: visible;
+  border: var(--menu-border);
+  border-radius: var(--menu-radius);
+  background: var(--menu-background);
+  box-shadow: var(--menu-elevation);
+  z-index: 100;
+}
+
+.filter-menu__dropdown--start {
+  left: 0;
+}
+
+.filter-menu__dropdown--end {
+  right: 0;
+}
+
+.filter-menu__search {
+  display: flex;
+  align-items: center;
+  gap: var(--menu-search-gap);
+  padding: var(--menu-search-padding);
+  border-bottom: 1px solid var(--border-1);
+  background: transparent;
+  color: var(--text-tertiary);
+}
+
+.filter-menu__search input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: var(--menu-item-font-size);
+  line-height: var(--menu-item-line-height);
+}
+
+.filter-menu__search input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.filter-menu__list {
+  padding: var(--menu-padding);
+  overflow: visible;
+}
+
+.filter-menu__category {
+  position: relative;
+}
+
+.filter-menu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--menu-item-gap);
+  width: 100%;
+  padding: var(--menu-item-padding);
+  border: none;
+  border-radius: var(--menu-item-radius);
+  background: transparent;
+  color: var(--text-primary);
+  font-size: var(--menu-item-font-size);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.1s ease;
+  min-height: var(--menu-item-min-height);
+  line-height: var(--menu-item-line-height);
+}
+
+.filter-menu__item:hover,
+.filter-menu__item--hover {
+  background: var(--hover-bg);
+}
+
+.filter-menu__item--active {
+  color: var(--accent-color);
+}
+
+.filter-menu__icon {
+  width: 16px;
+  color: var(--text-tertiary);
+  font-size: 12px;
+  text-align: center;
+}
+
+.filter-menu__arrow {
+  margin-left: auto;
+  color: var(--text-tertiary);
+  font-size: 12px;
+}
+
+.filter-menu__item-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.filter-menu__item-count {
+  min-width: 18px;
+  margin-left: auto;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  color: var(--text-tertiary);
+  font-size: 11px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-align: center;
+}
+
+.filter-menu__item-count + .filter-menu__arrow {
+  margin-left: 0;
+}
+
+.filter-menu__item--active .filter-menu__item-count {
+  background: color-mix(in srgb, var(--accent-color) 14%, var(--surface-3));
+  color: var(--accent-color);
+}
+
+.filter-menu__submenu {
+  position: fixed;
+  min-width: 160px;
+  overflow-y: auto;
+  padding: var(--menu-padding);
+  border: var(--menu-border);
+  border-radius: var(--menu-radius);
+  background: var(--menu-background);
+  box-shadow: var(--menu-elevation);
+  z-index: 1000;
+  animation: filter-submenu-fade-in 0.15s ease-out;
+}
+
+.filter-menu__submenu::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+}
+
+.filter-menu__submenu[data-side="right"]::before {
+  right: 100%;
+}
+
+.filter-menu__submenu[data-side="left"]::before {
+  left: 100%;
+}
+
+@keyframes filter-submenu-fade-in {
+  from {
+    opacity: 0;
+    transform: translateX(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.filter-menu__submenu-search {
+  display: flex;
+  align-items: center;
+  gap: var(--menu-search-gap);
+  width: calc(100% + 2 * var(--menu-padding));
+  margin: calc(-1 * var(--menu-padding)) calc(-1 * var(--menu-padding)) var(--menu-padding);
+  padding: var(--menu-search-padding);
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--border-1);
+  background: transparent;
+  color: var(--text-tertiary);
+}
+
+.filter-menu__submenu-search input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: var(--menu-item-font-size);
+  line-height: var(--menu-item-line-height);
+  min-width: 0;
+  padding: 0;
+}

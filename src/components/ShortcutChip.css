@@ -1,0 +1,39 @@
+/* =================================================================
+   SHORTCUT CHIP TOOLTIP
+   Shows label + keyboard shortcut keys in a tooltip
+   ================================================================= */
+
+.shortcut-chip-tooltip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.shortcut-chip-tooltip__label {
+  font-size: 0.6875rem;
+  color: var(--text-primary);
+}
+
+.shortcut-chip-tooltip__keys {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.shortcut-chip-tooltip__key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 3px;
+  background: var(--surface-3, #2a2a2e);
+  border: 1px solid var(--border-2, #3a3a3e);
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: 0.625rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  line-height: 1;
+}

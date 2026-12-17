@@ -1,0 +1,382 @@
+/* Shared modal chrome, with native dialog focus trapping and a compact layout. */
+.modal-content.person-identity-modal {
+  box-sizing: border-box;
+  width: min(420px, calc(100vw - 32px));
+  max-width: 420px;
+  height: min(380px, calc(100dvh - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  inset: 0;
+  padding: 0;
+  border-radius: 10px;
+  animation: none;
+  box-shadow: var(--menu-shadow);
+  background: var(--surface-2-opaque, var(--surface-2));
+  background: rgb(from var(--surface-2) r g b / 1);
+  color: var(--text-primary);
+  font-family: inherit;
+  overflow: hidden;
+}
+
+.person-identity-modal::backdrop {
+  background: rgb(0 0 0 / 60%);
+  backdrop-filter: blur(4px);
+}
+
+.person-identity-modal__content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-height: 100%;
+}
+
+.person-identity-modal .person-identity-modal__header {
+  flex: 0 0 auto;
+  gap: 10px;
+  padding: 12px 14px;
+}
+
+.person-identity-modal__heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.person-identity-modal .person-identity-modal__heading h2 {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.person-identity-modal__heading > span {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.person-identity-modal__header-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--text-secondary);
+}
+
+.person-identity-modal .person-identity-modal__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: 10px;
+  padding: 14px 16px;
+  overflow-y: auto;
+  font-size: 12px;
+}
+
+.person-identity-modal p {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.person-identity-modal__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.person-identity-modal__field input,
+.person-identity-modal__field select {
+  appearance: none;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 30px;
+  padding: 0 9px;
+  border: 1px solid var(--border-1);
+  border-radius: 6px;
+  background: var(--surface-1);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 12px;
+}
+
+.person-identity-modal__field input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.person-identity-modal__field select {
+  padding-right: 24px;
+}
+
+.person-identity-modal :is(button, input, select, summary):focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-color) 42%, transparent);
+}
+
+.person-identity-modal__field :is(input, select):focus-visible {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-color) 15%, transparent);
+}
+
+.person-identity-modal__emails {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  border: 1px solid var(--border-1);
+  border-radius: 6px;
+  background: var(--surface-1);
+}
+
+.person-identity-modal__emails > li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px;
+}
+
+.person-identity-modal__emails > li + li {
+  border-top: 1px solid var(--border-1);
+}
+
+.person-identity-modal__address {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.person-identity-modal__address > span {
+  overflow-wrap: anywhere;
+}
+
+.person-identity-modal__address small {
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: var(--surface-3);
+  color: var(--text-secondary);
+  font-size: 10px;
+  line-height: 1.2;
+}
+
+.person-identity-modal__email-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+  max-width: 48%;
+}
+
+.person-identity-modal__email-actions .btn-secondary {
+  height: 22px;
+  padding-inline: 7px;
+  font-size: 11px;
+}
+
+.person-identity-modal__text-action {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.person-identity-modal__text-action svg {
+  width: 13px;
+  height: 13px;
+}
+
+.person-identity-modal__text-action:hover:not(:disabled) {
+  color: var(--text-primary);
+}
+
+.person-identity-modal__text-action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.person-identity-modal__add-form,
+.person-identity-modal__owner {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.person-identity-modal__input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.person-identity-modal__input-row input {
+  flex: 1 1 180px;
+}
+
+.person-identity-modal__profile {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-1);
+}
+
+.person-identity-modal__details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0;
+}
+
+.person-identity-modal__details > div {
+  min-width: 0;
+}
+
+.person-identity-modal__details dt,
+.person-identity-modal__section-title {
+  margin: 0 0 4px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.person-identity-modal__details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.person-identity-modal__form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.person-identity-modal__input-row button {
+  flex-shrink: 0;
+}
+
+.person-identity-modal__owner .btn-secondary {
+  align-self: flex-start;
+}
+
+.person-identity-modal__more {
+  border-top: 1px solid var(--border-1);
+  padding-top: 8px;
+}
+
+.person-identity-modal__more summary {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  padding: 3px 0;
+  color: var(--text-secondary);
+  font-size: 11px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.person-identity-modal__more summary::-webkit-details-marker {
+  display: none;
+}
+
+.person-identity-modal__more summary svg {
+  width: 12px;
+  height: 12px;
+}
+
+.person-identity-modal__more[open] summary svg {
+  transform: rotate(90deg);
+}
+
+.person-identity-modal__more > button {
+  margin-top: 6px;
+}
+
+.person-identity-modal fieldset {
+  min-width: 0;
+  padding: 8px 10px;
+  margin: 0;
+  border: 1px solid var(--border-1);
+  border-radius: 6px;
+}
+
+.person-identity-modal fieldset legend {
+  padding: 0 4px;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.person-identity-modal fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+}
+
+.person-identity-modal fieldset input {
+  flex-shrink: 0;
+  margin: 0;
+  accent-color: var(--accent-color);
+}
+
+.person-identity-modal__error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid color-mix(in srgb, var(--error-color) 30%, var(--border-1));
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--error-color) 8%, var(--surface-2));
+  overflow-wrap: anywhere;
+}
+
+.person-identity-modal .person-identity-modal__footer {
+  flex: 0 0 auto;
+  padding: 10px 14px;
+}
+
+.person-identity-modal__section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.person-identity-modal__section-header .person-identity-modal__section-title {
+  margin: 0;
+}
+
+.person-identity-modal__section-header .person-identity-modal__text-action {
+  padding: 0;
+  font-size: 11px;
+}
+
+.person-identity-modal__more {
+  margin-top: auto;
+}
+
+@media (max-width: 380px) {
+  .person-identity-modal__emails > li {
+    flex-wrap: wrap;
+  }
+
+  .person-identity-modal__email-actions {
+    max-width: 100%;
+  }
+}

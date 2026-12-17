@@ -1,0 +1,95 @@
+[package]
+name = "ida"
+version = "0.2.110"
+description = "Intelligent Documentation Assistant"
+authors = ["IDA Contributors"]
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "ida_community_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+chrono = "0.4"
+serde_json = "1"
+
+[features]
+default = []
+devtools = ["tauri/devtools"]
+
+[dependencies]
+tauri = { version = "2", features = ["macos-private-api", "tray-icon"] }
+tauri-plugin-opener = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-notification = "2"
+tauri-plugin-macos-permissions = "2.3.0"
+tauri-plugin-deep-link = "2"
+tauri-plugin-clipboard-manager = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+cpal = "0.15"
+rubato = "0.15"
+openai = "1"
+hound = "3"
+anyhow = "1"
+reqwest = { version = "0.12.25", features = ["json", "rustls-tls"], default-features = false }
+uuid = { version = "1.19.0", features = ["v4", "v7"] }
+rusqlite = { version = "0.44", features = ["bundled", "fallible_uint"] }
+sqlite-vec = "0.1.6"
+pulldown-cmark = "0.12"
+serde_yaml = "0.9"
+walkdir = "2"
+futures-util = "0.3"
+futures = "0.3"
+tokio-tungstenite = { version = "0.24", features = ["native-tls"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+lazy_static = "1.5"
+lru = "0.18.2"
+scraper = "0.20"
+url = "2"
+select = "0.6"
+axum = { version = "0.6.12", features = ["headers"] }
+oauth2 = { version = "5", default-features = false, features = ["reqwest", "native-tls"] }
+open = "4.0.2"
+chrono = "0.4"
+urlencoding = "2.1"
+image = "0.25.9"
+arboard = "3"
+base64 = "0.22"
+regex = "1"
+sha2 = "0.10"
+keyring = "4.1.5"
+tauri-plugin-process = "2"
+rand = "0.8"
+petname = { version = "2.0", default-features = false, features = ["default-rng", "default-words"] }
+
+# Shared realtime wire protocol
+ida_sync = { package = "ida-sync", path = "../sync" }
+
+# Shared domain types
+ida_shared = { package = "ida-shared", path = "../shared" }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+block2 = "0.6"
+screencapturekit = "0.3.6"
+core-media-rs = "0"
+tauri-nspanel = { git = "https://github.com/ahkohd/tauri-nspanel.git", rev = "c9ec2130422200f0863b23dfdad02b133a529b07" }
+
+[dev-dependencies]
+tempfile = "3.24.0"
+
+# Faster CI builds - optimize dependencies but keep main crate fast to compile
+[profile.release]
+lto = "thin"  # Faster than full LTO, still good optimization
+codegen-units = 16  # Faster compile, slightly larger binary
+
+[profile.release.package."*"]
+codegen-units = 1  # Better optimization for dependencies

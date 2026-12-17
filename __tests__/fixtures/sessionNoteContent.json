@@ -1,0 +1,13 @@
+[
+  {"name":"empty string", "content":"", "expected":false},
+  {"name":"whitespace", "content":" \n\t", "expected":false},
+  {"name":"plain text", "content":"Follow up on pricing", "expected":true},
+  {"name":"markdown", "content":"## Next steps\n- Send proposal", "expected":true},
+  {"name":"empty editor", "content":"{\"root\":{\"type\":\"root\",\"children\":[{\"type\":\"paragraph\",\"children\":[],\"format\":\"\",\"direction\":null,\"indent\":0,\"version\":1}],\"version\":1}}", "expected":false},
+  {"name":"blank formatted text", "content":"{\"root\":{\"children\":[{\"type\":\"paragraph\",\"children\":[{\"type\":\"text\",\"text\":\"   \",\"format\":1}]}]}}", "expected":false},
+  {"name":"text in nested list", "content":"{\"root\":{\"children\":[{\"type\":\"list\",\"children\":[{\"type\":\"listitem\",\"children\":[{\"type\":\"text\",\"text\":\"Action item\"}]}]}]}}", "expected":true},
+  {"name":"image only", "content":"{\"root\":{\"children\":[{\"type\":\"image\",\"src\":\"note-image://example\"}]}}", "expected":true},
+  {"name":"diagram only", "content":"{\"root\":{\"children\":[{\"type\":\"mermaid\",\"code\":\"graph TD; A-->B\"}]}}", "expected":true},
+  {"name":"legacy JSON snippet", "content":"{\"example\":true}", "expected":true},
+  {"name":"empty multi paragraph", "content":"{\"root\":{\"children\":[{\"type\":\"paragraph\",\"children\":[]},{\"type\":\"paragraph\",\"children\":[{\"type\":\"linebreak\"}]}]}}", "expected":false}
+]

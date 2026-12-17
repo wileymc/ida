@@ -1,0 +1,109 @@
+map $http_upgrade $connection_upgrade {
+  default upgrade;
+  '' close;
+}
+
+# Failed chunk requests must not be cached as immutable during a rolling deploy.
+map $status $asset_cache_control {
+  default "no-store";
+  ~^[23] "public, max-age=31536000, immutable";
+}
+
+server {
+  listen 8080;
+  server_name _;
+
+  root /usr/share/nginx/html;
+  index index.html;
+
+  # Cross-origin isolation — required by the standard OPFS VFS used by
+  # @sqlite.org/sqlite-wasm (it needs SharedArrayBuffer + Atomics).
+  #
+  # NOTE: nginx's `add_header` directive is NOT inherited into a `location`
+  # block that declares its own `add_header`. Every `location` below that
+  # sets any `add_header` MUST also re-declare the COOP/COEP/CORP trio, or
+  # `self.crossOriginIsolated` ends up `false` in the browser and the
+  # wrapped OPFS VFS (which needs SharedArrayBuffer + Atomics) can't load.
+  add_header Cross-Origin-Opener-Policy "same-origin" always;
+  add_header Cross-Origin-Embedder-Policy "require-corp" always;
+  add_header Cross-Origin-Resource-Policy "same-origin" always;
+  add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+  add_header X-Content-Type-Options "nosniff" always;
+  add_header X-Frame-Options "DENY" always;
+  add_header Referrer-Policy "no-referrer" always;
+  add_header Permissions-Policy "camera=(), geolocation=(), microphone=(self)" always;
+  add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' https://accounts.google.com; upgrade-insecure-requests" always;
+
+  # Reject accidental document exports, including paths cached by old clients.
+  location ~* \.(?:md|mdx|csv|sqlite|db|pem|key|log|bak|env)$ {
+    add_header Cache-Control "no-store" always;
+    return 404;
+  }
+
+  location = /health {
+    access_log off;
+    add_header Content-Type text/plain;
+    return 200 "ok";
+  }
+
+  location ^~ /api/ {
+    # OAuth callbacks and WebSocket handshakes may carry sensitive query data.
+    access_log off;
+    proxy_pass ${API_ORIGIN};
+    proxy_http_version 1.1;
+    proxy_ssl_server_name on;
+    proxy_ssl_verify on;
+    proxy_ssl_trusted_certificate /etc/ssl/certs/ca-certificates.crt;
+    proxy_ssl_verify_depth 5;
+    proxy_ssl_name $proxy_host;
+    proxy_set_header Host $proxy_host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection $connection_upgrade;
+  }
+
+  # Never cache HTML shell aggressively; it references hashed JS/CSS bundles.
+  location = /index.html {
+    add_header Cache-Control "no-store, no-cache, must-revalidate" always;
+    # Re-declare COOP/COEP/CORP here — nginx discards inherited add_header
+    # when a location sets its own, so without these the HTML shell loads
+    # without cross-origin isolation and OPFS/SAB break.
+    add_header Cross-Origin-Opener-Policy "same-origin" always;
+    add_header Cross-Origin-Embedder-Policy "require-corp" always;
+    add_header Cross-Origin-Resource-Policy "same-origin" always;
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "DENY" always;
+    add_header Referrer-Policy "no-referrer" always;
+    add_header Permissions-Policy "camera=(), geolocation=(), microphone=(self)" always;
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' https://accounts.google.com; upgrade-insecure-requests" always;
+    try_files $uri =404;
+  }
+
+  # Hashed Vite assets should be served as files only. If missing, return 404
+  # rather than falling back to index.html, which causes strict MIME failures.
+  location ^~ /assets/ {
+    add_header Cache-Control $asset_cache_control always;
+    add_header Cross-Origin-Opener-Policy "same-origin" always;
+    add_header Cross-Origin-Embedder-Policy "require-corp" always;
+    add_header Cross-Origin-Resource-Policy "same-origin" always;
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "DENY" always;
+    add_header Referrer-Policy "no-referrer" always;
+    add_header Permissions-Policy "camera=(), geolocation=(), microphone=(self)" always;
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' https://accounts.google.com; upgrade-insecure-requests" always;
+    try_files $uri =404;
+  }
+
+  # Static files outside /assets should also never fall through to HTML.
+  location ~* \.(?:js|mjs|css|map|json|woff2?|ttf|otf|eot|svg|png|jpe?g|gif|webp|ico)$ {
+    try_files $uri =404;
+  }
+
+  location / {
+    try_files $uri $uri/ /index.html;
+  }
+}

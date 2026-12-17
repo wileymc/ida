@@ -1,0 +1,136 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: transparent !important;
+  border-radius: 20px;
+}
+
+#root {
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.meeting-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--surface-2, #1a1a2e);
+  border: 1px solid var(--border-1, rgba(255, 255, 255, 0.1));
+  border-radius: 999px;
+  width: calc(100% - 12px);
+  margin: 6px;
+  padding: 8px 10px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.16);
+  color: var(--text-primary, rgba(255, 255, 255, 0.9));
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-app-region: drag;
+  animation: indicatorFadeIn 0.3s ease-out;
+  white-space: nowrap;
+  height: 44px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+@keyframes indicatorFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Content area */
+.indicator-content {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1;
+  min-width: 0;
+  -webkit-app-region: drag;
+}
+
+/* Recording status */
+.indicator-status {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary, rgba(255, 255, 255, 0.9));
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+  min-width: 52px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.indicator-status.ready {
+  color: var(--text-secondary, rgba(255, 255, 255, 0.65));
+  font-weight: 500;
+}
+
+.indicator-status.paused {
+  color: var(--text-secondary, rgba(255, 255, 255, 0.78));
+  font-weight: 600;
+}
+
+.indicator-status.recording {
+  color: var(--text-primary, rgba(255, 255, 255, 0.95));
+}
+
+/* Action buttons */
+.indicator-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 1px;
+  -webkit-app-region: no-drag;
+}
+
+.indicator-btn {
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s;
+  padding: 0;
+  font-size: 0;
+  flex-shrink: 0;
+  -webkit-app-region: no-drag;
+}
+
+.indicator-btn.record {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+}
+
+.indicator-btn.record:hover {
+  background: rgba(239, 68, 68, 0.3);
+}
+
+.indicator-btn.stop {
+  background: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+}
+
+.indicator-btn.stop:hover {
+  background: rgba(239, 68, 68, 0.35);
+}
+
+.indicator-btn.close {
+  background: transparent;
+  color: var(--text-secondary, rgba(255, 255, 255, 0.5));
+}
+
+.indicator-btn.close:hover {
+  background: var(--hover-bg, rgba(255, 255, 255, 0.08));
+  color: var(--text-primary, rgba(255, 255, 255, 0.9));
+}

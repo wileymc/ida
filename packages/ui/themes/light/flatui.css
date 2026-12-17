@@ -1,0 +1,71 @@
+/* Flat UI Theme (Designmodo FlatUI inspired) */
+:root[data-theme="flatui"] {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+
+  color-scheme: light;
+  color: #2c3e50;
+  background: linear-gradient(135deg, #ecf0f1 0%, #ffffff 100%);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Theme variables - FlatUI Color Palette */
+  --text-primary: #2c3e50; /* Midnight Blue */
+  --text-secondary: #5a6464; /* Asbestos */
+  --text-tertiary: #808989; /* Concrete */
+  --surface-1: rgba(236, 240, 241, 0.6); /* Clouds with transparency */
+  --surface-2: #ffffff;
+  --surface-3: rgba(99, 110, 114, 0.10); /* Light silver */
+  --border-1: rgba(189, 195, 199, 0.5); /* Silver */
+  --border-2: rgba(149, 165, 166, 0.4); /* Concrete */
+  --hover-bg: rgba(22, 160, 133, 0.18); /* Green Sea tint */
+  --button-hover-bg: var(--hover-bg);
+  --menu-shadow: rgba(44, 62, 80, 0.1); /* Midnight Blue shadow */
+  --accent-color: #1abc9c; /* Turquoise */
+  --accent-control-text: #096451;
+  --accent-secondary: color-mix(in srgb, var(--accent-color) 62%, var(--text-primary) 38%);
+  --error-color: #dc2626;
+
+  /* Highlight theming */
+  --highlight-bg: rgba(26, 188, 156, 0.2);
+  --highlight-text: #0d6e5a;
+
+  /* Text selection */
+  --selection-bg: rgba(26, 188, 156, 0.35);
+  --selection-text: #2c3e50;
+
+  /* Code block theming */
+  --code-bg: #ecf0f1; /* Clouds */
+  --code-header-bg: #bdc3c7; /* Silver */
+  --code-text: #2c3e50; /* Midnight Blue */
+  --code-inline-bg: rgba(26, 188, 156, 0.12);
+  --code-inline-border: rgba(26, 188, 156, 0.3);
+  --code-inline-text: #16a085; /* Green Sea */
+
+  /* Transcript bubble theming */
+  --bubble-you-bg: rgba(26, 188, 156, 0.1);
+  --bubble-you-border: rgba(26, 188, 156, 0.25);
+  --bubble-you-glow: rgba(26, 188, 156, 0.15);
+  --bubble-them-bg: rgba(52, 152, 219, 0.08);
+  --bubble-them-border: rgba(52, 152, 219, 0.25);
+  --bubble-them-glow: rgba(52, 152, 219, 0.15);
+
+  /* Bottom bar theming */
+  --bb-bg: rgba(236, 240, 241, 0.9);
+  --bb-border: rgba(189, 195, 199, 0.5);
+  --bb-text: #1a1a1a;
+  --bb-muted: #666666;
+  --bb-accent: #1abc9c;
+  --bb-accent-secondary: #3498db;
+  --bb-surface: #ffffff;
+}
+
+:root[data-theme="flatui"] ::selection {
+  background: rgba(26, 188, 156, 0.35);
+  color: #2c3e50;
+}

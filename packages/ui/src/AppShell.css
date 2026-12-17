@@ -1,0 +1,14 @@
+.foundation-module-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.foundation-module-heading .title-bar-collapse-btn {
+  flex-shrink: 0;
+  margin: 0;
+}
+.title-bar-collapse-btn:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}

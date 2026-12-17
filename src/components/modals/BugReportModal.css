@@ -1,0 +1,164 @@
+.bug-report-modal {
+  max-width: 640px;
+  width: 96%;
+}
+
+.bug-report-modal .modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 20px 20px;
+}
+
+.bug-report-field label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--text-secondary, rgba(255, 255, 255, 0.7));
+}
+
+.bug-report-field input,
+.bug-report-field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-1, rgba(255, 255, 255, 0.1));
+  background: var(--surface-1, rgba(255, 255, 255, 0.03));
+  color: var(--text-primary, rgba(255, 255, 255, 0.9));
+  font-size: 0.95rem;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.bug-report-field textarea {
+  resize: vertical;
+  min-height: 140px;
+  line-height: 1.4;
+}
+
+.bug-report-field input:focus,
+.bug-report-field textarea:focus {
+  outline: none;
+  border-color: var(--accent-color, #60a5fa);
+  background: var(--surface-2, rgba(255, 255, 255, 0.05));
+}
+
+.bug-report-row {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.bug-severity-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bug-severity-pill {
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-1, rgba(255, 255, 255, 0.12));
+  background: var(--surface-1, rgba(255, 255, 255, 0.02));
+  color: var(--text-secondary, rgba(255, 255, 255, 0.8));
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: all 0.15s ease;
+}
+
+.bug-severity-pill:hover {
+  border-color: var(--accent-color, #60a5fa);
+  color: var(--text-primary, rgba(255, 255, 255, 0.92));
+}
+
+.bug-severity-pill.active {
+  background: color-mix(in srgb, var(--accent-color, #60a5fa) 18%, transparent);
+  border-color: var(--accent-color, #60a5fa);
+  color: var(--text-primary, rgba(255, 255, 255, 0.95));
+}
+
+.bug-report-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px dashed var(--border-1, rgba(255, 255, 255, 0.12));
+  background: var(--surface-1, rgba(255, 255, 255, 0.02));
+  min-width: 180px;
+}
+
+.bug-meta-label {
+  font-size: 0.75rem;
+  color: var(--text-tertiary, rgba(255, 255, 255, 0.55));
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.bug-meta-value {
+  font-weight: 600;
+  color: var(--text-primary, rgba(255, 255, 255, 0.95));
+}
+
+.bug-meta-version {
+  font-size: 0.8rem;
+  color: var(--text-secondary, rgba(255, 255, 255, 0.7));
+}
+
+.bug-report-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.bug-btn-secondary,
+.bug-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 5px;
+  border: 1px solid var(--border-2, rgba(255, 255, 255, 0.15));
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  background: var(--surface-3, rgba(255, 255, 255, 0.04));
+  color: var(--text-secondary, rgba(255, 255, 255, 0.7));
+  line-height: 1;
+}
+
+.bug-btn-secondary {
+  background: transparent;
+  color: var(--text-tertiary, rgba(255, 255, 255, 0.55));
+  border-color: var(--border-1, rgba(255, 255, 255, 0.12));
+}
+
+.bug-btn-secondary:hover:not(:disabled) {
+  background: var(--hover-bg, rgba(255, 255, 255, 0.06));
+  border-color: var(--border-2, rgba(255, 255, 255, 0.18));
+  color: var(--text-primary, rgba(255, 255, 255, 0.92));
+}
+
+.bug-btn-primary {
+  background: var(--surface-3, rgba(255, 255, 255, 0.04));
+  color: var(--text-secondary, rgba(255, 255, 255, 0.7));
+  border-color: var(--border-2, rgba(255, 255, 255, 0.15));
+}
+
+.bug-btn-primary:hover:not(:disabled) {
+  background: var(--hover-bg, rgba(255, 255, 255, 0.08));
+  border-color: var(--accent-color, #60a5fa);
+  color: var(--text-primary, rgba(255, 255, 255, 0.92));
+}
+
+.bug-btn-primary:disabled,
+.bug-btn-secondary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

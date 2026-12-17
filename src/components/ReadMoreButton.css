@@ -1,0 +1,16 @@
+@import "../../packages/ui/styles/MoreButton.css";
+
+/* Reserve the footer before data arrives and after the last page. */
+.read-more-button-slot {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: 22px;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.read-more-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

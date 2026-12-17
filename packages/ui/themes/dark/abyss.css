@@ -1,0 +1,68 @@
+/* Abyss Theme (Deep Ocean) */
+:root[data-theme="abyss"] {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+
+  color-scheme: dark;
+  color: #d4f1f4;
+  background: linear-gradient(135deg, #05161a 0%, #0a2530 100%);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Theme variables */
+  --text-primary: #d4f1f4;
+  --text-secondary: #89c9d1;
+  --text-tertiary: #5a8f9a;
+  --surface-1: rgba(34, 211, 238, 0.06);
+  --surface-2: rgba(10, 37, 48, 0.98);
+  --surface-3: rgba(34, 211, 238, 0.1);
+  --border-1: rgba(34, 211, 238, 0.15);
+  --border-2: rgba(34, 211, 238, 0.25);
+  --hover-bg: rgba(34, 211, 238, 0.1);
+  --menu-shadow: rgba(0, 0, 0, 0.5);
+  --accent-color: #06b2cd;
+  --accent-secondary: color-mix(in srgb, var(--accent-color) 62%, var(--text-primary) 38%);
+  --error-color: #ef4444;
+
+  /* Highlight theming */
+  --highlight-bg: rgba(34, 211, 238, 0.25);
+  --highlight-text: #67e8f9;
+
+  /* Text selection */
+  --selection-bg: rgba(6, 178, 205, 0.4);
+  --selection-text: #ffffff;
+
+  /* Code block theming */
+  --code-bg: rgba(5, 22, 26, 0.9);
+  --code-header-bg: rgba(10, 37, 48, 0.8);
+  --code-text: #d4f1f4;
+  --code-inline-bg: rgba(6, 178, 205, 0.15);
+  --code-inline-border: rgba(6, 178, 205, 0.3);
+  --code-inline-text: #67e8f9;
+
+  /* Transcript bubble theming */
+  --bubble-you-bg: rgba(6, 178, 205, 0.15);
+  --bubble-you-border: rgba(6, 178, 205, 0.3);
+  --bubble-you-glow: rgba(6, 178, 205, 0.2);
+  --bubble-them-bg: rgba(52, 211, 153, 0.05);
+  --bubble-them-border: rgba(52, 211, 153, 0.3);
+  --bubble-them-glow: rgba(52, 211, 153, 0.2);
+
+  /* Bottom bar theming */
+  --bb-bg: rgba(5, 22, 26, 0.65);
+  --bb-border: rgba(34, 211, 238, 0.15);
+  --bb-text: #d4f1f4;
+  --bb-muted: #5a8f9a;
+  --bb-accent: #22d3ee;
+  --bb-surface: rgba(10, 37, 48, 0.98);
+}
+
+:root[data-theme="abyss"] ::selection {
+  background: rgba(6, 178, 205, 0.4);
+  color: #ffffff;
+}

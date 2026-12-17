@@ -1,0 +1,623 @@
+/* Session Dropdown Container */
+.session-dropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.session-dropdown-trigger {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-1);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  width: 180px;
+  min-width: 180px;
+  max-width: 180px;
+  height: 30px;
+}
+
+.session-dropdown-trigger:hover {
+  background: var(--hover-bg);
+  border-color: var(--border-2);
+}
+
+.session-dropdown-trigger.active {
+  background: var(--hover-bg);
+  border-color: var(--border-2);
+}
+
+.session-icon {
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.session-current-title {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+
+.session-chevron {
+  width: 14px;
+  height: 14px;
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.session-chevron.open {
+  transform: rotate(180deg);
+}
+
+/* Dropdown Menu */
+.session-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  background: var(--menu-background);
+  backdrop-filter: blur(20px);
+  border: var(--menu-border);
+  border-radius: var(--menu-radius);
+  box-shadow: var(--menu-elevation);
+  width: 280px;
+  max-height: 400px;
+  display: flex;
+  flex-direction: column;
+  animation: slideDown 0.2s ease;
+  overflow: hidden;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.session-dropdown-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 0.5px solid var(--border-1);
+  background: var(--surface-1);
+}
+
+.session-dropdown-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.session-dropdown-title {
+  color: var(--text-secondary);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.new-session-btn {
+  background: rgba(88, 125, 249, 0.1);
+  border: 1px solid rgba(88, 125, 249, 0.3);
+  color: #587df9;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.session-shared-toggle {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-1);
+  background: transparent;
+  color: var(--text-tertiary);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.session-shared-toggle:hover {
+  background: var(--hover-bg);
+  color: var(--text-primary);
+}
+
+.session-shared-toggle.active {
+  background: color-mix(in srgb, var(--accent-color) 15%, transparent);
+  border-color: color-mix(in srgb, var(--accent-color) 40%, transparent);
+  color: var(--accent-color);
+}
+
+.new-session-btn:hover {
+  background: color-mix(in srgb, rgba(88, 125, 249, 0.1) 85%, white);
+  border-color: color-mix(in srgb, rgba(88, 125, 249, 0.3) 85%, transparent);
+}
+
+/* Search */
+.session-search-container {
+  display: flex;
+  align-items: center;
+  gap: var(--menu-search-gap);
+  padding: var(--menu-search-padding);
+  border-bottom: 0.5px solid var(--border-1);
+  background: var(--surface-1);
+}
+
+.session-search-icon {
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+}
+
+.session-search-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-size: var(--menu-item-font-size);
+  font-family: inherit;
+  line-height: var(--menu-item-line-height);
+}
+
+.session-search-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.session-dropdown-list {
+  overflow-y: auto;
+  padding: var(--menu-padding);
+  flex: 1;
+  max-height: 340px;
+  scrollbar-gutter: stable; /* reserve space to avoid layout shift */
+  scrollbar-color: var(--border-2) var(--surface-2);
+  scrollbar-width: thin;
+}
+
+.session-dropdown-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.session-dropdown-list::-webkit-scrollbar-track {
+  background: var(--surface-2);
+}
+
+.session-dropdown-list::-webkit-scrollbar-thumb {
+  background: var(--border-2);
+  border-radius: 4px;
+}
+
+.session-dropdown-empty {
+  padding: 24px;
+  text-align: center;
+  color: var(--text-tertiary);
+  font-size: 13px;
+}
+
+/* Session Item */
+.session-item {
+  background: var(--surface-1);
+  border: 1px solid var(--border-1);
+  border-radius: var(--menu-item-radius);
+  padding: var(--menu-item-padding);
+  cursor: pointer;
+  transition: all 0.15s;
+  margin-bottom: var(--menu-padding);
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: var(--menu-item-gap);
+  position: relative;
+  box-sizing: border-box;
+  min-height: var(--menu-item-min-height);
+  font-size: var(--menu-item-font-size);
+  line-height: var(--menu-item-line-height);
+}
+
+.session-item:hover {
+  background: var(--surface-2);
+  border-color: #587df9;
+}
+
+.session-item.active {
+  background: rgba(88, 125, 249, 0.1);
+  border-color: #587df9;
+}
+
+.session-item:last-child {
+  margin-bottom: 0;
+}
+
+.session-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.session-title {
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.session-title-edit {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(88, 125, 249, 0.6);
+  border-radius: 4px;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 4px 6px;
+  outline: none;
+  font-family: inherit;
+}
+
+.session-title-edit:focus {
+  border-color: rgba(88, 125, 249, 0.9);
+  box-shadow: 0 0 0 2px rgba(88, 125, 249, 0.2);
+}
+
+.session-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+.session-date {
+  color: var(--text-tertiary);
+}
+
+.session-separator {
+  color: var(--text-tertiary);
+}
+
+.session-duration {
+  color: var(--text-tertiary);
+}
+
+.session-badge {
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  background: rgba(76, 175, 80, 0.2);
+  color: rgba(76, 175, 80, 1);
+}
+
+.session-badge--internal {
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-2);
+}
+
+.session-badge--partner {
+  background: rgba(20, 184, 166, 0.14);
+  color: rgb(13, 148, 136);
+  border: 1px solid rgba(20, 184, 166, 0.28);
+}
+
+.session-calendar-link {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--text-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-top: 2px;
+}
+
+.session-calendar-link svg {
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.session-calendar-link__button {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  font-size: 11px;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.session-calendar-link__button:hover {
+  color: var(--text-primary);
+  text-decoration: underline;
+}
+
+/* Session Groups */
+.session-group {
+  margin-bottom: 12px;
+}
+
+.session-group:last-child {
+  margin-bottom: 0;
+}
+
+.session-group-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  margin-bottom: 6px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  border-bottom: 0.5px solid var(--border-1);
+}
+
+.session-group-header svg {
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.session-group-header .session-internal-badge {
+  margin-right: auto;
+}
+
+.session-group-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.session-group-count {
+  font-size: 10px;
+  color: var(--text-tertiary);
+  background: var(--surface-1);
+  padding: 2px 6px;
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+.session-group .session-item {
+  margin-bottom: 6px;
+}
+
+.session-group .session-item:last-child {
+  margin-bottom: 0;
+}
+
+/* Session Menu */
+.session-menu-container {
+  display: flex;
+  align-items: center;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.session-menu-toggle {
+  background: transparent;
+  border: none;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  font-size: 16px;
+  padding: 4px 6px;
+  border-radius: 4px;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  width: 28px;
+  height: 28px;
+}
+
+.session-item:hover .session-menu-toggle {
+  opacity: 1;
+}
+
+.session-menu-toggle:hover {
+  color: var(--text-primary);
+  background: var(--surface-1);
+  border-radius: 6px;
+}
+
+.session-menu-popup {
+  width: max-content;
+  background: var(--menu-background);
+  backdrop-filter: blur(20px);
+  border: var(--menu-border);
+  border-radius: var(--menu-radius);
+  box-shadow: var(--menu-elevation);
+  min-width: 130px;
+  padding: var(--menu-padding);
+  animation: menuFadeIn 0.15s ease;
+}
+
+@keyframes menuFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.session-menu-popup .menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--menu-item-gap);
+  width: 100%;
+  padding: var(--menu-item-padding);
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: var(--menu-item-font-size);
+  cursor: pointer;
+  border-radius: var(--menu-item-radius);
+  transition: background 0.15s;
+  text-align: left;
+  min-height: var(--menu-item-min-height);
+  line-height: var(--menu-item-line-height);
+}
+
+.session-menu-popup .menu-item:hover {
+  background: var(--hover-bg);
+}
+
+.session-menu-popup .menu-item:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.session-menu-popup .menu-item:disabled:hover {
+  background: transparent;
+}
+
+.session-menu-popup .menu-item-danger {
+  color: var(--status-error);
+}
+
+.session-menu-popup .menu-item-danger:hover {
+  background: rgba(239, 68, 68, 0.1);
+}
+
+/* Calendar Modal */
+.calendar-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+}
+
+.calendar-modal {
+  background: var(--surface-2);
+  border: 1px solid var(--border-2);
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  width: 400px;
+  max-height: 500px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.calendar-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: 0.5px solid var(--border-1);
+  background: var(--surface-1);
+}
+
+.calendar-modal-header h4 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.calendar-modal-close {
+  background: transparent;
+  border: none;
+  color: var(--text-tertiary);
+  font-size: 20px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  line-height: 1;
+  transition: all 0.15s;
+}
+
+.calendar-modal-close:hover {
+  color: var(--text-primary);
+  background: var(--surface-3);
+}
+
+.calendar-modal-content {
+  padding: 16px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.calendar-loading,
+.calendar-empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--text-tertiary);
+  font-size: 13px;
+}
+
+.calendar-event-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.calendar-event-item {
+  background: var(--surface-1);
+  border: 1px solid var(--border-1);
+  border-radius: 8px;
+  padding: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: left;
+  width: 100%;
+}
+
+.calendar-event-item:hover {
+  background: var(--surface-3);
+  border-color: #587df9;
+}
+
+.calendar-event-summary {
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.calendar-event-time {
+  color: var(--text-tertiary);
+  font-size: 11px;
+}

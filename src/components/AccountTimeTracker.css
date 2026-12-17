@@ -1,0 +1,54 @@
+.account-time-tracker {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  box-sizing: border-box;
+  border-radius: var(--account-overview-header-row-radius, 8px);
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  transition: background 150ms ease;
+}
+.account-time-tracker__details > svg:first-child { color: var(--accent-color); flex-shrink: 0; }
+.account-time-popover input:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+.account-time-tracker__label { color: var(--text-tertiary); font-weight: 200; }
+.account-time-tracker__total { color: var(--text-primary); font-weight: 700; font-variant-numeric: tabular-nums; }
+.account-time-popover dd, .account-time-popover__sum strong { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; letter-spacing: -0.25px; }
+.account-time-tracker.is-running { color: var(--accent-color); background: color-mix(in srgb, var(--accent-color) 8%, transparent); }
+.account-time-tracker.is-running .account-time-tracker__label { color: inherit; }
+.account-time-popover input:disabled { opacity: 0.5; cursor: default; }
+.account-time-popover { position: fixed; z-index: 10000; width: 300px; max-width: calc(100vw - 16px); box-sizing: border-box; overflow-y: auto; padding: 14px; border: 1px solid var(--border-1); border-radius: 10px; background: var(--dropdown-menu-surface, var(--surface-2)); color: var(--text-primary); box-shadow: 0 12px 40px #0003, 0 2px 6px #0002; font-size: 12px; }
+.account-time-popover__header, .account-time-popover__sum, .account-time-popover__breakdown > div { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.account-time-popover__sum { padding: 16px 0 12px; }
+.account-time-popover__sum > strong { font-size: 22px; font-weight: 500; }
+.account-time-popover__sum > span, .account-time-popover dt { color: var(--text-secondary); }
+.account-time-popover__breakdown { margin: 0 0 14px; display: grid; gap: 9px; }
+.account-time-popover dd { margin: 0; }
+.account-time-popover__edit span { color: var(--accent-color); font-size: 10px; }
+.account-time-popover__edit:disabled { opacity: 1 !important; }
+.account-time-popover__edit:disabled span { display: none; }
+.account-time-popover__editor { margin-bottom: 14px; }
+.account-time-popover__live { color: var(--accent-color); font-size: 10px; margin-left: 4px; }
+.account-time-popover__breakdown .is-excluded { opacity: 0.55; }
+.account-time-popover__setting { display: flex; gap: 7px; align-items: center; cursor: pointer; }
+.account-time-popover__setting input { accent-color: var(--accent-color); margin: 0; }
+.account-time-popover p { color: var(--text-tertiary); font-size: 11px; line-height: 1.5; margin: 8px 0 14px; }
+.account-time-popover__form { border-top: 1px solid var(--border-1); padding-top: 12px; }
+.account-time-popover__form > strong { font-size: 11px; font-weight: 500; }
+.account-time-popover__inputs { display: flex; gap: 8px; margin-top: 9px; align-items: flex-end; }
+.account-time-popover__inputs label { flex: 1; min-width: 0; color: var(--text-secondary); font-size: 10px; }
+.account-time-popover__inputs input { display: block; box-sizing: border-box; width: 100%; height: 24px; margin-top: 4px; padding: 0 8px; border: 1px solid var(--border-1); border-radius: 6px; background: var(--surface-1); color: var(--text-primary); font: inherit; font-size: 12px; }
+.account-time-popover__form > span { display: block; margin-top: 6px; font-size: 11px; color: var(--text-secondary); }
+.account-time-popover__form > .account-time-popover__error { color: var(--error-color, #e35f6b); }
+.account-time-popover .account-time-popover__footnote { border-top: 1px solid var(--border-1); padding-top: 10px; margin: 12px 0 0; font-size: 10px; }
+@media (prefers-reduced-motion: reduce) { .account-time-tracker { transition: none; } }
+
+.account-time-popover__period { display: flex; align-items: flex-end; gap: 10px; margin-top: 12px; }
+.account-time-popover__period label { flex: 1; min-width: 0; color: var(--text-secondary); font-size: 10px; }
+.account-time-popover__period input { display: block; box-sizing: border-box; width: 100%; height: 24px; margin-top: 4px; padding: 0 6px; border: 1px solid var(--border-1); border-radius: 6px; background: var(--surface-1); color: var(--text-primary); font: inherit; font-size: 12px; color-scheme: light dark; }
+
+.account-time-tracker .account-time-tracker__toggle { margin-inline: 2px; }
+.account-time-tracker .account-time-tracker__details { height: 22px; gap: 4px; padding-inline: 6px; border-radius: 0 var(--account-overview-header-row-radius, 8px) var(--account-overview-header-row-radius, 8px) 0; border-left-color: var(--border-1); }
+.account-time-tracker__details > svg { flex-shrink: 0; }
+.account-time-popover .account-time-popover__edit { padding-inline: 4px; font-family: inherit; font-variant-numeric: tabular-nums; }

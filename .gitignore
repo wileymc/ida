@@ -1,0 +1,103 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Environment variables (all at root level)
+.env
+.env.local
+.env.staging
+.env.production
+server/.env
+src-tauri/.env*
+
+# Keep example file for reference
+!.env.example
+!src-tauri/.env.example
+
+# Dependencies
+node_modules
+
+# Build outputs
+dist
+dist-ssr
+*.local
+
+# Backup files
+*.bak
+*.backup
+*.orig
+
+# Lock files (using bun.lock)
+package-lock.json
+yarn.lock
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+!.vscode/tasks.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Rust build artifacts
+target/
+**/target/
+
+# Local Cargo diagnostic output (may contain build-time environment values)
+src-tauri/check_output.json
+
+# Database files
+*.db
+*.db-shm
+*.db-wal
+server/data/
+
+# Tauri generated schemas
+src-tauri/gen/schemas/
+
+# Local-only Tauri config overrides (e.g. signing identity)
+src-tauri/tauri.conf.local.json
+
+# Local documents and temporary rendering artifacts
+/output/
+/tmp/
+
+# Credentials, local exports, private operations and generated reports
+.env.*
+!.env.example
+*.key
+*.p12
+*.p8
+*.pfx
+*.pem
+credentials.json
+*.sqlite*
+*.zip
+*.tar.gz
+.claude/
+.venv/
+.astro/
+/public/*.md
+/public/*.csv
+/docs/seo/internal-linking/reports/
+/artifacts/*
+!/artifacts/ida-openapi.json
+*.tar
+*.tgz
+*.7z
+*.dmg
+*.csv
+*.sql.gz
+*.bak
+*.har
+*.dump
+*.mobileprovision

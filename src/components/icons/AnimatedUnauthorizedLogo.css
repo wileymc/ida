@@ -1,0 +1,39 @@
+@keyframes logoPieceDisperse {
+  0% {
+    opacity: 1;
+    transform: scale(1) translate(0, 0);
+  }
+  15% {
+    opacity: 1;
+    transform: scale(1.1) translate(0, 0);
+  }
+  45% {
+    opacity: 0;
+    transform: scale(0.2) translate(0, -30px);
+  }
+  60% {
+    opacity: 0;
+    transform: scale(0.2) translate(0, 20px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.1) translate(0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translate(0, 0);
+  }
+}
+
+.animated-unauthorized-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.animated-unauthorized-logo-piece {
+  transform-origin: center center;
+  transform-box: fill-box;
+  opacity: 1; /* Start fully visible */
+  animation: logoPieceDisperse 8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}

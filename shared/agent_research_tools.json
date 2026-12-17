@@ -1,0 +1,46 @@
+[
+  {
+    "name": "read_account_records",
+    "description": "Use profile for account fields and a count of available records by section. Read or search those CRM records. Use all to search across sections, then pass the returned section and record_id to open an exact result. Use the account ID from context, or its name or slug. Follow next_offset for older records and next_text_offset with record_id for long records.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "account_id": { "type": "string", "description": "Defaults to the attached account. Otherwise use its ID, name or slug." },
+        "section": { "type": "string", "enum": ["all", "profile", "people", "tasks", "comments", "notes", "resources", "activity", "meetings", "meeting_notes", "transcripts"] },
+        "query": { "type": "string", "description": "Optional literal phrase filter." },
+        "offset": { "type": "integer", "minimum": 0 },
+        "record_id": { "type": "string" },
+        "session_id": { "type": "string", "description": "Optional meeting ID for transcripts or meeting notes." },
+        "text_offset": { "type": "integer", "minimum": 0 }
+      },
+      "required": ["section"],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "search_account_emails",
+    "description": "Browse recent account email or search live Gmail and saved conversations by phrase. Use the account ID, name or slug. Follow next_page_token with the same query. Pass a returned thread_id to read the conversation and follow next_text_offset for the rest. Cite message links.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "account_id": { "type": "string", "description": "Defaults to the attached account. Otherwise use its ID, name or slug." },
+        "query": { "type": "string", "description": "Optional word or phrase, such as renewal. Omit to browse." },
+        "page_token": { "type": "string" },
+        "thread_id": { "type": "string" },
+        "text_offset": { "type": "integer", "minimum": 0 }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "search_web",
+    "description": "Research current public information on the web. Use public company names, domains and topics. Keep private correspondence and internal account details out of the query. Cite the returned sources.",
+    "parameters": {
+      "type": "object",
+      "properties": { "query": { "type": "string" } },
+      "required": ["query"],
+      "additionalProperties": false
+    }
+  }
+]

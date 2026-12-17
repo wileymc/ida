@@ -1,0 +1,318 @@
+.find-people-modal-backdrop {
+  padding: 20px;
+}
+
+.find-people-modal {
+  display: flex;
+  width: min(520px, 100%);
+  max-height: min(760px, 90vh);
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.find-people-modal__header {
+  align-items: flex-start;
+  gap: 16px;
+  padding: 12px 16px;
+}
+
+.find-people-modal__header > div {
+  min-width: 0;
+  flex: 1;
+}
+
+.find-people-modal__header h2 {
+  margin: 0 0 3px;
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.find-people-modal__header p {
+  margin: 0;
+  overflow: hidden;
+  color: var(--text-tertiary);
+  font-size: 11px;
+  line-height: 1.45;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.find-people-modal__close {
+  margin-top: 1px;
+}
+
+.find-people-modal__body {
+  padding: 16px 20px;
+  overflow-y: auto;
+}
+
+.find-people-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 12px;
+}
+
+.find-people-filters > label:not(.find-people-decision-makers) {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  color: var(--text-tertiary);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.find-people-filters select {
+  width: 100%;
+  height: 34px;
+  padding: 0 32px 0 10px;
+  border: 1px solid var(--border-1);
+  border-radius: 8px;
+  outline: none;
+  background-color: var(--surface-1);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 13px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.find-people-filters select:hover:not(:disabled),
+.find-people-filters select:focus-visible {
+  border-color: var(--accent-color);
+}
+
+.find-people-filters select:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-color) 15%, transparent);
+}
+
+.find-people-decision-makers {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  gap: 8px;
+  min-height: 26px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.find-people-decision-makers input,
+.find-people-contact > input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: var(--accent-color);
+}
+
+.find-people-search-button {
+  justify-self: end;
+}
+
+.find-people-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 154px;
+  color: var(--text-tertiary);
+  font-size: 11px;
+}
+
+.find-people-state__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.find-people-state__copy strong {
+  color: var(--text-primary);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.find-people-state__copy span {
+  max-width: 280px;
+  color: var(--text-tertiary);
+  font-size: 10px;
+}
+
+.find-people-loader {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  color: var(--accent-color);
+}
+
+.find-people-loader__logo {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin: 0;
+  color: var(--accent-color);
+}
+
+.find-people-loader__logo .site-header-logo-mark {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.find-people-loader__logo .site-header-logo-mark path {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: find-people-logo-splice 2.8s cubic-bezier(0.16, 1, 0.3, 1)
+    infinite;
+  animation-delay: var(--find-people-delay, 0s);
+}
+
+.find-people-loader__logo .s-c0 { --find-people-delay: 0s; --find-people-x: 0px; --find-people-y: 0px; --find-people-rot: 0deg; }
+.find-people-loader__logo .s-c1 { --find-people-delay: 0.03s; --find-people-x: 0px; --find-people-y: -9px; --find-people-rot: -8deg; }
+.find-people-loader__logo .s-c2 { --find-people-delay: 0.06s; --find-people-x: -9px; --find-people-y: 0px; --find-people-rot: 8deg; }
+.find-people-loader__logo .s-c3 { --find-people-delay: 0.09s; --find-people-x: 9px; --find-people-y: 0px; --find-people-rot: -8deg; }
+.find-people-loader__logo .s-c4 { --find-people-delay: 0.12s; --find-people-x: 0px; --find-people-y: 9px; --find-people-rot: 8deg; }
+.find-people-loader__logo .s-k0 { --find-people-delay: 0.15s; --find-people-x: -11px; --find-people-y: -11px; --find-people-rot: -15deg; }
+.find-people-loader__logo .s-k1 { --find-people-delay: 0.18s; --find-people-x: 11px; --find-people-y: -11px; --find-people-rot: 15deg; }
+.find-people-loader__logo .s-k2 { --find-people-delay: 0.21s; --find-people-x: -11px; --find-people-y: 11px; --find-people-rot: 15deg; }
+.find-people-loader__logo .s-k3 { --find-people-delay: 0.24s; --find-people-x: 11px; --find-people-y: 11px; --find-people-rot: -15deg; }
+.find-people-loader__logo .s-d0,
+.find-people-loader__logo .s-d5,
+.find-people-loader__logo .s-d9,
+.find-people-loader__logo .s-d11 { --find-people-delay: 0.27s; --find-people-x: -15px; --find-people-y: 0px; --find-people-rot: -18deg; }
+.find-people-loader__logo .s-d1,
+.find-people-loader__logo .s-d2,
+.find-people-loader__logo .s-d3,
+.find-people-loader__logo .s-d4 { --find-people-delay: 0.3s; --find-people-x: 0px; --find-people-y: -15px; --find-people-rot: 15deg; }
+.find-people-loader__logo .s-d7,
+.find-people-loader__logo .s-d8,
+.find-people-loader__logo .s-d10,
+.find-people-loader__logo .s-d15 { --find-people-delay: 0.33s; --find-people-x: 15px; --find-people-y: 0px; --find-people-rot: 18deg; }
+.find-people-loader__logo .s-d12,
+.find-people-loader__logo .s-d13,
+.find-people-loader__logo .s-d14 { --find-people-delay: 0.36s; --find-people-x: 0px; --find-people-y: 15px; --find-people-rot: -15deg; }
+.find-people-loader__logo .s-d6 { --find-people-delay: 0.39s; --find-people-x: -15px; --find-people-y: 0px; --find-people-rot: 12deg; }
+
+@keyframes find-people-logo-splice {
+  0%,
+  18%,
+  76%,
+  100% {
+    opacity: 1;
+    filter: brightness(1);
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  38% {
+    opacity: 0;
+    filter: brightness(1.45);
+    transform: translate(
+        var(--find-people-x, 0),
+        var(--find-people-y, 0)
+      )
+      scale(0.3)
+      rotate(var(--find-people-rot, 0deg));
+  }
+  58% {
+    opacity: 1;
+    filter: brightness(1.12);
+    transform: translate(0, 0) scale(1.06) rotate(0deg);
+  }
+}
+.find-people-results {
+  max-height: min(380px, 56vh);
+  margin-top: 16px;
+  overflow: auto;
+  border: 1px solid var(--border-1);
+  border-radius: 8px;
+}
+
+.find-people-results__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 34px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--border-1);
+  background: color-mix(in srgb, var(--surface-1) 74%, transparent);
+  color: var(--text-tertiary);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.find-people-results__heading button {
+  padding: 3px 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent-color);
+  font: inherit;
+  cursor: pointer;
+}
+
+.find-people-results__heading button:hover {
+  color: var(--text-primary);
+}
+
+.find-people-contact {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 10px;
+  min-height: 58px;
+  padding: 8px 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border-1) 70%, transparent);
+}
+
+.find-people-contact:hover {
+  background: color-mix(in srgb, var(--hover-bg) 62%, transparent);
+}
+
+.find-people-contact:last-child { border-bottom: 0; }
+.find-people-contact__body { min-width: 0; }
+.find-people-contact__topline,
+.find-people-contact__email { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.find-people-contact__topline strong { overflow: hidden; color: var(--text-primary); font-size: 12px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.find-people-contact__topline > span { flex: 0 0 auto; color: var(--text-tertiary); font-size: 10px; }
+.find-people-contact__position { margin-top: 2px; overflow: hidden; color: var(--text-secondary); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.find-people-contact__email { margin-top: 3px; overflow: hidden; color: var(--text-tertiary); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+
+.find-people-actions {
+  flex: 0 0 auto;
+  padding: 12px 20px;
+}
+
+@media (max-width: 620px) {
+  .find-people-modal-backdrop {
+    padding: 12px;
+  }
+
+  .find-people-modal__body {
+    padding: 16px;
+  }
+
+  .find-people-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .find-people-search-button {
+    width: 100%;
+  }
+
+  .find-people-actions {
+    padding-inline: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .find-people-loader__logo .site-header-logo-mark path {
+    animation: none;
+  }
+}

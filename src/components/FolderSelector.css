@@ -1,0 +1,262 @@
+.folder-selector {
+  position: relative;
+  width: 100%;
+}
+
+.folder-selector > label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: var(--text-primary, #e0e0e0);
+  opacity: 0.9;
+}
+
+.folder-select-wrapper {
+  position: relative;
+}
+
+.folder-select-button {
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--bg-secondary, rgba(255, 255, 255, 0.05));
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 14px;
+  color: var(--text-primary, #e0e0e0);
+}
+
+.folder-select-button:hover {
+  background: var(--bg-secondary, rgba(255, 255, 255, 0.07));
+  border-color: var(--border-color, rgba(255, 255, 255, 0.15));
+}
+
+.folder-select-button:focus {
+  outline: none;
+  border-color: var(--accent-color, #4285f4);
+  background: var(--bg-secondary, rgba(255, 255, 255, 0.07));
+}
+
+.folder-select-button span:not(.dropdown-arrow) {
+  flex: 1;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dropdown-arrow {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--text-secondary, rgba(255, 255, 255, 0.6));
+  transition: transform 0.2s ease;
+}
+
+.folder-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: var(--menu-background);
+  border: var(--menu-border);
+  border-radius: var(--menu-radius);
+  box-shadow: var(--menu-elevation);
+  z-index: 1000;
+  max-height: 320px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: dropdownSlideDown 0.2s ease-out;
+}
+
+@keyframes dropdownSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.folder-dropdown-list {
+  overflow-y: auto;
+  max-height: 240px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color, rgba(255, 255, 255, 0.1)) transparent;
+  padding: var(--menu-padding);
+}
+
+.folder-dropdown-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.folder-dropdown-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.folder-dropdown-list::-webkit-scrollbar-thumb {
+  background: var(--border-color, rgba(255, 255, 255, 0.1));
+  border-radius: 3px;
+}
+
+.folder-dropdown-list::-webkit-scrollbar-thumb:hover {
+  background: var(--border-color, rgba(255, 255, 255, 0.15));
+}
+
+.folder-option {
+  width: 100%;
+  padding: var(--menu-item-padding);
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: var(--menu-item-gap);
+  cursor: pointer;
+  transition: background 0.12s ease;
+  font-size: var(--menu-item-font-size);
+  color: var(--text-primary, #e0e0e0);
+  text-align: left;
+  line-height: var(--menu-item-line-height);
+  min-height: var(--menu-item-min-height);
+  border-radius: var(--menu-item-radius);
+}
+
+.folder-option:hover {
+  background: var(--bg-secondary, rgba(255, 255, 255, 0.06));
+}
+
+.folder-option:active {
+  background: var(--bg-secondary, rgba(255, 255, 255, 0.08));
+}
+
+.folder-option.selected {
+  background: var(--accent-bg, rgba(66, 133, 244, 0.15));
+  color: var(--accent-color, #4285f4);
+  font-weight: 500;
+}
+
+.folder-option.selected:hover {
+  background: var(--accent-bg, rgba(66, 133, 244, 0.2));
+}
+
+.folder-option-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.folder-create-section {
+  border-top: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  padding: 8px;
+  background: var(--bg-secondary, rgba(255, 255, 255, 0.02));
+}
+
+.create-folder-btn {
+  width: 100%;
+  padding: 9px 12px;
+  background: transparent;
+  border: 1px dashed var(--border-color, rgba(255, 255, 255, 0.15));
+  border-radius: 6px;
+  color: var(--text-secondary, rgba(255, 255, 255, 0.6));
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.create-folder-btn:hover {
+  background: var(--accent-bg, rgba(66, 133, 244, 0.1));
+  border-color: var(--accent-color, #4285f4);
+  color: var(--accent-color, #4285f4);
+}
+
+.folder-create-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.folder-create-form input {
+  padding: 9px 12px;
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  border-radius: 6px;
+  font-size: 13px;
+  outline: none;
+  background: var(--bg-secondary, rgba(255, 255, 255, 0.05));
+  color: var(--text-primary, #e0e0e0);
+  transition: all 0.2s ease;
+}
+
+.folder-create-form input:hover {
+  border-color: var(--border-color, rgba(255, 255, 255, 0.15));
+}
+
+.folder-create-form input:focus {
+  border-color: var(--accent-color, #4285f4);
+  background: var(--bg-secondary, rgba(255, 255, 255, 0.07));
+  box-shadow: 0 0 0 3px var(--accent-bg, rgba(66, 133, 244, 0.1));
+}
+
+.folder-create-form input::placeholder {
+  color: var(--text-secondary, rgba(255, 255, 255, 0.4));
+}
+
+.folder-create-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.folder-cancel-btn,
+.folder-confirm-btn {
+  flex: 1;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.folder-cancel-btn {
+  background: var(--bg-secondary, rgba(255, 255, 255, 0.05));
+  color: var(--text-primary, #e0e0e0);
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+}
+
+.folder-cancel-btn:hover {
+  background: var(--bg-secondary, rgba(255, 255, 255, 0.08));
+  border-color: var(--border-color, rgba(255, 255, 255, 0.15));
+}
+
+.folder-cancel-btn:active {
+  background: var(--bg-secondary, rgba(255, 255, 255, 0.1));
+}
+
+.folder-confirm-btn {
+  background: var(--accent-color, #4285f4);
+  color: white;
+  border: none;
+}
+
+.folder-confirm-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent-color, #4285f4) 90%, white);
+  box-shadow: 0 2px 8px rgba(66, 133, 244, 0.3);
+}
+
+.folder-confirm-btn:active:not(:disabled) {
+  background: color-mix(in srgb, var(--accent-color, #4285f4) 80%, black);
+}
+
+.folder-confirm-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

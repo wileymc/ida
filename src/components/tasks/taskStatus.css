@@ -1,0 +1,279 @@
+.task-status-dropdown__trigger {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 0 6px;
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.task-status-dropdown__value {
+  white-space: nowrap;
+}
+
+.task-status-dropdown__trigger:hover,
+.task-status-dropdown__trigger.is-open {
+  filter: brightness(1.07);
+  border-color: color-mix(in srgb, currentColor 35%, transparent);
+}
+
+.task-status-dropdown__trigger--backlog {
+  background: #cbd5e126;
+  color: #cbd5e1;
+}
+
+.task-status-dropdown__trigger--todo {
+  background: #f8fafc1f;
+  color: #f8fafc;
+}
+
+.task-status-dropdown__trigger--in-progress {
+  background: #facc1526;
+  color: #facc15;
+}
+
+.task-status-dropdown__trigger--done {
+  background: #22c55e26;
+  color: #22c55e;
+}
+
+.task-status-dropdown__trigger--canceled {
+  background: #ef444426;
+  color: #ef4444;
+}
+
+.task-status-dropdown__chevron {
+  color: inherit;
+  opacity: 0.85;
+  transition: transform 0.15s ease;
+}
+
+.task-status-dropdown__chevron--open {
+  transform: rotate(180deg);
+}
+
+.task-status-dropdown__menu {
+  min-width: 150px;
+  background: var(--menu-background);
+  border: var(--menu-border);
+  border-radius: var(--menu-radius);
+  box-shadow: var(--menu-elevation);
+  overflow: visible;
+  padding: var(--menu-padding);
+}
+
+.task-status-dropdown__option {
+  display: flex;
+  align-items: center;
+  gap: var(--menu-item-gap);
+  width: 100%;
+  padding: var(--menu-item-padding);
+  font-size: var(--menu-item-font-size);
+  font-weight: 500;
+  color: var(--text-primary);
+  background: transparent;
+  border: none;
+  border-radius: var(--menu-item-radius);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.1s ease;
+  min-height: var(--menu-item-min-height);
+  line-height: var(--menu-item-line-height);
+}
+
+.task-status-dropdown__option:hover {
+  background: var(--hover-bg);
+}
+
+.task-status-dropdown__option--active {
+  background: var(--hover-bg);
+}
+
+.task-status-dropdown__row-trigger {
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.task-status-dropdown__row-trigger .task-status-dropdown__chevron {
+  opacity: 0.72;
+}
+
+.task-status-dropdown__row-trigger:hover .task-status-dropdown__chevron,
+.task-status-dropdown__row-trigger:focus-visible
+  .task-status-dropdown__chevron {
+  opacity: 1;
+}
+
+.task-status-dropdown__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+}
+
+.task-status-dropdown__icon > svg {
+  width: 17px;
+  min-width: 17px;
+  height: 17px;
+  min-height: 17px;
+  display: block;
+  color: inherit;
+  filter: none;
+}
+
+.task-status-dropdown__icon > svg circle,
+.task-status-dropdown__icon > svg path,
+.task-status-dropdown__icon > svg line,
+.task-status-dropdown__icon > svg polyline,
+.task-status-dropdown__icon > svg rect {
+  stroke-width: 2.2;
+}
+
+.task-status-dropdown__icon--backlog {
+  color: #cbd5e1;
+}
+
+.task-status-dropdown__icon--todo {
+  color: #f8fafc;
+}
+
+.task-status-dropdown__icon--in-progress {
+  color: #facc15;
+}
+
+.task-status-dropdown__icon--done {
+  color: #22c55e;
+}
+
+.task-status-dropdown__icon--canceled {
+  color: #ef4444;
+}
+
+/* Light theme overrides – improve contrast for status icons and triggers */
+:root:is([data-theme="light"], [data-theme="liquid-glass-light"]) .task-status-dropdown__icon--backlog,
+:root[data-theme="atom-one-light"] .task-status-dropdown__icon--backlog,
+:root[data-theme="sunrise"] .task-status-dropdown__icon--backlog,
+:root[data-theme="flatui"] .task-status-dropdown__icon--backlog,
+:root[data-theme="feather"] .task-status-dropdown__icon--backlog,
+:root[data-theme="pink-light"] .task-status-dropdown__icon--backlog,
+:root[data-theme="custom"][data-custom-contrast="light"]
+  .task-status-dropdown__icon--backlog {
+  color: #64748b;
+}
+
+:root:is([data-theme="light"], [data-theme="liquid-glass-light"]) .task-status-dropdown__icon--todo,
+:root[data-theme="atom-one-light"] .task-status-dropdown__icon--todo,
+:root[data-theme="sunrise"] .task-status-dropdown__icon--todo,
+:root[data-theme="flatui"] .task-status-dropdown__icon--todo,
+:root[data-theme="feather"] .task-status-dropdown__icon--todo,
+:root[data-theme="pink-light"] .task-status-dropdown__icon--todo,
+:root[data-theme="custom"][data-custom-contrast="light"]
+  .task-status-dropdown__icon--todo {
+  color: #475569;
+}
+
+:root:is([data-theme="light"], [data-theme="liquid-glass-light"]) .task-status-dropdown__icon--in-progress,
+:root[data-theme="atom-one-light"] .task-status-dropdown__icon--in-progress,
+:root[data-theme="sunrise"] .task-status-dropdown__icon--in-progress,
+:root[data-theme="flatui"] .task-status-dropdown__icon--in-progress,
+:root[data-theme="feather"] .task-status-dropdown__icon--in-progress,
+:root[data-theme="pink-light"] .task-status-dropdown__icon--in-progress,
+:root[data-theme="custom"][data-custom-contrast="light"]
+  .task-status-dropdown__icon--in-progress {
+  color: #b45309;
+}
+
+:root:is([data-theme="light"], [data-theme="liquid-glass-light"]) .task-status-dropdown__icon--done,
+:root[data-theme="atom-one-light"] .task-status-dropdown__icon--done,
+:root[data-theme="sunrise"] .task-status-dropdown__icon--done,
+:root[data-theme="flatui"] .task-status-dropdown__icon--done,
+:root[data-theme="feather"] .task-status-dropdown__icon--done,
+:root[data-theme="pink-light"] .task-status-dropdown__icon--done,
+:root[data-theme="custom"][data-custom-contrast="light"]
+  .task-status-dropdown__icon--done {
+  color: #16a34a;
+}
+
+:root:is([data-theme="light"], [data-theme="liquid-glass-light"]) .task-status-dropdown__icon--canceled,
+:root[data-theme="atom-one-light"] .task-status-dropdown__icon--canceled,
+:root[data-theme="sunrise"] .task-status-dropdown__icon--canceled,
+:root[data-theme="flatui"] .task-status-dropdown__icon--canceled,
+:root[data-theme="feather"] .task-status-dropdown__icon--canceled,
+:root[data-theme="pink-light"] .task-status-dropdown__icon--canceled,
+:root[data-theme="custom"][data-custom-contrast="light"]
+  .task-status-dropdown__icon--canceled {
+  color: #dc2626;
+}
+
+:root:is([data-theme="light"], [data-theme="liquid-glass-light"]) .task-status-dropdown__trigger--backlog,
+:root[data-theme="atom-one-light"] .task-status-dropdown__trigger--backlog,
+:root[data-theme="sunrise"] .task-status-dropdown__trigger--backlog,
+:root[data-theme="flatui"] .task-status-dropdown__trigger--backlog,
+:root[data-theme="feather"] .task-status-dropdown__trigger--backlog,
+:root[data-theme="pink-light"] .task-status-dropdown__trigger--backlog,
+:root[data-theme="custom"][data-custom-contrast="light"]
+  .task-status-dropdown__trigger--backlog {
+  background: #64748b1a;
+  color: #64748b;
+}
+
+:root:is([data-theme="light"], [data-theme="liquid-glass-light"]) .task-status-dropdown__trigger--todo,
+:root[data-theme="atom-one-light"] .task-status-dropdown__trigger--todo,
+:root[data-theme="sunrise"] .task-status-dropdown__trigger--todo,
+:root[data-theme="flatui"] .task-status-dropdown__trigger--todo,
+:root[data-theme="feather"] .task-status-dropdown__trigger--todo,
+:root[data-theme="pink-light"] .task-status-dropdown__trigger--todo,
+:root[data-theme="custom"][data-custom-contrast="light"]
+  .task-status-dropdown__trigger--todo {
+  background: #4755691a;
+  color: #475569;
+}
+
+:root:is([data-theme="light"], [data-theme="liquid-glass-light"]) .task-status-dropdown__trigger--in-progress,
+:root[data-theme="atom-one-light"] .task-status-dropdown__trigger--in-progress,
+:root[data-theme="sunrise"] .task-status-dropdown__trigger--in-progress,
+:root[data-theme="flatui"] .task-status-dropdown__trigger--in-progress,
+:root[data-theme="feather"] .task-status-dropdown__trigger--in-progress,
+:root[data-theme="pink-light"] .task-status-dropdown__trigger--in-progress,
+:root[data-theme="custom"][data-custom-contrast="light"]
+  .task-status-dropdown__trigger--in-progress {
+  background: #b453091a;
+  color: #b45309;
+}
+
+:root:is([data-theme="light"], [data-theme="liquid-glass-light"]) .task-status-dropdown__trigger--done,
+:root[data-theme="atom-one-light"] .task-status-dropdown__trigger--done,
+:root[data-theme="sunrise"] .task-status-dropdown__trigger--done,
+:root[data-theme="flatui"] .task-status-dropdown__trigger--done,
+:root[data-theme="feather"] .task-status-dropdown__trigger--done,
+:root[data-theme="pink-light"] .task-status-dropdown__trigger--done,
+:root[data-theme="custom"][data-custom-contrast="light"]
+  .task-status-dropdown__trigger--done {
+  background: #16a34a1a;
+  color: #16a34a;
+}
+
+:root:is([data-theme="light"], [data-theme="liquid-glass-light"]) .task-status-dropdown__trigger--canceled,
+:root[data-theme="atom-one-light"] .task-status-dropdown__trigger--canceled,
+:root[data-theme="sunrise"] .task-status-dropdown__trigger--canceled,
+:root[data-theme="flatui"] .task-status-dropdown__trigger--canceled,
+:root[data-theme="feather"] .task-status-dropdown__trigger--canceled,
+:root[data-theme="pink-light"] .task-status-dropdown__trigger--canceled,
+:root[data-theme="custom"][data-custom-contrast="light"]
+  .task-status-dropdown__trigger--canceled {
+  background: #dc26261a;
+  color: #dc2626;
+}

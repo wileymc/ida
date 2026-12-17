@@ -1,0 +1,87 @@
+.shared-menu-item {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--menu-item-gap);
+}
+
+.shared-menu-dropdown {
+  position: fixed;
+  box-sizing: border-box;
+  width: min(280px, calc(100vw - 16px));
+  overflow-y: auto;
+  padding: var(--menu-padding);
+  border: var(--menu-border);
+  border-radius: var(--menu-radius);
+  background: var(--menu-background);
+  box-shadow: var(--menu-elevation);
+  z-index: 1000;
+}
+
+.shared-menu-dropdown .shared-menu-item {
+  width: 100%;
+  padding: var(--menu-item-padding);
+  border: none;
+  border-radius: var(--menu-item-radius);
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--menu-item-font-size);
+  text-align: left;
+  cursor: pointer;
+  min-height: var(--menu-item-min-height);
+  line-height: var(--menu-item-line-height);
+}
+
+.shared-menu-dropdown .shared-menu-item:hover:not(:disabled),
+.shared-menu-dropdown .shared-menu-item:focus-visible {
+  outline: none;
+  background: var(--hover-bg);
+}
+
+.shared-menu-dropdown .shared-menu-item:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.shared-menu-item--no-leading-space {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.shared-menu-item__leading,
+.shared-menu-item__trailing {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.shared-menu-item__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shared-menu-submenu {
+  position: fixed;
+  box-sizing: border-box;
+  z-index: 2147483647;
+}
+
+/* Forgiving pointer corridor between a trigger and its portal-backed submenu. */
+.shared-menu-submenu::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+}
+
+.shared-menu-submenu[data-side="right"]::before {
+  right: 100%;
+}
+
+.shared-menu-submenu[data-side="left"]::before {
+  left: 100%;
+}

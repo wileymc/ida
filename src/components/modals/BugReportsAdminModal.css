@@ -1,0 +1,222 @@
+.bug-admin-modal {
+  max-width: 880px;
+  width: 96%;
+}
+
+.bug-admin-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px 0;
+  gap: 12px;
+}
+
+.bug-admin-filter label {
+  font-size: 0.8rem;
+  color: var(--text-secondary, rgba(255, 255, 255, 0.7));
+  margin-right: 8px;
+}
+
+.bug-admin-filter select {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-1, rgba(255, 255, 255, 0.12));
+  background: var(--surface-1, rgba(255, 255, 255, 0.04));
+  color: var(--text-primary, rgba(255, 255, 255, 0.9));
+}
+
+.bug-admin-refresh {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-1, rgba(255, 255, 255, 0.12));
+  background: var(--surface-1, rgba(255, 255, 255, 0.04));
+  color: var(--text-primary, rgba(255, 255, 255, 0.92));
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.bug-admin-refresh:hover:not(:disabled) {
+  background: var(--surface-2, rgba(255, 255, 255, 0.06));
+}
+
+.bug-admin-body {
+  padding: 14px 20px 20px;
+}
+
+.bug-admin-empty {
+  text-align: center;
+  padding: 32px;
+  color: var(--text-tertiary, rgba(255, 255, 255, 0.5));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+}
+
+.bug-admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 520px;
+  overflow-y: auto;
+}
+
+.bug-admin-card {
+  border: 1px solid var(--border-1, rgba(255, 255, 255, 0.12));
+  border-radius: 10px;
+  background: var(--surface-1, rgba(255, 255, 255, 0.03));
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bug-card-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bug-card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bug-severity {
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.bug-severity.low {
+  background: rgba(59, 130, 246, 0.15);
+  color: #60a5fa;
+}
+
+.bug-severity.medium {
+  background: rgba(234, 179, 8, 0.18);
+  color: #fbbf24;
+}
+
+.bug-severity.high {
+  background: rgba(239, 68, 68, 0.18);
+  color: #ef4444;
+}
+
+.bug-severity.critical {
+  background: rgba(190, 24, 93, 0.2);
+  color: #f472b6;
+}
+
+.bug-status {
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.bug-status.open {
+  background: rgba(16, 185, 129, 0.16);
+  color: #34d399;
+}
+
+.bug-status.in_progress {
+  background: rgba(59, 130, 246, 0.16);
+  color: #93c5fd;
+}
+
+.bug-status.resolved {
+  background: rgba(139, 92, 246, 0.16);
+  color: #c4b5fd;
+}
+
+.bug-version {
+  color: var(--text-tertiary, rgba(255, 255, 255, 0.6));
+  font-size: 0.8rem;
+}
+
+.bug-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-tertiary, rgba(255, 255, 255, 0.6));
+  font-size: 0.82rem;
+}
+
+.bug-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bug-card-title {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text-primary, rgba(255, 255, 255, 0.95));
+}
+
+.bug-card-description {
+  color: var(--text-secondary, rgba(255, 255, 255, 0.82));
+  line-height: 1.45;
+}
+
+.bug-card-context {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px dashed var(--border-1, rgba(255, 255, 255, 0.15));
+  color: var(--text-tertiary, rgba(255, 255, 255, 0.72));
+  font-size: 0.78rem;
+  overflow-x: auto;
+}
+
+.bug-card-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bug-action {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-1, rgba(255, 255, 255, 0.12));
+  background: var(--surface-2, rgba(255, 255, 255, 0.05));
+  color: var(--text-primary, rgba(255, 255, 255, 0.9));
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.bug-action:hover:not(:disabled) {
+  background: var(--surface-3, rgba(255, 255, 255, 0.08));
+}
+
+.bug-action.resolved {
+  border-color: rgba(139, 92, 246, 0.3);
+  color: #c4b5fd;
+}
+
+.bug-action.in-progress {
+  border-color: rgba(59, 130, 246, 0.3);
+  color: #93c5fd;
+}
+
+.bug-action.open {
+  border-color: rgba(16, 185, 129, 0.3);
+  color: #34d399;
+}
+
+.bug-action:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

@@ -1,0 +1,270 @@
+/* =================================================================
+   TALK TRACKS PAGE - Detail View
+   ================================================================= */
+
+.talk-tracks-page {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.talk-tracks-page__loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  color: var(--text-tertiary);
+  font-size: 14px;
+}
+
+/* =================================================================
+   HEADER BAR
+   ================================================================= */
+
+.talk-tracks-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  min-height: 40px;
+  padding: 6px 24px;
+  border-bottom: 0.5px solid var(--border-1);
+  margin-bottom: 6px;
+}
+
+.talk-tracks-header__breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.talk-tracks-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.talk-tracks-header__breadcrumb .sessions-breadcrumb__label {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 26px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.talk-tracks-header__breadcrumb .sessions-breadcrumb__label:hover {
+  color: var(--accent-color);
+}
+
+.talk-tracks-header__breadcrumb .sessions-breadcrumb__sep {
+  color: var(--text-tertiary);
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.talk-tracks-header__breadcrumb .talk-tracks-breadcrumb__pill {
+  gap: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.talk-tracks-header__breadcrumb .sessions-breadcrumb__input-wrapper {
+  display: inline-grid;
+  grid-template-columns: auto;
+  min-width: 0;
+  max-width: 400px;
+}
+
+.talk-tracks-header__breadcrumb .sessions-breadcrumb__input-sizer,
+.talk-tracks-header__breadcrumb .sessions-breadcrumb__pill-input {
+  grid-area: 1 / 1;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: inherit;
+  line-height: 1;
+  padding: 4px 12px;
+  border: 1px solid transparent;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.talk-tracks-header__breadcrumb .sessions-breadcrumb__input-sizer {
+  visibility: hidden;
+  white-space: pre;
+}
+
+.talk-tracks-header__breadcrumb .sessions-breadcrumb__pill-input {
+  width: 100%;
+  min-width: 0;
+  background: var(--surface-2);
+  border-color: var(--border-1);
+  border-radius: 14px;
+  color: var(--text-primary);
+  outline: none;
+  cursor: text;
+  transition: border-color 0.15s ease;
+}
+
+.talk-tracks-header__breadcrumb .sessions-breadcrumb__pill-input:hover {
+  border-color: var(--border-2);
+}
+
+.talk-tracks-header__breadcrumb .sessions-breadcrumb__pill-input:focus {
+  border-color: var(--accent-color);
+}
+
+.talk-tracks-header__breadcrumb .sessions-breadcrumb__pill-input::selection {
+  background: var(--accent-color);
+  color: white;
+}
+
+/* =================================================================
+   CONTENT AREA
+   ================================================================= */
+
+.talk-tracks-page__content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.talk-tracks-page__editor {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.talk-tracks-page__editor .notes-editor-wrapper {
+  min-height: 0;
+}
+
+/* =================================================================
+   INLINE TITLE AREA
+   ================================================================= */
+
+.talk-tracks-page__title-area {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 20px 24px 8px;
+  padding-left: max(24px, calc((100% - 860px) / 2));
+  padding-right: max(24px, calc((100% - 860px) / 2));
+  flex-shrink: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 2;
+  background: var(--bg-primary);
+}
+
+.talk-tracks-page__icon-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.talk-tracks-page__icon-row .icon-picker__trigger {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+}
+
+.talk-tracks-page__icon-row .icon-picker__trigger:hover {
+  background: color-mix(in srgb, var(--accent-color) 15%, transparent);
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 1px var(--accent-color);
+}
+
+.talk-tracks-page__title-input {
+  margin-top: 24px;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  outline: none;
+  padding: 0;
+  caret-color: var(--accent-color);
+}
+
+.talk-tracks-page__title-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+/* =================================================================
+   EMPTY STATE
+   ================================================================= */
+
+.talk-tracks-page__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 1;
+  padding: 3rem;
+  color: var(--text-tertiary);
+  text-align: center;
+}
+
+.talk-tracks-page__empty p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.talk-tracks-page__empty-hint {
+  font-size: 13px;
+  color: var(--text-tertiary);
+  margin-bottom: 16px !important;
+}
+
+.talk-tracks-page__empty .btn-action {
+  margin-top: 8px;
+}
+
+@media (max-width: 700px) {
+  .talk-tracks-header-bar {
+    min-height: 52px;
+    padding: 6px 14px;
+    margin-bottom: 0;
+  }
+
+  .talk-tracks-header__breadcrumb {
+    overflow: hidden;
+  }
+
+  .talk-tracks-header__breadcrumb .sessions-breadcrumb__label {
+    font-size: 13px;
+  }
+
+  .talk-tracks-page__title-area {
+    padding: 18px 14px 8px;
+  }
+
+  .talk-tracks-page__title-input {
+    margin-top: 16px;
+    font-size: 22px;
+  }
+}

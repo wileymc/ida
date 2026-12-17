@@ -1,0 +1,68 @@
+/* Dark Theme (GitHub High Contrast Dark) */
+:root[data-theme="dark"] {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+
+  color-scheme: dark;
+  color: #f0f6fc;
+  background: linear-gradient(135deg, #0a0c10 0%, #0d1117 100%);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Theme variables */
+  --text-primary: #f0f6fc;
+  --text-secondary: #c9d1d9;
+  --text-tertiary: #9ea7b294;
+  --surface-1: rgb(15, 15, 15);
+  --surface-2: rgb(7, 7, 7);
+  --surface-3: rgba(255, 255, 255, 0.07);
+  --border-1: rgba(255, 255, 255, 0.09);
+  --border-2: rgba(255, 255, 255, 0.18);
+  --hover-bg: rgba(255, 255, 255, 0.032);
+  --menu-shadow: rgba(0, 0, 0, 0.7);
+  --accent-color: #6b8afc;
+  --accent-secondary: color-mix(in srgb, var(--accent-color) 62%, var(--text-primary) 38%);
+  --error-color: #ef4444;
+
+  /* Highlight theming */
+  --highlight-bg: rgba(255, 214, 102, 0.2);
+  --highlight-text: #ffd666;
+
+  /* Text selection */
+  --selection-bg: rgba(88, 166, 255, 0.4);
+  --selection-text: #ffffff;
+
+  /* Code block theming */
+  --code-bg: #020203;
+  --code-header-bg: #1a1d22;
+  --code-text: #e6edf3;
+  --code-inline-bg: rgba(110, 118, 129, 0.2);
+  --code-inline-border: rgba(110, 118, 129, 0.4);
+  --code-inline-text: #79c0ff;
+
+  /* Transcript bubble theming */
+  --bubble-you-bg: rgba(107, 138, 252, 0.15);
+  --bubble-you-border: rgba(107, 138, 252, 0.3);
+  --bubble-you-glow: rgba(107, 138, 252, 0.2);
+  --bubble-them-bg: rgba(100, 181, 246, 0.05);
+  --bubble-them-border: rgba(100, 181, 246, 0.3);
+  --bubble-them-glow: rgba(100, 181, 246, 0.2);
+
+  /* Bottom bar theming */
+  --bb-bg: rgba(18, 18, 20, 0.65);
+  --bb-border: rgba(255, 255, 255, 0.12);
+  --bb-text: #f0f6fc;
+  --bb-muted: #8b949e;
+  --bb-accent: #6b8afc;
+  --bb-surface: rgba(22, 27, 34, 0.98);
+}
+
+:root[data-theme="dark"] ::selection {
+  background: rgba(88, 166, 255, 0.4);
+  color: #ffffff;
+}

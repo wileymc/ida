@@ -1,0 +1,73 @@
+[package]
+name = "ida-server"
+version = "0.1.394"
+edition = "2021"
+
+[dependencies]
+auth = { path = "../crates/auth" }
+sync = { path = "../crates/sync", features = ["server"] }
+axum = { version = "0.8", features = ["multipart", "ws"] }
+axum-extra = { version = "0.10", features = ["typed-header", "cookie-signed"] }
+utoipa = { version = "5", features = ["axum_extras"] }
+utoipa-axum = "0.2"
+tokio = { version = "1", features = ["full"] }
+tokio-tungstenite = "0.26"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tower-http = { version = "0.6", features = ["cors", "trace", "fs", "compression-gzip"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Shared realtime wire protocol
+ida_sync = { package = "ida-sync", path = "../sync" }
+
+# Shared domain types
+ida_shared = { package = "ida-shared", path = "../shared", features = ["openapi"] }
+
+# Database - Postgres
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "postgres", "chrono", "uuid", "derive"] }
+uuid = { version = "1", features = ["v4", "v5", "v7", "serde"] }
+base64 = "0.22"
+aes-gcm = "0.10"
+jsonwebtoken = { version = "10.3", features = ["aws_lc_rs"] }
+sha2 = "0.10"
+hmac = "0.12"
+hex = "0.4"
+chrono = { version = "0.4", features = ["serde"] }
+thiserror = "2"
+anyhow = "1"
+
+# OAuth token validation and HTTP client
+reqwest = { version = "0.12", features = ["json", "stream", "gzip", "http2"] }
+scraper = "0.27"
+url = "2"
+heck = "0.5"
+percent-encoding = "2"
+futures-util = "0.3"
+once_cell = "1"
+lru = "0.18.2"
+aws-config = { version = "=1.12.0", default-features = false, features = ["default-https-client", "rt-tokio"] }
+aws-sdk-s3 = { version = "=1.146.1", default-features = false, features = ["default-https-client", "rt-tokio", "http-1x"] }
+aws-credential-types = "=1.3.0"
+# aws-smithy-json 0.63.0 is generated against the 1.6 Document API. Keeping
+# that shared type on the same SDK generation prevents Cargo from selecting
+# the incompatible 1.7 DocumentObject API for older generated clients.
+aws-smithy-types = "=1.6.3"
+time = "0.3.47"
+
+# Email
+lettre = { version = "0.11", default-features = false, features = ["smtp-transport", "tokio1-native-tls", "builder"] }
+
+# Session token generation
+rand = "0.8"
+
+# URL encoding for OAuth
+form_urlencoded = "1"
+
+# Environment
+dotenvy = "0.15"
+
+[dev-dependencies]
+openssl = "0.10"
+tempfile = "3"
+tower = { version = "0.5", features = ["util"] }

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Ida needs access to your microphone to transcribe your side of the conversation.</string>
+	<key>NSSystemAdministrationUsageDescription</key>
+	<string>Ida needs screen recording permission to capture system audio (the other person's voice). Note: Only audio is captured, never your screen. This is a macOS limitation - system audio requires screen recording permission.</string>
+	<key>NSScreenCaptureUsageDescription</key>
+	<string>Ida needs screen recording permission to capture system audio from meeting applications like Zoom, Teams, and Google Meet. Only audio is captured - your screen is never recorded.</string>
+</dict>
+</plist>

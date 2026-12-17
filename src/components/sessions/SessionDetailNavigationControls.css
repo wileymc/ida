@@ -1,0 +1,30 @@
+.session-detail-navigation {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  flex: 0 0 auto;
+  margin-left: 4px;
+}
+
+.session-detail-navigation .tooltip-trigger {
+  height: 26px;
+}
+
+.session-detail-navigation .session-detail-navigation__button {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-tertiary);
+}
+
+.session-detail-navigation .session-detail-navigation__button:hover:not(:disabled) {
+  background: var(--surface-2);
+  color: var(--text-primary);
+}
+
+.session-detail-navigation .header-action-button__icon,
+.session-detail-navigation .header-action-button__icon > svg {
+  width: 14px;
+  height: 14px;
+}

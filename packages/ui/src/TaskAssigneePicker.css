@@ -1,0 +1,227 @@
+/* ── TaskAssigneePicker shared styles ─────────────────────────────────────── */
+
+/* Avatar wrapper */
+.task-assignee-picker__avatar {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--surface-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.task-assignee-picker__avatar--empty {
+  border: 1px dashed var(--border-1);
+  background: transparent;
+  color: var(--text-tertiary);
+}
+
+/* Hide the empty-avatar border when it's inside a compact trigger button */
+.task-assignee-picker__trigger--no-border .task-assignee-picker__avatar--empty {
+  border: none;
+}
+
+.task-assignee-picker__avatar--stacked {
+  margin-left: -1px;
+  border: 1px solid var(--surface-2);
+}
+
+.task-assignee-picker__avatar--stacked:first-child {
+  margin-left: 0;
+}
+
+.task-assignee-picker__avatar--stacked > :is(img, span, svg) {
+  box-sizing: border-box;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.task-assignee-picker__avatar--stacked > span {
+  font-size: 8px !important;
+  line-height: 1.15 !important;
+}
+
+.task-assignee-picker__avatar--more {
+  background: var(--surface-3);
+  color: var(--text-secondary);
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.task-assignee-picker__avatar-stack {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  overflow: visible;
+}
+
+/* Shared compact trigger used by task rows and account rows */
+.task-assignee-picker__row-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.task-assignee-picker__row-button .task-assignee-picker__avatar,
+.task-assignee-picker__row-button .task-assignee-picker__avatar--stacked,
+.task-assignee-picker__row-button .task-assignee-picker__avatar--empty,
+.task-assignee-picker__row-button .task-assignee-picker__avatar--more {
+  width: 24px;
+  height: 24px;
+  box-sizing: border-box;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+.task-assignee-picker__row-button .task-assignee-picker__avatar--empty svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Label (chip/detail variant) */
+.task-assignee-picker__label {
+  font-size: 12px;
+  color: inherit;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── Portal dropdown ────────────────────────────────────────────────────────── */
+
+.task-assignee-picker__menu {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  min-width: 240px;
+  background: var(--menu-background);
+  border: var(--menu-border);
+  border-radius: var(--menu-radius);
+  box-shadow: var(--menu-elevation);
+  z-index: 20;
+  overflow: hidden;
+}
+
+.task-assignee-picker__menu--portal {
+  position: fixed;
+  top: auto;
+  left: auto;
+  z-index: 2147483647;
+}
+
+.task-assignee-picker__input-row {
+  display: flex;
+  flex-shrink: 0;
+  padding: var(--menu-search-padding);
+  border-bottom: 1px solid var(--border-1);
+}
+
+.task-assignee-picker__input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  border-radius: 6px;
+  padding: 0;
+  font-size: var(--menu-item-font-size);
+  color: var(--text-primary);
+  background: transparent;
+  line-height: var(--menu-item-line-height);
+}
+
+.task-assignee-picker__input:focus,
+.task-assignee-picker__input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.task-assignee-picker__input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.task-assignee-picker__options {
+  display: flex;
+  flex-direction: column;
+  padding: var(--menu-padding);
+  overflow: auto;
+  min-height: 0;
+  max-height: 200px;
+}
+
+.task-assignee-picker__footer {
+  flex-shrink: 0;
+  padding: var(--menu-padding);
+  border-top: 1px solid var(--border-1);
+}
+
+.task-assignee-picker__section-label {
+  padding: var(--menu-label-padding);
+  font-size: var(--menu-label-font-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-tertiary);
+}
+
+.task-assignee-picker__option {
+  display: flex;
+  align-items: center;
+  gap: var(--menu-item-gap);
+  padding: var(--menu-item-padding);
+  border: none;
+  border-radius: var(--menu-item-radius);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--menu-item-font-size);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+  min-height: var(--menu-item-min-height);
+  line-height: var(--menu-item-line-height);
+  flex-shrink: 0;
+}
+
+.task-assignee-picker__option:hover {
+  background: var(--surface-3);
+  color: var(--text-primary);
+}
+
+.task-assignee-picker__option:focus-visible,
+.task-assignee-picker__option.keyboard-active {
+  outline: none;
+  background: var(--surface-3);
+  color: var(--text-primary);
+}
+
+.task-assignee-picker__option.selected {
+  background: color-mix(in srgb, var(--accent-color) 12%, transparent);
+  color: var(--text-primary);
+}
+
+.task-assignee-picker__name {
+  flex: 1;
+  text-align: left;
+  color: inherit;
+}
+
+.task-assignee-picker__check {
+  margin-left: auto;
+  color: var(--accent-color);
+  flex-shrink: 0;
+}
+
+.task-assignee-picker__empty {
+  padding: var(--menu-item-padding);
+  font-size: var(--menu-item-font-size);
+  color: var(--text-tertiary);
+  text-align: center;
+}

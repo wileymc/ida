@@ -1,0 +1,13 @@
+@import "./CreateWorkspaceSplash.css";
+
+.profile-onboarding-splash {
+  gap: 18px;
+}
+
+.profile-onboarding-splash-route .create-workspace-splash-panel {
+  width: min(100%, 440px);
+}
+
+.profile-onboarding-splash-preview {
+  color: rgba(255, 255, 255, 0.56);
+}

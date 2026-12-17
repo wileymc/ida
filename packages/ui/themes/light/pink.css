@@ -1,0 +1,96 @@
+/* Pink Light Theme (Rose Blush) */
+:root[data-theme="pink-light"] {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+
+  color-scheme: light;
+  color: #4a1942;
+  background: linear-gradient(135deg, #fff5f8 0%, #fdf2f8 100%);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Theme variables - Pink Light Palette */
+  --text-primary: #4a1942;
+  --text-secondary: #831843;
+  --text-tertiary: #be185d;
+  --surface-1: rgba(236, 72, 154, 0.089);
+  --surface-2: rgba(255, 255, 255, 0.98);
+  --surface-3: rgba(236, 72, 153, 0.12);
+  --border-1: rgba(190, 24, 93, 0.15);
+  --border-2: rgba(190, 24, 93, 0.25);
+  --hover-bg: rgba(204, 142, 173, 0.287);
+  --menu-shadow: rgba(74, 25, 66, 0.1);
+  --accent-color: #ef78ae;
+  --accent-secondary: color-mix(in srgb, var(--accent-color) 62%, var(--text-primary) 38%);
+  --error-color: #dc2626;
+
+  /* Highlight theming */
+  --highlight-bg: rgba(219, 39, 119, 0.2);
+  --highlight-text: #9d174d;
+
+  /* Text selection */
+  --selection-bg: rgba(236, 72, 153, 0.3);
+  --selection-text: #4a1942;
+
+  /* Code block theming */
+  --code-bg: #fdf2f8;
+  --code-header-bg: #fce7f3;
+  --code-text: #4a1942;
+  --code-inline-bg: rgba(219, 39, 119, 0.1);
+  --code-inline-border: rgba(219, 39, 119, 0.25);
+  --code-inline-text: #be185d;
+
+  /* Transcript bubble theming */
+  --bubble-you-bg: rgba(219, 39, 119, 0.1);
+  --bubble-you-border: rgba(219, 39, 119, 0.22);
+  --bubble-you-glow: rgba(219, 39, 119, 0.15);
+  --bubble-them-bg: rgba(190, 24, 93, 0.06);
+  --bubble-them-border: rgba(190, 24, 93, 0.2);
+  --bubble-them-glow: rgba(190, 24, 93, 0.12);
+
+  /* Bottom bar theming */
+  --bb-bg: rgba(253, 242, 248, 0.9);
+  --bb-border: rgba(190, 24, 93, 0.15);
+  --bb-text: #4a1942;
+  --bb-muted: #831843;
+  --bb-accent: #ef78ae;
+  --bb-accent-secondary: #e18db7;
+  --bb-surface: rgba(255, 255, 255, 0.98);
+}
+
+:root[data-theme="pink-light"] ::selection {
+  background: rgba(236, 72, 153, 0.3);
+  color: #4a1942;
+}
+
+:root[data-theme="pink-light"] input::placeholder,
+:root[data-theme="pink-light"] textarea::placeholder {
+  color: rgba(131, 24, 67, 0.5) !important;
+}
+
+:root[data-theme="pink-light"] .placeholder,
+:root[data-theme="pink-light"] .notes-placeholder {
+  color: rgba(131, 24, 67, 0.5) !important;
+}
+
+:root[data-theme="pink-light"] input:where(:not(.ui-inline-edit-field)),
+:root[data-theme="pink-light"] textarea {
+  background: rgba(255, 255, 255, 0.8) !important;
+  border-color: rgba(219, 39, 119, 0.25) !important;
+}
+
+:root[data-theme="pink-light"] input:where(:not(.ui-inline-edit-field)):focus,
+:root[data-theme="pink-light"] textarea:focus {
+  border-color: #ff89be !important;
+  box-shadow: 0 0 0 2px rgba(219, 39, 119, 0.15) !important;
+}
+
+:root[data-theme="pink-light"] .doc-chat-input-row textarea:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
