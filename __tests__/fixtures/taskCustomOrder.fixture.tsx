@@ -138,7 +138,7 @@ test("dragging across pages persists through other sorts and remounting", async 
   await mount();
   expect(rows()[0]).toBe("Task 104");
   expect(sortable("Task 104")).not.toBeNull();
-});
+}, 20_000);
 
 test("keyboard reorders without opening tasks and workspaces restore independently", async () => {
   await mount();

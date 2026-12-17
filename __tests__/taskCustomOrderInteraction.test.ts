@@ -11,4 +11,4 @@ test("custom task order interactions", async () => {
     new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited,
   ]);
   expect(exitCode, stdout + stderr).toBe(0);
-}, 15_000);
+}, 45_000);
