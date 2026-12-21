@@ -108,11 +108,29 @@ async function startDrag(source: HTMLElement, target: HTMLElement) {
   await mouse(document, "mousemove", target.getBoundingClientRect().top + 18);
   await flush();
 }
+async function waitForElement<T extends Element>(description: string, find: () => T | null | undefined): Promise<T> {
+  const deadline = performance.now() + 2000;
+  let element = find();
+  while (!element && performance.now() < deadline) {
+    await act(async () => { await new Promise(resolve => setTimeout(resolve, 10)); });
+    element = find();
+  }
+  if (!element) throw new Error(`Timed out waiting for ${description}`);
+  return element;
+}
 async function chooseSort(label: string) {
-  await act(async () => container.querySelector<HTMLButtonElement>('[aria-label="Sort tasks"]')!.click());
-  const option = [...container.querySelectorAll<HTMLButtonElement>(".tasks-dropdown__item")].find((button) => button.textContent === label)!;
+  // The loading header can be replaced when the first page arrives.
+  await waitForElement("task rows before sorting", () => container.querySelector(".todo-row__title"));
+  const trigger = await waitForElement("sort button", () =>
+    container.querySelector<HTMLButtonElement>('[aria-label="Sort tasks"]'));
+  await act(async () => trigger.click());
+  const option = await waitForElement(`sort option "${label}"`, () =>
+    [...container.querySelectorAll<HTMLButtonElement>(".tasks-dropdown__item")].find(button => button.textContent === label));
   await act(async () => option.click());
   await flush();
+  if (label === "Custom") {
+    await waitForElement("last sortable task", () => sortable("Task 104"));
+  }
 }
 async function drag(source: HTMLElement, target: HTMLElement) {
   await startDrag(source, target);
