@@ -36,6 +36,7 @@ import { toast } from "sonner";
 import { useVaults } from "../../hooks/useVaults";
 import { resolveWorkspaceLogoUrl } from "../../hooks/useWorkspaceLogoUrl";
 import type { Theme } from "../../hooks/useTheme";
+import { AccountLogoSetting } from "./AccountLogoSetting";
 import { AppearanceSection } from "../../../packages/ui/src/AppearanceSection";
 import { VocabularySettings } from "../VocabularySettings";
 import { AcronymSettings } from "../AcronymSettings";
@@ -4712,7 +4713,12 @@ export function SettingsView({
         )}
 
         {activeSection === "appearance" && (
-          <AppearanceSection theme={theme} onThemeChange={onThemeChange} bottomBarVisible={bottomBarVisible} onToggleBottomBar={onToggleBottomBar} useDefaultCursor={useDefaultCursor} onToggleDefaultCursor={onToggleDefaultCursor} avatarPicker={<AvatarStylePicker assigneeAvatarStyle={assigneeAvatarStyle} onAssigneeAvatarStyleChange={onAssigneeAvatarStyleChange} userInfo={userInfo}/>}/>
+          <AppearanceSection theme={theme} onThemeChange={onThemeChange} bottomBarVisible={bottomBarVisible} onToggleBottomBar={onToggleBottomBar} useDefaultCursor={useDefaultCursor} onToggleDefaultCursor={onToggleDefaultCursor} avatarPicker={
+            <>
+              <AvatarStylePicker assigneeAvatarStyle={assigneeAvatarStyle} onAssigneeAvatarStyleChange={onAssigneeAvatarStyleChange} userInfo={userInfo} />
+              <AccountLogoSetting />
+            </>
+          } />
         )}
 
         {activeSection === "developer" && (

@@ -40,7 +40,11 @@ fn normalize_domain(domain: &str) -> Option<String> {
         .strip_prefix("https://")
         .or_else(|| trimmed.strip_prefix("http://"))
         .unwrap_or(&trimmed);
-    let host = without_protocol.split('/').next()?.trim().to_string();
+    let host = without_protocol
+        .split(['/', '?', '#'])
+        .next()?
+        .trim()
+        .to_string();
     if host.is_empty() {
         return None;
     }
@@ -106,9 +110,6 @@ fn read_cached_favicon(path: &Path) -> Option<String> {
 }
 
 async fn download_favicon(domain: &str, size: u32) -> Result<Vec<u8>> {
-    if std::env::var("ENABLE_REMOTE_FAVICONS").as_deref() != Ok("true") {
-        anyhow::bail!("External favicon requests are disabled");
-    }
     let client = reqwest::Client::builder()
         .timeout(Duration::from_secs(10))
         .build()
@@ -154,6 +155,7 @@ pub async fn get_cached_account_favicon(
     app_handle: AppHandle,
     domain: String,
     size: Option<u32>,
+    allow_remote: bool,
 ) -> Result<Option<String>, String> {
     let Some(normalized_domain) = normalize_domain(&domain) else {
         return Ok(None);
@@ -167,6 +169,12 @@ pub async fn get_cached_account_favicon(
             debug!(domain = %normalized_domain, "Returning cached account favicon");
             return Ok(Some(data_url));
         }
+    }
+
+    // Only a user or distribution opt-in allows a download. A local operator
+    // can still disable network access regardless of the UI preference.
+    if !allow_remote || std::env::var("ENABLE_REMOTE_FAVICONS").is_ok_and(|v| v != "true") {
+        return Ok(None);
     }
 
     let bytes = match download_favicon(&normalized_domain, size).await {

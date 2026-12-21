@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { invoke, isDesktop } from "../lib/platform";
+import { remoteFaviconsEnabled, useRemoteFaviconsEnabled } from "../lib/faviconPreferences";
 import { getPrimaryAccountDomain } from "../utils/accountDomains";
 import {
   fetchAndCacheLogoDataUrl,
-  getFaviconUrl,
+  getFaviconCacheKey,
   getLogoDataUrl,
   getLogoStatus,
   markDomainFaviconMissing,
+  normalizeFaviconDomain,
   setLogoDataUrl,
   setLogoStatus,
 } from "../utils/logoCache";
@@ -156,7 +158,7 @@ function getRenderState(remoteLogoUrl: string | null): LogoRenderState {
   }
 
   const cachedStatus = getLogoStatus(remoteLogoUrl);
-  if (cachedStatus === "loaded") {
+  if (cachedStatus === "loaded" && remoteFaviconsEnabled() && !isDesktop()) {
     return { hasError: false, isLoading: false, logoUrl: remoteLogoUrl };
   }
   if (cachedStatus === "error") {
@@ -186,6 +188,7 @@ async function loadDurableLogoDataUrl(
     const loadPromise = invoke<string | null>("get_cached_account_favicon", {
       domain: primaryDomain,
       size,
+      allowRemote: remoteFaviconsEnabled(),
     })
       .then((dataUrl) => {
         if (dataUrl) {
@@ -209,12 +212,13 @@ export function useAccountLogoImage(
   domain: string | null | undefined,
   size: number,
 ) {
+  const enabled = useRemoteFaviconsEnabled();
   const primaryDomain = useMemo(
-    () => getPrimaryAccountDomain(domain ?? null),
+    () => normalizeFaviconDomain(getPrimaryAccountDomain(domain) ?? "") || null,
     [domain],
   );
   const remoteLogoUrl = useMemo(
-    () => getFaviconUrl(primaryDomain, size),
+    () => getFaviconCacheKey(primaryDomain, size),
     [primaryDomain, size],
   );
   const [state, setState] = useState(() => getRenderState(remoteLogoUrl));
@@ -233,7 +237,7 @@ export function useAccountLogoImage(
 
     if (!remoteLogoUrl) return;
 
-    if (nextState.isLoading) {
+    if (enabled && nextState.isLoading) {
       setLogoStatus(remoteLogoUrl, "loading");
     }
 
@@ -242,19 +246,23 @@ export function useAccountLogoImage(
       loadDurableLogoDataUrl(remoteLogoUrl, primaryDomain, size),
     ).then((dataUrl) => {
       if (cancelled) return;
+      // Desktop downloads go through the native cache and its network policy.
+      // Only the browser may fall back to its same-origin proxy.
+      const fallback = enabled && !isDesktop() ? remoteLogoUrl : null;
+      if (!dataUrl && enabled && isDesktop() && !scheduleSharedLogoRetry(remoteLogoUrl)) {
+        setLogoStatus(remoteLogoUrl, "error");
+      }
       setState({
         hasError: false,
-        isLoading: Boolean(!dataUrl),
-        // If durable hydration misses, let the browser try the normal URL,
-        // but only after this item reaches the bounded idle queue.
-        logoUrl: dataUrl || remoteLogoUrl,
+        isLoading: !dataUrl && Boolean(fallback),
+        logoUrl: dataUrl || fallback,
       });
     });
 
     return () => {
       cancelled = true;
     };
-  }, [remoteLogoUrl, primaryDomain, size, retryNonce]);
+  }, [remoteLogoUrl, primaryDomain, size, retryNonce, enabled]);
 
   const handleLoad = useCallback(() => {
     if (!remoteLogoUrl) return;
@@ -263,12 +271,16 @@ export function useAccountLogoImage(
     setState((prev) => ({
       hasError: false,
       isLoading: false,
-      logoUrl: prev.logoUrl || remoteLogoUrl,
+      logoUrl: prev.logoUrl,
     }));
   }, [remoteLogoUrl]);
 
   const handleError = useCallback(() => {
     if (!remoteLogoUrl) return;
+    if (!remoteFaviconsEnabled()) {
+      setState({ hasError: true, isLoading: false, logoUrl: null });
+      return;
+    }
 
     const cachedDataUrl = getLogoDataUrl(remoteLogoUrl);
     if (cachedDataUrl) {

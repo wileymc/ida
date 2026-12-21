@@ -55,8 +55,9 @@ export function getProxyImageUrl(url: string | null | undefined): string | null 
   }
 }
 
-export function getProxyFaviconUrl(domain: string, size = 128): string {
-  if (import.meta.env?.VITE_ENABLE_REMOTE_FAVICONS !== "true") return "data:,";
+// Keep the original per-domain, per-size cache keys even in cache-only builds.
+// Only use these URLs for network requests when remote lookups are enabled.
+export function faviconCacheKey(domain: string, size = 128): string {
   // Production Tauri can load the public favicon URL directly and the shared
   // logo hook hydrates from the native disk cache. Browser builds use the
   // same-origin proxy so byte caching does not depend on third-party CORS.

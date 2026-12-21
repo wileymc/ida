@@ -1,4 +1,5 @@
-import { getProxyFaviconUrl } from "./mediaProxy";
+import { remoteFaviconsEnabled } from "../lib/faviconPreferences";
+import { faviconCacheKey } from "./mediaProxy";
 
 // Keep logo knowledge across component remounts and app restarts so account
 // lists do not have to rediscover every favicon on each launch.
@@ -98,7 +99,7 @@ function hydratePersistentCache(): void {
     if (Array.isArray(parsed.logos)) {
       for (const [url, entry] of parsed.logos) {
         if (
-          typeof url === "string"
+          typeof url === "string" && url !== "data:,"
           && entry
           && isLogoStatus(entry.status)
           && typeof entry.updatedAt === "number"
@@ -268,12 +269,15 @@ export function isLogoError(url: string | null): boolean {
   return getFreshStatus(url) === 'error';
 }
 
-function normalizeDomain(domain: string): string {
+export function normalizeFaviconDomain(domain: string): string {
   const trimmed = domain.trim();
   if (!trimmed) return "";
 
   const withoutProtocol = trimmed.replace(/^https?:\/\//i, "");
-  return withoutProtocol.split("/")[0].toLowerCase();
+  // Never forward credentials, paths, query strings, IPs or local hostnames.
+  const host = withoutProtocol.split(/[/?#]/, 1)[0].toLowerCase().replace(/:\d+$/, "").replace(/\.$/, "");
+  if (host.length > 253 || !host.includes(".") || /\.(local|localhost|internal|lan|home|invalid|test|\d+)$/i.test(host)) return "";
+  return host.split(".").every(label => /^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/.test(label)) ? host : "";
 }
 
 function getFreshDomainStatus(normalizedDomain: string): DomainFaviconStatus | null {
@@ -315,7 +319,7 @@ function probeFaviconViaImage(normalizedDomain: string): Promise<boolean> {
 
     image.onload = () => finalize(true);
     image.onerror = () => finalize(false);
-    image.src = getProxyFaviconUrl(normalizedDomain, 64);
+    image.src = faviconCacheKey(normalizedDomain, 64);
   });
 }
 
@@ -323,7 +327,7 @@ async function probeFaviconViaFetch(normalizedDomain: string): Promise<boolean> 
   const controller = new AbortController();
   const timeoutId = window.setTimeout(() => controller.abort(), DOMAIN_CHECK_TIMEOUT_MS);
   try {
-    const response = await fetch(getProxyFaviconUrl(normalizedDomain, 64), {
+    const response = await fetch(faviconCacheKey(normalizedDomain, 64), {
       method: "GET",
       cache: "force-cache",
       signal: controller.signal,
@@ -349,7 +353,7 @@ async function probeDomainFavicon(normalizedDomain: string): Promise<boolean> {
 
 export async function hasRealFavicon(domain: string | null): Promise<boolean> {
   if (!domain) return false;
-  const normalizedDomain = normalizeDomain(domain);
+  const normalizedDomain = normalizeFaviconDomain(domain);
   if (!normalizedDomain) return false;
 
   const cachedStatus = getFreshDomainStatus(normalizedDomain);
@@ -357,6 +361,7 @@ export async function hasRealFavicon(domain: string | null): Promise<boolean> {
     return cachedStatus === 'has-icon';
   }
 
+  if (!remoteFaviconsEnabled()) return false;
   const pending = pendingDomainChecks.get(normalizedDomain);
   if (pending) return pending;
 
@@ -376,12 +381,12 @@ export async function hasRealFavicon(domain: string | null): Promise<boolean> {
   return checkPromise;
 }
 
-export function getFaviconUrl(domain: string | null, size: number = 128): string | null {
+export function getFaviconCacheKey(domain: string | null, size: number = 128): string | null {
   if (!domain) return null;
-  const normalizedDomain = normalizeDomain(domain);
+  const normalizedDomain = normalizeFaviconDomain(domain);
   if (!normalizedDomain) return null;
 
-  return getProxyFaviconUrl(normalizedDomain, size);
+  return faviconCacheKey(normalizedDomain, size);
 }
 
 function blobToDataUrl(blob: Blob): Promise<string | null> {
@@ -420,6 +425,7 @@ export async function fetchAndCacheLogoDataUrl(url: string): Promise<string | nu
   const cachedDataUrl = getLogoDataUrl(url);
   if (cachedDataUrl) return cachedDataUrl;
 
+  if (!remoteFaviconsEnabled()) return null;
   const pending = pendingLogoDataUrlFetches.get(url);
   if (pending) return pending;
 
@@ -440,13 +446,14 @@ export async function fetchAndCacheLogoDataUrl(url: string): Promise<string | nu
 
 export function markDomainFaviconMissing(domain: string | null): void {
   if (!domain) return;
-  const normalizedDomain = normalizeDomain(domain);
+  const normalizedDomain = normalizeFaviconDomain(domain);
   if (!normalizedDomain) return;
   setDomainStatus(normalizedDomain, "missing");
 }
 
 // Preload a logo into the cache
 export function preloadLogo(url: string): Promise<void> {
+  if (!remoteFaviconsEnabled()) return Promise.resolve();
   return new Promise((resolve) => {
     const cached = getFreshStatus(url);
     if (cached === 'loaded' || cached === 'error') {

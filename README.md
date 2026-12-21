@@ -16,7 +16,9 @@ For desktop development, stop the dev server started above, then export `DESKTOP
 
 ## Optional features
 
-Configure speech, language models, enrichment, billing, object storage, mail and calendar synchronization separately. Enabling an integration can share workspace content with the selected provider. Background mail and integration credentials require a stable random 32-byte key encoded in base64 in `INTEGRATION_CREDENTIALS_KEY`. Keep this key in a secret manager and plan recovery before enabling those features. Enable domain lookups only with consent. The server, desktop and web settings for remote favicons default to off.
+Configure speech, language models, enrichment, billing, object storage, mail and calendar synchronization separately. Enabling an integration can share workspace content with the selected provider. Background mail and integration credentials require a stable random 32-byte key encoded in base64 in `INTEGRATION_CREDENTIALS_KEY`. Keep this key in a secret manager and plan recovery before enabling those features. Enable domain lookups only with consent. Community defaults to cached logos only. In Settings → Appearance, enable **Look up account logos** to request missing logos from Google’s favicon service. This sends website domains and requested icon sizes to Google. The preference is saved on this device. Turning it off keeps cached logos visible.
+
+For self-hosted web apps, enable the same-origin logo proxy with `ENABLE_FAVICON_PROXY=true` on the server. This is separate from email logos. On desktop, setting `ENABLE_REMOTE_FAVICONS=false` in the running app’s environment blocks new native downloads. Distributors can set the initial preference at build time with `VITE_ENABLE_REMOTE_FAVICONS=true`.
 
 See the [CLI and API guide](docs/PUBLIC_API.md) and [OpenAPI document](artifacts/ida-openapi.json).
 

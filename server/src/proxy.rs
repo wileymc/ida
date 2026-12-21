@@ -417,7 +417,9 @@ async fn proxy_external_image(Query(query): Query<ExternalImageQuery>) -> Respon
 /// tags (used in Tauri) cannot send Bearer tokens.
 #[instrument(skip_all, level = "debug")]
 async fn proxy_favicon(Query(query): Query<FaviconQuery>) -> Response {
-    if std::env::var("ENABLE_REMOTE_FAVICONS").as_deref() != Ok("true") {
+    if std::env::var("ENABLE_FAVICON_PROXY").as_deref() != Ok("true")
+        && std::env::var("ENABLE_REMOTE_FAVICONS").as_deref() != Ok("true")
+    {
         return StatusCode::NO_CONTENT.into_response();
     }
     let domain = query.domain.trim().to_ascii_lowercase();
