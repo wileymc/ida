@@ -224,7 +224,6 @@ function ScopedAccountTimer({ storageKey, accountId, sessions }: {
           void save(latest => ({ ...latest, includeMeetings: { ...latest.includeMeetings, [accountId]: checked } }));
         }} /> Include meeting time
       </label>
-      <p>Linked sessions: recorded duration first, completed calendar duration otherwise. Meetings add to timer and manual time; overlaps count twice.</p>
       {undated > 0 && <p>{formatAccountTime(undated)} of earlier saved time has no month and appears only in All time.</p>}
       <form className="account-time-popover__form" onSubmit={event => {
         event.preventDefault();
@@ -247,7 +246,7 @@ function ScopedAccountTimer({ storageKey, accountId, sessions }: {
         {error && <span id={errorId} role="alert" className="account-time-popover__error">{error}</span>}
         <span role="status">{notice}</span>
       </form>
-      <p className="account-time-popover__footnote">{unavailable ? "Saved time could not be loaded. Controls are disabled to protect your totals." : "Saved on this device for your profile and workspace. Each account keeps running until you pause it."}</p>
+      {unavailable && <p className="account-time-popover__footnote">Saved time could not be loaded. Controls are disabled to protect your totals.</p>}
     </div>, document.body)}
   </>;
 }
