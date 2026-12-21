@@ -1,3 +1,4 @@
+import { parseAdminAnalyticsStats } from "../utils/adminAnalyticsStats";
 import { AdminTable } from "./AdminTable";
 import { WebsiteTrafficPanel, type WebsiteAnalyticsReport } from "./WebsiteTrafficPanel";
 import { askDialog, invoke, writeClipboardText } from "../lib/platform";
@@ -39,17 +40,6 @@ import { WorkspaceNavigationEditor } from "./WorkspaceNavigationEditor";
 import { AccountIcon, AddIcon, BugIcon, CheckIcon, CloseIcon, CopyIcon, ResetIcon, SendIcon } from "./icons";
 import { LeadCapturePanel } from "./prospects/LeadCapturePanel";
 import "./AdminAnalyticsDashboard.css";
-
-type EventTypeCount = {
-  event_type: string;
-  count: number;
-};
-
-type AnalyticsStats = {
-  total_events: number;
-  events_today: number;
-  event_breakdown: EventTypeCount[];
-};
 
 type DailyStats = {
   date: string;
@@ -916,7 +906,8 @@ export default function AdminAnalyticsDashboard() {
 
   const { data: stats, isLoading: statsLoading, error: statsError } = useQuery({
     queryKey: queryKeys.adminAnalytics.stats(),
-    queryFn: () => invoke<AnalyticsStats>("get_admin_analytics_stats"),
+    queryFn: () => invoke<unknown>("get_admin_analytics_stats"),
+    select: parseAdminAnalyticsStats,
     refetchInterval: AUTO_REFRESH_INTERVAL,
   });
 
@@ -1823,8 +1814,13 @@ export default function AdminAnalyticsDashboard() {
                   <div className="overview-panel-header">
                     <h3>Event Breakdown</h3>
                   </div>
-                  <AdminTable label="Event Breakdown" headings={["Event Type", "Count"]} className="admin-report-table">
-                    {stats.event_breakdown.map((e) => (
+                  <AdminTable
+                    label="Event Breakdown"
+                    headings={["Event Type", "Count"]}
+                    className="admin-report-table"
+                    emptyState={stats.event_breakdown === null ? "Event breakdown unavailable" : undefined}
+                  >
+                    {stats.event_breakdown?.map((e) => (
                       <tr key={e.event_type}>
                         <td>{e.event_type}</td>
                         <td>{e.count}</td>

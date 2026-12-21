@@ -4647,6 +4647,9 @@ async function browserInvoke<T>(
         get_admin_performance_stats: "/api/analytics/stats/performance",
       };
       const response = await fetch(paths[cmd], { credentials: "include" });
+      if (!response.ok) {
+        throw new Error(`Admin analytics unavailable (HTTP ${response.status})`);
+      }
       return await parseJsonApiResponse<T>(response, "Admin analytics API");
     }
 
