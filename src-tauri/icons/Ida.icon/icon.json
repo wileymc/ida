@@ -1,0 +1,80 @@
+{
+  "fill-specializations": [
+    {
+      "value": {
+        "solid": "srgb:0.98000,0.98000,0.98000,1.00000"
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "solid": "srgb:0.03500,0.03500,0.03500,1.00000"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "layers": [
+        {
+          "name": "Center",
+          "image-name": "Center.svg",
+          "fill-specializations": [
+            {
+              "value": {
+                "solid": "srgb:0.01000,0.01000,0.01000,1.00000"
+              }
+            },
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "srgb:1.00000,1.00000,1.00000,1.00000"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Inner",
+          "image-name": "Inner.svg",
+          "fill-specializations": [
+            {
+              "value": {
+                "solid": "srgb:0.25000,0.25000,0.25000,1.00000"
+              }
+            },
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "srgb:0.74000,0.74000,0.74000,1.00000"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Outer",
+          "image-name": "Outer.svg",
+          "fill-specializations": [
+            {
+              "value": {
+                "solid": "srgb:0.49000,0.49000,0.49000,1.00000"
+              }
+            },
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "srgb:0.52000,0.52000,0.52000,1.00000"
+              }
+            }
+          ]
+        }
+      ],
+      "name": "Ida",
+      "glass": false,
+      "specular": false
+    }
+  ],
+  "supported-platforms": {
+    "squares": [
+      "macOS"
+    ]
+  }
+}
