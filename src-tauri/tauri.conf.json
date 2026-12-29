@@ -32,7 +32,10 @@
       "frameworks": [],
       "providerShortName": null,
       "signingIdentity": "-",
-      "minimumSystemVersion": "10.15"
+      "minimumSystemVersion": "10.15",
+      "files": {
+        "Resources/Assets.car": "icons/Assets.car"
+      }
     },
     "resources": [
       "Info.plist"
