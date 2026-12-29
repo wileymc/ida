@@ -10,6 +10,8 @@ mod chat;
 mod crawler;
 mod db_config;
 mod docs;
+#[cfg(target_os = "macos")]
+mod dock_icon;
 mod learning;
 mod note_crdt;
 mod oauth;
@@ -19054,6 +19056,7 @@ pub fn run() {
         .run(|app, event| {
             #[cfg(target_os = "macos")]
             match &event {
+                RunEvent::Ready => dock_icon::install(),
                 RunEvent::ExitRequested { api, .. } => {
                     if !QUIT_REQUESTED.load(Ordering::SeqCst) {
                         // Prevent the app from exiting when all windows are closed,
