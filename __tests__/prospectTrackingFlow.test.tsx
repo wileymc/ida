@@ -27,6 +27,7 @@ if (process.env.IDA_PROSPECT_FLOW_TEST !== "1") {
     id: "acme-id", name: "Acme", domain: "acme.com;acme.org", vault_id: "workspace",
     stage: "Closed Won" as string | null, custom_properties: '{"Region":"West"}',
   };
+  let clipboard = "";
   let writes = 0;
   let conflict = true;
   let newCompany: typeof account | undefined;
@@ -36,6 +37,7 @@ if (process.env.IDA_PROSPECT_FLOW_TEST !== "1") {
   const platform = await import("../src/lib/platform");
   mock.module("../src/lib/platform", () => ({
     ...platform,
+    writeClipboardText: async (text: string) => { clipboard = text; },
     isDesktop: () => false, listen: async () => () => {}, askDialog: async () => true,
     normalizeId: String, saveDialog: async () => null,
     invoke: async (command: string, args: Record<string, string>) => {
@@ -104,6 +106,34 @@ if (process.env.IDA_PROSPECT_FLOW_TEST !== "1") {
       }
     }
     client.clear();
+  });
+
+  it("copies the filtered Prospects view from an icon-only toolbar button", async () => {
+    const client = new QueryClient();
+    const host = document.createElement("div");
+    document.body.append(host);
+    const root = createRoot(host);
+    const hash = "#q=A%2BB+%26+C&statuses=New&statuses=Ready&sources=R%26D&industries=Retail&enrichment=Complete&minScore=70&missingDomain=1&sort=name&dir=asc";
+    window.location.hash = hash;
+    try {
+      await act(async () => root.render(
+        <QueryClientProvider client={client}><ProspectsView /></QueryClientProvider>,
+      ));
+      const copy = host.querySelector<HTMLButtonElement>('header button[aria-label="Copy prospects link"]')!;
+      expect(copy.textContent).toBe("");
+      await act(async () => copy.click());
+      expect(new URL(clipboard).pathname).toBe("/workspace/prospects");
+      expect(new URL(clipboard).hash).toBe(hash);
+      const clear = host.querySelector<HTMLButtonElement>(".prospects-clear-filters")!;
+      await act(async () => clear.click());
+      await act(async () => copy.click());
+      expect(new URL(clipboard).hash).toBe("#q=A%2BB+%26+C&sort=name&dir=asc");
+    } finally {
+      await act(async () => root.unmount());
+      window.location.hash = "";
+      host.remove();
+      client.clear();
+    }
   });
 
   it("tracks the matched account and opens an already tracked match without writing again", async () => {
