@@ -8688,6 +8688,7 @@ function App() {
     if (renderedNavSection === "prospects") {
       return (
         <ProspectsView
+          key={currentPathname}
           onViewAccount={(accountId) => {
             void navigateToAccountRoute(accountId, { fromProspects: true });
           }}

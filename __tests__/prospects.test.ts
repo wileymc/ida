@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { buildProspectViewLink, parseProspectViewHash } from "../src/lib/prospectViewLink";
 import {
   PROSPECT_PROPERTY_KEYS,
   PROSPECT_STATUSES,
@@ -803,5 +804,26 @@ describe("prospect research activity", () => {
     );
     expect(browserPlatformSource).toContain("blankAttributesByKey");
     expect(browserPlatformSource).toContain('responseFormat: "json_object"');
+  });
+});
+
+describe("prospect view links", () => {
+  test("preserves custom sorting and special characters", () => {
+    const view = {
+      ...parseProspectViewHash(""),
+      search: "50% + café #1",
+      sortField: "custom" as const,
+      sortCustomField: "Sales & marketing",
+      sortCustomFieldType: "currency" as const,
+    };
+    const url = new URL(buildProspectViewLink(view, "/team-1/prospects"));
+    expect(url.pathname).toBe("/team-1/prospects");
+    expect(parseProspectViewHash(url.hash)).toEqual(view);
+  });
+
+  test("ignores invalid filters and incomplete custom sorts", () => {
+    const view = parseProspectViewHash("#statuses=bad&minScore=NaN&sort=custom");
+    expect(view).toEqual(parseProspectViewHash(""));
+    expect(new URL(buildProspectViewLink(view, "/team/prospects")).hash).toBe("");
   });
 });

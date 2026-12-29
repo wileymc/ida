@@ -38,6 +38,7 @@ import {
   LuArrowUpFromLine,
   LuGripVertical,
   LuListFilter,
+  LuLink2,
   LuPlus,
   LuRadar,
   LuSlidersHorizontal,
@@ -53,7 +54,14 @@ import {
   isDesktop,
   listen,
   saveDialog,
+  writeClipboardText,
 } from "../../lib/platform";
+import {
+  buildProspectViewLink,
+  parseProspectViewHash,
+  type ProspectFilters,
+  type ProspectSortField as SortField,
+} from "../../lib/prospectViewLink";
 import { queryKeys } from "../../lib/queryClient";
 import {
   DEFAULT_PROSPECTS_PAGE_SIZE,
@@ -117,32 +125,12 @@ import "../AccountModal.css";
 import "../shared/navigable-row.css";
 import "./ProspectsView.css";
 
-type SortField =
-  | "name"
-  | "status"
-  | "score"
-  | "source"
-  | "industry"
-  | "completeness"
-  | "updated"
-  | "custom";
-type SortDirection = "asc" | "desc";
-
 interface ProspectDraft {
   name: string;
   domain: string;
   industry: string;
   source: string;
   bulk: string;
-}
-
-interface ProspectFilters {
-  statuses: string[];
-  sources: string[];
-  industries: string[];
-  enrichment: string[];
-  minimumScore: number;
-  onlyMissingDomain: boolean;
 }
 
 type ProspectFilterCategory =
@@ -817,13 +805,32 @@ export function ProspectsView({ onViewAccount }: ProspectsViewProps) {
     useWorkspaceConfigQuery();
   const activeWorkspaceVaultId =
     workspaceConfig?.active_vaults?.[0]?.vault_id ?? null;
-  const [search, setSearch] = useState("");
-  const [sortField, setSortField] = useState<SortField>("score");
-  const [sortCustomField, setSortCustomField] = useState<string | null>(null);
-  const [sortCustomFieldType, setSortCustomFieldType] =
-    useState<ProspectAttributeDisplayType | null>(null);
-  const [sortDirection, setSortDirection] = useState<SortDirection>("desc");
-  const [filters, setFilters] = useState<ProspectFilters>(EMPTY_FILTERS);
+  const [initialView] = useState(() => parseProspectViewHash(window.location.hash));
+  const [search, setSearch] = useState(initialView.search);
+  const [sortField, setSortField] = useState(initialView.sortField);
+  const [sortCustomField, setSortCustomField] = useState(initialView.sortCustomField);
+  const [sortCustomFieldType, setSortCustomFieldType] = useState(initialView.sortCustomFieldType);
+  const [sortDirection, setSortDirection] = useState(initialView.sortDirection);
+  const [filters, setFilters] = useState(initialView.filters);
+  const [linkCopied, setLinkCopied] = useState(false);
+
+  useEffect(() => {
+    if (!linkCopied) return;
+    const timer = window.setTimeout(() => setLinkCopied(false), 2000);
+    return () => window.clearTimeout(timer);
+  }, [linkCopied]);
+
+  const copyViewLink = async () => {
+    try {
+      await writeClipboardText(buildProspectViewLink({
+        search, filters, sortField, sortDirection, sortCustomField, sortCustomFieldType,
+      }));
+      setLinkCopied(true);
+    } catch {
+      toastError("Failed to copy prospects link");
+    }
+  };
+
   const [showFilters, setShowFilters] = useState(false);
   const [filterValueSearch, setFilterValueSearch] = useState("");
   const [showSourceModal, setShowSourceModal] = useState(false);
@@ -1095,7 +1102,7 @@ export function ProspectsView({ onViewAccount }: ProspectsViewProps) {
   );
 
   useEffect(() => {
-    if (sortField !== "custom" || !sortCustomField) return;
+    if (accountsQuery.isPending || sortField !== "custom" || !sortCustomField) return;
     const normalizedSortField = normalizeProspectPropertyKey(sortCustomField);
     const currentKey = customAttributeKeys.find(
       (key) => normalizeProspectPropertyKey(key) === normalizedSortField,
@@ -1113,6 +1120,7 @@ export function ProspectsView({ onViewAccount }: ProspectsViewProps) {
       setSortCustomFieldType(currentType);
     }
   }, [
+    accountsQuery.isPending,
     customAttributeDisplayTypes,
     customAttributeKeys,
     sortCustomField,
@@ -2857,6 +2865,16 @@ export function ProspectsView({ onViewAccount }: ProspectsViewProps) {
             accept=".csv,text/csv"
             hidden
             onChange={handleCsvImport}
+          />
+          <HeaderActionButton
+            label="Copy prospects link"
+            tooltip={linkCopied ? "Link copied" : "Copy prospects link"}
+            appearance="ghost"
+            size="compact"
+            iconOnly
+            tone={linkCopied ? "success" : "default"}
+            icon={linkCopied ? <FiCheck /> : <LuLink2 />}
+            onClick={copyViewLink}
           />
           {prospects.length ? (
             <HeaderSearch
